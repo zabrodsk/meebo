@@ -110,7 +110,21 @@ The calendar gives the box the goal, agenda, attendees and times. People in the 
 8. **Action items at the end:** the LLM pulls action items from the transcript. If there are none, the screen asks "Action items?" and a knob press means yes. If there are no action items and there was low participation or a lot of off-topic talk, the screen shows it and the summary says it: **"Should've been an email."**
 9. **Rating:** the knob opens for 2 min after the end. Average plus count go to the league table.
 
-**Meeting score (0–100)** = 50 % on topic + 30 % participation balance (people who never spoke count as zero) + 20 % tone (Gemini's mood). It only uses what the box measured: the knob rating is shown next to it, not mixed in. A part with no data (e.g. one person in the room, no mood chunks) is left out and the others share its weight. Action items and timing are shown as info. The weights are tunable. The dashboard ranks recurring meetings (same calendar series) over time. Meetings with no event are ranked on their own.
+**Meeting score (0–100), clarified in the 14 Nov meeting:** scoring and the history it creates are central product value. Keep the live score visible so the organizer can improve the meeting while it is happening. Refresh it frequently, with a stable, slightly generous demo calibration. There is no agreed 30-minute scoring interval; five-minute refreshes in the discussion were an example, not a requirement.
+
+Short good or bad stretches should affect the overall score in proportion to the planned meeting duration. The current implementation blends measured components with an 85% starting baseline as elapsed / planned time grows, then applies a gentle uplift. This makes a short tangent less damaging in a longer planned meeting. Immediate topic and heated warnings remain responsive. The box and main dashboard badge display the overall meeting score. The topic status remains fast; its probability is available in the detailed topic view.
+
+Current component weights are 40% on topic, 20% participation balance, 15% tone, 15% keeping to time and 10% room comfort. Missing components are omitted and the remaining weights normalized. The knob rating is recorded separately. Organizers should be able to see which component to improve: return to the agenda, invite quieter people to speak, calm the discussion, finish on time or improve room conditions.
+
+**Organizer and attendee intelligence:**
+- Attribute the meeting's overall quality score to its organizer from the calendar invitation.
+- Keep the invited participants linked to that meeting. An attendee's record describes the quality of meetings they attend; it does not establish that they caused a poor meeting.
+- Let a person be viewed separately as an organizer and as an attendee, with their underlying meetings available for inspection.
+- Keep meeting identity, organizer, invitees, planned and actual duration, component measurements and resulting score for analysis across hundreds of meetings. Retain the existing audio/transcript privacy policy.
+- Use clearly identified synthetic meeting history for the demo, with recurring organizers, attendees and differing meeting quality. The current generator and role-based views already provide this structure.
+
+**Confirmed cross-meeting weighting:** both organizer and attendee averages use planned minutes: sum(meeting score × planned minutes) / sum(planned minutes). A planned 60-minute meeting counts twice as much as a 30-minute meeting. Actual overruns affect the meeting score and time statistics, but do not increase its weight.
+
 
 **After the meeting (silent):** the summary goes to the screen (short verdict) and the dashboard: talk time per person, who barely spoke, on-topic timeline, action items, the verdict and the rating. Nothing is spoken.
 

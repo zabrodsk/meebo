@@ -123,6 +123,7 @@ Reply with JSON only:
 {"status": "on_topic" | "drifting" | "off_topic",
  "topic": "<what they are actually talking about, max 6 words>",
  "agenda_item": "<the closest agenda item, or empty>",
+ "tangent": "<when not on topic: the unrelated subject as a plain 1-3 word noun phrase, e.g. football or lunch plans. Empty when on topic, unclear, or personal (health, family, relationships, someone's pay or job). Never a person's name.>",
  "reason": "<one short sentence, about the latest lines>"}"""
 
 

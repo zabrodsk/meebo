@@ -48,6 +48,8 @@ class Segment:
     runs: list[tuple[str, str]] = field(default_factory=list)
     emotion: str = ""  # Gemini only: the voice's emotion (EMOTIONS in gemini_stt.py)
     intensity: float = 0.0
+    assistant_query: bool = False  # addressed to Meebo; excluded from topic scoring
+    on_topic: float | None = None  # this line alone, scored after it arrives (Room._score_line), for the per-person report
 
 
 SegmentHandler = Callable[[Segment], Awaitable[None]]

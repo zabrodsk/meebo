@@ -14,12 +14,14 @@ import math
 import time
 import wave
 import hashlib
+import re
 
 from fastapi import WebSocket
 
-from . import audio_topic, calendar_graph, llm, speaker_names
+from . import audio_topic, calendar_graph, insights, llm, speaker_names, voice_questions, live_mood
 from .config import settings
-from .lines import line, LINES
+from .lines import line, named_drift, slot
+from .voice_messages import Facts, prepare_spoken, ready_text, warm_texts
 from .meeting import Meeting
 from .stt import Segment, make_stt
 from .tts import speak_pcm
@@ -36,6 +38,8 @@ LATEST_WORDS, CONTEXT_WORDS, CONTEXT_S = 25, 80, 150
 FOCUS_TAU_S = 1.5  # follow topic changes quickly at the three-second check cadence
 ON_TRACK_AT, OFF_TOPIC_BELOW = 0.6, 0.35  # score thresholds for ON TRACK / DRIFTING / OFF TOPIC
 OFF_NUDGE_S = 2  # wait after OFF TOPIC detection; demo mode speaks immediately
+# A named drift nudge waits this long for the tangent label, then for its live TTS, before the scripted line.
+LABEL_WAIT_S, NAMED_TTS_WAIT_S = 1.5, 2.5
 DRIFT_SAMPLE_S = 10  # the timeline gets a point at least this often
 BROADCAST_GAP_S = 0.25  # dashboards get at most 4 states a second
 DEVICE_IO_TIMEOUT_S = 2
@@ -97,13 +101,19 @@ class DeviceLink:
             await self.close()
             raise RuntimeError("box audio send failed") from exc
 
-    async def play(self, pcm: bytes) -> None:
-        """Send PCM at about real time, never more than 0.5 s ahead of the speaker."""
+    def streams(self, pcm: bytes) -> bool:
+        """Whether play(pcm, stream_new=True) streams: the box has no cache, or not this clip yet.
+        A cache upload during a meeting timed out against the mic stream and cut the link (14 Nov)."""
+        return not self.info.get("cached_audio") or hashlib.sha256(pcm).hexdigest()[:32] not in self._cached_clips
+
+    async def play(self, pcm: bytes, stream_new: bool = False) -> None:
+        """Play a clip the box has cached, else send PCM at about real time, never more than
+        0.5 s ahead of the speaker. `stream_new` streams a clip the box doesn't have yet instead of uploading it."""
         epoch = self._audio_epoch
         async with self._play_lock:
             if self.closed or epoch != self._audio_epoch:
                 return
-            if self.info.get("cached_audio"):
+            if not (self.streams(pcm) if stream_new else not self.info.get("cached_audio")):
                 self._current_play = asyncio.current_task()
                 try:
                     while self.paused and not self.closed:
@@ -234,24 +244,47 @@ class Room:
         self._topic_audio_bytes = 0
         self._topic_audio_checked = 0
         self._topic_audio_epoch = 0
+        self._mood_audio = bytearray()
+        self._mood_audio_at = 0.0
+        self._mood_epoch = 0
+        self._mood_checked_at = 0.0
+        self._mood_task: asyncio.Task | None = None
+        self.live_mood: dict | None = None
+        self._mood_error: str | None = None
         self._stt_pending = bytearray()
         self._stt_sender: asyncio.Task | None = None
         self._focus_at = 0.0
         self._off_since = 0.0
         self._off_nudge_timer: asyncio.TimerHandle | None = None
+        self._explain_task: asyncio.Task | None = None  # labels the latest status change (_explain)
         self._fired: set[str] = set()
         self._wav: wave.Wave_write | None = None
         self._tasks: set[asyncio.Task] = set()
+        self._line_tasks: set[asyncio.Task] = set()
+        self._messages: dict[str, tuple[Facts, asyncio.Task]] = {}
+        self._line_slots = asyncio.Semaphore(4)  # Gemini delivers a chunk's lines at once
+        self._voice_task: asyncio.Task | None = None
+        self._voice_epoch = 0
+        self._voice_partial_timer: asyncio.TimerHandle | None = None
+        self._voice_partial_is_query = False
+        self._voice_partial_answered = False
+        self._voice_guard_until = 0.0
+        self._voice_topic_after = 0.0
+        self._voice_armed_until = 0.0
+        self._voice_last = ("", 0.0)
+        self.voice_query: dict = {"status": "ready", "question": "", "answer": ""}
 
-    def spawn(self, coro) -> None:
+    def spawn(self, coro) -> asyncio.Task:
         """Run slow work (LLM, TTS) without stalling the device's audio stream."""
         task = asyncio.create_task(coro)
         self._tasks.add(task)
         task.add_done_callback(self._tasks.discard)
+        return task
 
     # ------------------------------------------------------------------ device
     async def attach(self, link: DeviceLink) -> None:
         old = self.device
+        self._cancel_voice()
         self.device = link
         if old and old is not link:
             old.closed = True
@@ -267,6 +300,7 @@ class Room:
     async def detach(self, link: DeviceLink) -> None:
         link.closed = True
         if self.device is link:
+            self._cancel_voice()
             self.device = None
             self._reset_audio_topic()
             log.info("device %s disconnected", link.id)
@@ -305,6 +339,8 @@ class Room:
                 self.meeting.env.append(dict(self.env))
         elif key == "muted":
             self.muted = bool(value)
+            if self.muted and self._cancel_voice():
+                await self.send({"type": "stop_audio"})
             self._reset_audio_topic()
             if self.muted and self.stt:
                 self.spawn(self._flush_stt(self.stt))
@@ -324,7 +360,8 @@ class Room:
             minutes = max(1, int(v.get("minutes", self.setup["minutes"])))
             ev = self.current_event()
             if ev:
-                self.spawn(self.start_meeting(ev["title"], ev["agenda"], minutes, ev["invitees"], source="calendar", people=people))
+                self.spawn(self.start_meeting(ev["title"], ev["agenda"], minutes, ev["invitees"], source="calendar", people=people,
+                                                     organizer=ev.get("organizer") or ""))
             else:
                 self.spawn(self.start_meeting("Meeting", minutes=minutes, people=people, source="setup"))
         elif key == "setup_cancel" and self.phase == "setup":
@@ -361,7 +398,7 @@ class Room:
     async def _warm_audio(self, link: DeviceLink) -> None:
         event = self.current_event()
         names = (event or {}).get("invitees", [])[:6]
-        texts = LINES["drift"] + LINES["back_on_topic"] + LINES["air"] + LINES["tone"] + LINES["participation"] + ["Submitted."]
+        texts = warm_texts()
         texts += [f"{name}, score, please." for name in names]
         for text in texts:
             if self.device is not link or link.closed or self.phase != "idle":
@@ -383,6 +420,14 @@ class Room:
             return  # never transcribe the box's own voice
         if self._wav:
             self._wav.writeframes(pcm)
+        if settings.gemini_key:
+            if self._mood_audio_at and time.monotonic() - self._mood_audio_at > 1.5:
+                self._mood_audio.clear()
+                self._mood_epoch += 1
+            self._mood_audio_at = time.monotonic()
+            self._mood_audio.extend(pcm)
+            del self._mood_audio[:-int(live_mood.WINDOW_S * BYTES_PER_S)]
+            self._kick_mood()
         if self._audio_topic_enabled:
             now = time.monotonic()
             if self._topic_audio_at and now - self._topic_audio_at > 1.5:
@@ -416,36 +461,288 @@ class Room:
     def _audio_topic_enabled(self) -> bool:
         return getattr(settings, "topic_provider", "text") == "gemini_audio"
 
-    def _reset_audio_topic(self) -> None:
+    def _reset_audio_topic(self, *, keep_stt: bool = False) -> None:
         self._topic_audio.clear()
         self._topic_audio_at = 0.0
         self._topic_audio_bytes = self._topic_audio_checked = 0
         self._topic_audio_epoch += 1  # invalidate calls spanning mute, pause or playback
-        self._stt_pending.clear()
+        self._mood_audio.clear()
+        self._mood_audio_at = 0.0
+        self._mood_epoch += 1
+        if not keep_stt:
+            self._stt_pending.clear()
 
     # ------------------------------------------------------------------ STT callbacks
     async def _on_segment(self, seg: Segment) -> None:
         if not self.meeting:
             return
         self.meeting.segments.append(seg)
+        revised = any(spk.startswith("voice_") for spk in [*seg.talk, *(k for k, _ in seg.runs)])
+        seg.assistant_query = (voice_questions.extract_wake(seg.text) is not None
+                               or (not revised and (self._voice_partial_is_query
+                                   or time.monotonic() < self._voice_armed_until)))
+        if not revised:
+            if self._voice_partial_timer:
+                self._voice_partial_timer.cancel()
+                self._voice_partial_timer = None
+            if not self._voice_partial_answered:
+                self._hear_voice(seg)
+            self._voice_partial_is_query = self._voice_partial_answered = False
+        if not seg.assistant_query:
+            task = asyncio.create_task(self._score_line(self.meeting, seg))
+            self._line_tasks.add(task)
+            task.add_done_callback(self._line_tasks.discard)
         if time.time() - seg.t < 10:
             self._topic_text_at = time.monotonic()
         self._kick_topic()
         await self.broadcast()
 
+    async def _score_line(self, m: Meeting, seg: Segment) -> None:
+        """Is this one line on the agenda? For the per-person report: the live score reads a window
+        of everyone's talk, so it can't say whose tangent it was."""
+        latest = "\n".join(f"{m.display_name(spk)}: {text}" for spk, text in seg.runs if text != "[speech]")
+        if not latest:
+            return
+        earlier = [s for s in m.segments if s.t <= seg.t and s is not seg][-4:]
+        context = "\n".join(f"{m.display_name(spk)}: {text}" for s in earlier for spk, text in s.runs)
+        try:
+            async with self._line_slots:
+                seg.on_topic, _ = await llm.topic_score(m.title, m.agenda, [x["text"] for x in m.parked], context, latest)
+        except Exception:
+            log.exception("line topic check failed")
+            return
+        await self.broadcast()
+
     async def _on_partial(self, text: str) -> None:
         if text.strip() and text != self.partial:
             self._topic_text_at = time.monotonic()
+        changed = text != self.partial
         self.partial = text
+        m = self.meeting
+        if (text.strip() and m and self.phase == "meeting" and not m.paused and not self.muted
+                and time.time() >= self.speaking_until and not self._voice_partial_answered
+                and not (self._voice_task and not self._voice_task.done())):
+            wake = voice_questions.extract_wake(text)
+            if wake is not None or time.monotonic() < self._voice_armed_until or self._voice_partial_is_query:
+                if not self._voice_partial_is_query:
+                    self.voice_query = {"status": "listening", "question": "", "answer": "", "at": time.time()}
+                    self.spawn(self.render(force=True))
+                self._voice_partial_is_query = True
+                self._hold_voice_question()
+                if wake == "":
+                    self._hear_voice(Segment(t=time.time(), text=text))
+                elif changed:
+                    if self._voice_partial_timer:
+                        self._voice_partial_timer.cancel()
+                    # Final commits normally win. A stable live question is the fallback
+                    # when Scribe keeps the sentence open despite a pause in speech.
+                    self._voice_partial_timer = asyncio.get_running_loop().call_later(
+                        1.0, self._answer_stable_partial, text, self._voice_epoch)
         self._kick_topic()
         await self.broadcast()
+
+    # ------------------------------------------------------------------ spoken questions
+    def _hold_voice_question(self) -> None:
+        self._cancel_messages()
+        self._voice_guard_until = time.monotonic() + 10
+        self._voice_topic_after = time.time()
+        self._off_since = 0.0
+        if self._off_nudge_timer:
+            self._off_nudge_timer.cancel()
+            self._off_nudge_timer = None
+        if self._topic_nudge_task and not self._topic_nudge_task.done():
+            self._topic_nudge_task.cancel()
+        self._reset_audio_topic(keep_stt=True)
+
+    def _answer_stable_partial(self, text: str, epoch: int) -> None:
+        self._voice_partial_timer = None
+        if self._voice_epoch != epoch or self.partial not in ("", text) or not self._voice_partial_is_query:
+            return
+        question = voice_questions.extract_wake(text)
+        question = text if question is None else question
+        if not voice_questions.complete_question(question):
+            return
+        self._hear_voice(Segment(t=time.time(), text=text))
+        self._voice_partial_answered = self._voice_task is not None and not self._voice_task.done()
+
+    def _voice_busy(self) -> bool:
+        return (self._voice_task is not None and not self._voice_task.done()) or time.monotonic() < self._voice_armed_until
+
+    def _cancel_voice(self) -> bool:
+        self._cancel_messages()
+        busy = self._voice_busy()
+        self._voice_epoch += 1
+        if self._voice_partial_timer:
+            self._voice_partial_timer.cancel()
+            self._voice_partial_timer = None
+        self._voice_partial_is_query = self._voice_partial_answered = False
+        self._voice_guard_until = 0.0
+        self._voice_armed_until = 0.0
+        if self._voice_task and not self._voice_task.done():
+            self._voice_task.cancel()
+        if busy:
+            self.voice_query = {**self.voice_query, "status": "cancelled"}
+            self.speaking_until = 0.0
+            self._speaking_left = 0.0
+        return busy
+
+    def _expire_voice(self, epoch: int) -> None:
+        if (epoch == self._voice_epoch and self.voice_query.get("status") == "listening"
+                and time.monotonic() >= self._voice_armed_until):
+            self._voice_armed_until = 0.0
+            self.voice_query["status"] = "ready"
+            self.spawn(self.broadcast())
+
+    def _hear_voice(self, seg: Segment) -> None:
+        m = self.meeting
+        if (not m or self.phase != "meeting" or m.paused or self.muted
+                or time.time() < self.speaking_until or not 0 <= time.time() - seg.t < 10
+                or any(s.startswith("voice_") for s in [*seg.talk, *(spk for spk, _ in seg.runs)])):
+            return
+        if self._voice_task and not self._voice_task.done():
+            return  # never queue answers behind an earlier spoken response
+        now = time.monotonic()
+        question = voice_questions.extract_wake(seg.text)
+        if question is None:
+            if now >= self._voice_armed_until:
+                return
+            question = seg.text.strip()
+        self._hold_voice_question()
+        if not question.strip(" .,!?:;"):
+            self._voice_armed_until = now + 8
+            self.voice_query = {"status": "listening", "question": "", "answer": "", "at": time.time()}
+            asyncio.get_running_loop().call_later(8, self._expire_voice, self._voice_epoch)
+            self.spawn(self.render(force=True))
+            return
+        self._voice_armed_until = 0.0
+        question = question[:500].strip()
+        key = re.sub(r"\W+", " ", question.lower()).strip()
+        if key == self._voice_last[0] and now - self._voice_last[1] < 5:
+            return
+        self._voice_last = (key, now)
+        self._voice_epoch += 1
+        self.voice_query = {"status": "thinking", "question": question, "answer": "", "at": time.time()}
+        self.spawn(self.render(force=True))
+        self._voice_task = self.spawn(self._answer_voice(m, self.device, question, self._voice_epoch))
+
+    def _voice_facts(self) -> dict:
+        now = time.time()
+        m = self.meeting if self.phase == "meeting" else None
+        facts = {"now": now, "phase": self.phase,
+                 "environment": {"temp_c": self.env.get("temp_c"), "rh": self.env.get("rh"),
+                                 "age_s": max(0, now - self.env["t"]) if self.env.get("t") else None},
+                 "meeting": None}
+        if m:
+            latest = m.drift[-1] if m.drift else {}
+            mood = self._current_mood()
+            facts["meeting"] = {
+                "title": m.title, "agenda": m.agenda, "agenda_items": [item for item, _ in m.agenda_items()],
+                "current_agenda": m.agenda_now(latest.get("agenda_item", "")),
+                "remaining_s": m.remaining_s(now), "focus": round(m.focus * 100) if m.focus is not None else None,
+                "status": latest.get("status"), "topic_reason": latest.get("reason"),
+                "topic_age_s": max(0, now - self._focus_at) if self._focus_at else None,
+                "mood": {"overall": mood.get("overall"), "summary": mood.get("summary"),
+                         "age_s": max(0, now - mood["t1"]) if mood.get("t1") else None} if mood else None,
+                "actions": [x["text"] for x in m.actions if x.get("text") and x["text"] != "…"],
+                "parked": [x["text"] for x in m.parked if x.get("text")], "talk_share": m.talk_share(),
+            }
+        return facts
+
+    async def _answer_voice(self, m: Meeting, device: DeviceLink | None, question: str, epoch: int) -> None:
+        def current():
+            return (epoch == self._voice_epoch and self.meeting is m and self.phase == "meeting"
+                    and not m.paused and not self.muted and self.device is device
+                    and device is not None and not device.closed)
+        try:
+            if not current():
+                self.voice_query["status"] = "unavailable"
+                return
+            await self.broadcast()
+            answer = await voice_questions.answer(question, self._voice_facts())
+            if not current():
+                return
+            self.voice_query.update(answer=answer, status="preparing")
+            await self.broadcast()
+            pcm = await asyncio.wait_for(speak_pcm(answer), 8)
+            if not current():
+                return
+            if not pcm:
+                self.voice_query["status"] = "audio_unavailable"
+                return
+            self.voice_query["status"] = "speaking"
+            await self.render(force=True)
+            if not current():
+                return
+            if device.streams(pcm):
+                self.speaking_until = time.time() + len(pcm) / BYTES_PER_S + 1.0
+            self._reset_audio_topic()
+            await device.play(pcm, stream_new=True)
+            if current():
+                self.voice_query["status"] = "answered"
+                log.info("voice question answered in %.0f ms", (time.time() - self.voice_query["at"]) * 1000)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            if epoch == self._voice_epoch:
+                self.voice_query["status"] = "error"
+            log.exception("voice question failed")
+        finally:
+            if epoch == self._voice_epoch:
+                self._voice_guard_until = time.monotonic() + 1
+                self._voice_topic_after = time.time()
+            await self.broadcast()
 
     def _stt_context(self) -> dict:
         m = self.meeting
         return {"title": m.title, "agenda": m.agenda, "invitees": m.invitees} if m else {}
 
+    def _current_mood(self) -> dict | None:
+        m = self.meeting
+        if (not m or self.phase != "meeting" or m.paused or self.muted
+                or not self.device or self.device.closed):
+            return None
+        return self.live_mood if self.live_mood and time.time() < self.live_mood["expires_at"] else None
+
+    def _kick_mood(self) -> None:
+        m = self.meeting
+        if (not settings.gemini_key or not m or self.phase != "meeting" or m.paused or self.muted
+                or time.time() < self.speaking_until or self._voice_busy()
+                or time.monotonic() < self._voice_guard_until):
+            return
+        if self._mood_task and not self._mood_task.done():
+            return
+        now = time.monotonic()
+        if (now - self._mood_checked_at < live_mood.EVERY_S
+                or now - self._mood_audio_at > 1.5
+                or len(self._mood_audio) < live_mood.MIN_AUDIO_S * BYTES_PER_S):
+            return
+        self._mood_checked_at = now
+        self._mood_task = self.spawn(self._check_mood(m, bytes(self._mood_audio), self._mood_epoch, time.time()))
+
+    async def _check_mood(self, m: Meeting, pcm: bytes, epoch: int, captured_at: float) -> None:
+        started = time.monotonic()
+        try:
+            result = await live_mood.score(llm._http(), pcm)
+        except Exception as exc:
+            if self.meeting is m and epoch == self._mood_epoch:
+                self._mood_error = type(exc).__name__
+                log.warning("live mood check failed: %s", self._mood_error)
+            return
+        if (self.meeting is not m or epoch != self._mood_epoch or self.phase != "meeting"
+                or m.paused or self.muted or time.time() < self.speaking_until):
+            return
+        was_heated = bool(self.live_mood and self.live_mood.get("heated"))
+        self.live_mood = {**result, "t0": captured_at - len(pcm) / BYTES_PER_S, "t1": captured_at,
+                          "expires_at": captured_at + live_mood.STALE_S,
+                          "latency_ms": round((time.monotonic() - started) * 1000), "source": "live_audio"}
+        self._mood_error = None
+        await self.render(force=True)
+        await self.broadcast()
+        if result.get("heated") and not was_heated:
+            self.spawn(self.nudge("tone", line("tone"), "HEATED", RED))
+
     async def _on_mood(self, mood: dict, t0: float, t1: float) -> None:
-        """One Gemini chunk's mood: keep it, take names from the attendee list, nudge if it turned hostile."""
+        """Keep the chunk's historical mood and names; live audio owns current warnings."""
         m = self.meeting
         if not m:
             return
@@ -466,8 +763,6 @@ class Room:
             m.segments.sort(key=lambda s: s.t)
         log.info("mood: %s tension=%s aggression=%s shouting=%s", mood.get("overall"), mood.get("tension"),
                  mood.get("aggression"), mood.get("shouting"))
-        if self.phase == "meeting" and (mood.get("aggression") or mood.get("shouting")):
-            await self.nudge("tone", line("tone"), "HEATED", RED)
         await self.render(force=True)
         await self.broadcast()
 
@@ -569,6 +864,8 @@ class Room:
         now = time.time()
         self._reset_audio_topic()
         if paused:
+            if self._cancel_voice():
+                await self.send({"type": "stop_audio"})
             m.pause(now)
             self._speaking_left = max(0.0, self.speaking_until - now)
             if self.stt:
@@ -590,13 +887,22 @@ class Room:
         except Exception as exc:
             log.warning("background STT flush: %s", type(exc).__name__)
 
-    async def start_meeting(self, title: str, agenda: str = "", minutes: float = 30, invitees=None, source="manual", started_at=None, people: int = 0) -> Meeting:
+    async def start_meeting(self, title: str, agenda: str = "", minutes: float = 30, invitees=None, source="manual", started_at=None, people: int = 0,
+                            organizer: str = "") -> Meeting:
         if self.phase == "meeting":
             await self.end_meeting()
         if self._rules_task and not self._rules_task.done():
             self._rules_task.cancel()
         self._cancel_rating()
-        self.meeting = Meeting(title=title or "Meeting", agenda=agenda, minutes=minutes, invitees=invitees or [], source=source, people=people)
+        self._cancel_voice()
+        self._voice_last = ("", 0.0)
+        self._voice_topic_after = 0.0
+        self.live_mood = None
+        self._mood_checked_at = 0.0
+        self._mood_error = None
+        self.voice_query = {"status": "ready", "question": "", "answer": ""}
+        self.meeting = Meeting(title=title or "Meeting", agenda=agenda, minutes=minutes, invitees=invitees or [], source=source, people=people,
+                               organizer=organizer)
         if started_at:
             self.meeting.started_at = started_at  # calendar meetings count down to their real end
         self.phase = "meeting"
@@ -634,6 +940,7 @@ class Room:
         m = self.meeting
         if not m or self.phase != "meeting":
             return
+        self._cancel_voice()
         if self._rules_task and not self._rules_task.done():
             self._rules_task.cancel()
         if self._off_nudge_timer:
@@ -668,6 +975,8 @@ class Room:
             self._wav.close()
             self._wav = None
         m.wrap = await llm.wrap_up(m.title, m.agenda, m.transcript(), m.stats_text())
+        if self._line_tasks:  # the last lines' scores belong in the saved report
+            await asyncio.wait(list(self._line_tasks), timeout=10)
         self._save(m)
         log.info("meeting ended: %s, email=%s", m.title, (m.wrap or {}).get("should_have_been_email"))
         # The verdict remains on screen; the rating task speaks each person's prompt.
@@ -768,11 +1077,62 @@ class Room:
         return True
 
     # ------------------------------------------------------------------ nudges
+    def _cancel_messages(self) -> None:
+        for _, task in self._messages.values():
+            if not task.done():
+                task.cancel()
+        self._messages.clear()
+
+    def _message_facts(self, **fields) -> Facts:
+        m = self.meeting
+        return Facts(agenda_item=m.agenda_now() if m else "",
+                     names=tuple([*m.invitees, *m.speaker_names.values()]) if m else (), **fields)
+
+    def _prepare_message(self, kind: str, facts: Facts) -> None:
+        m = self.meeting
+        if (not m or self.phase != "meeting" or m.paused or self.muted
+                or self._voice_busy() or time.monotonic() < self._voice_guard_until):
+            return
+        old = self._messages.get(kind)
+        if old and old[0] == facts:
+            return
+        if old and not old[1].done():
+            old[1].cancel()
+        recent = tuple(n["text"] for n in m.nudges[-8:])
+        self._messages[kind] = (facts, self.spawn(prepare_spoken(kind, facts, recent)))
+
+    def _message(self, kind: str, **fields) -> str:
+        """Consume prepared audio without adding a wait to the warning deadline."""
+        fallback = line(kind, **fields)
+        old = self._messages.pop(kind, None)
+        if old is None:
+            return fallback
+        facts, task = old
+        text = ready_text(task, fallback) if facts == self._message_facts(**fields) else fallback
+        if not task.done():
+            task.cancel()
+        return text
+
+    def _prepare_messages(self, remaining: float, warning: float) -> None:
+        facts = self._message_facts()
+        for kind in ("drift", "back_on_topic", "participation"):
+            self._prepare_message(kind, facts)
+        if "time_warning" not in self._fired and 0 < remaining <= warning + 5:
+            n = round(remaining / 60)
+            if n >= 2:
+                self._prepare_message("time_minutes", self._message_facts(n=n))
+            elif n == 1:
+                self._prepare_message("time_one", facts)
+            else:
+                self._prepare_message("time_seconds", self._message_facts(s=max(5, 5 * round(remaining / 5))))
+        if "time_up" not in self._fired and remaining <= 5:
+            self._prepare_message("time_up", facts)
+
     async def nudge(self, kind: str, text: str, headline: str, color: str = AMBER, essential: bool = False) -> bool:
         """Speak one short line. `essential` (time warnings, praise after a drift nudge) skips the per-meeting budget."""
         m = self.meeting
         now = time.time()
-        if not m or self.phase != "meeting" or m.paused:
+        if not m or self.phase != "meeting" or m.paused or self._voice_busy() or time.monotonic() < self._voice_guard_until:
             return False  # held: the rules run again after resume
         demo_drift = settings.demo and kind == "drift"
         budgeted = [n for n in m.nudges if n["kind"] not in ("time", "praise")]
@@ -797,17 +1157,23 @@ class Room:
         if settings.chime:
             await self.send({"type": "tone", "rtttl": CHIME})
         pcm = await speak_pcm(text)
-        if self.meeting is not m or self.phase != "meeting" or m.paused:
+        if (self.meeting is not m or self.phase != "meeting" or m.paused or self.muted or self._voice_busy()
+                or time.monotonic() < self._voice_guard_until):
             entry["spoken"] = False
             return False
         device = self.device  # it can drop while TTS runs
         if pcm and device and not device.closed:
             if settings.chime:
                 await asyncio.sleep(0.5)
-            if not device.info.get("cached_audio"):
+                if (self.meeting is not m or self.phase != "meeting" or m.paused or self.muted
+                        or self.device is not device or device.closed or self._voice_busy()
+                        or time.monotonic() < self._voice_guard_until):
+                    entry["spoken"] = False
+                    return False
+            if device.streams(pcm):
                 self.speaking_until = time.time() + len(pcm) / BYTES_PER_S + 1.0
             self._reset_audio_topic()
-            self.spawn(device.play(pcm))
+            self.spawn(device.play(pcm, stream_new=True))
         else:
             entry["spoken"] = False
             log.info("nudge %s not spoken: %s", kind, "box offline" if pcm else "no audio")
@@ -827,18 +1193,22 @@ class Room:
         return min(300.0, self.meeting.minutes * 60 * 0.25)
 
     async def _check_rules(self) -> None:
+        if self._voice_busy():
+            self._kick_topic()
+            return
         m, now = self.meeting, time.time()
         rem = m.remaining_s(now)
         warn = self._time_warning_s()
+        self._prepare_messages(rem, warn)
         if 0 < rem <= warn and "time_warning" not in self._fired:
             self._fired.add("time_warning")
             n = round(rem / 60)
-            spoken = (line("time_minutes", n=n) if n >= 2 else line("time_one") if n == 1
-                      else line("time_seconds", s=max(5, 5 * round(rem / 5))))
+            spoken = (self._message("time_minutes", n=n) if n >= 2 else self._message("time_one") if n == 1
+                      else self._message("time_seconds", s=max(5, 5 * round(rem / 5))))
             await self.nudge("time", spoken, "TIME SOON", AMBER, essential=True)
         elif rem <= 0 and "time_up" not in self._fired:
             self._fired.add("time_up")
-            await self.nudge("time", line("time_up"), "TIME", RED, essential=True)
+            await self.nudge("time", self._message("time_up"), "TIME", RED, essential=True)
 
         share = m.talk_share()
         talked = sum(m.talk_seconds().values())
@@ -850,7 +1220,7 @@ class Room:
             and max(share.values()) > 0.7
             and (len(share) >= 2 or m.headcount() >= 2)
         ):
-            if await self.nudge("participation", line("participation"), "OTHERS?", AMBER):
+            if await self.nudge("participation", self._message("participation"), "OTHERS?", AMBER):
                 self._fired.add("participation")
 
         start_temp = m.env[0].get("temp_c") if m.env else None
@@ -870,6 +1240,8 @@ class Room:
         Keep only the newest input while a call runs; never queue old transcript checks.
         """
         m, now = self.meeting, time.time()
+        if self._voice_busy() or time.monotonic() < self._voice_guard_until:
+            return
         if not m or self.phase != "meeting" or m.paused or self.muted or now < self.speaking_until or (self._drift_task and not self._drift_task.done()):
             return
         if self._audio_topic_enabled:
@@ -921,9 +1293,11 @@ class Room:
         CONTEXT_WORDS before them. Counted in words because Scribe may hold a fast exchange for
         15 s before committing it, and a committed segment's time is when it was committed."""
         m = self.meeting
-        since = time.time() - CONTEXT_S
-        runs = [(m.display_name(spk), text.split()) for seg in m.segments if seg.t >= since for spk, text in seg.runs]
-        if self.partial.strip():
+        since = max(time.time() - CONTEXT_S, self._voice_topic_after)
+        runs = [(m.display_name(spk), text.split()) for seg in m.segments
+                if seg.t >= since and not seg.assistant_query
+                and voice_questions.extract_wake(seg.text) is None for spk, text in seg.runs]
+        if self.partial.strip() and not self._voice_partial_is_query and voice_questions.extract_wake(self.partial) is None:
             runs.append(("(speaking now)", self.partial.split()))
 
         def take(n: int) -> str:
@@ -944,8 +1318,10 @@ class Room:
         m = self.meeting
         context, latest = self._talk_tail()
         started = time.monotonic()
+        voice_at = self._voice_topic_after
         p, source = await llm.topic_score(m.title, m.agenda, [x["text"] for x in m.parked], context, latest)
-        await self._apply_topic(m, p, source, started, context, latest)
+        if voice_at == self._voice_topic_after:
+            await self._apply_topic(m, p, source, started, context, latest)
 
     async def _audio_topic_check(self, pcm: bytes, epoch: int) -> None:
         m = self.meeting
@@ -979,7 +1355,8 @@ class Room:
 
     async def _apply_topic(self, m: Meeting, p: float, source: str, started: float,
                            context: str, latest: str, tau: float = FOCUS_TAU_S) -> None:
-        if self.meeting is not m or self.phase != "meeting" or m.paused or self.muted:
+        if (self.meeting is not m or self.phase != "meeting" or m.paused or self.muted
+                or self._voice_busy() or time.monotonic() < self._voice_guard_until):
             return
         self._topic_latency_ms = round((time.monotonic() - started) * 1000)
         self._topic_source = source
@@ -1001,8 +1378,7 @@ class Room:
             m.drift.append(entry)
             if changed:
                 log.info("topic: %s (score %d, p %.2f by %s)", status, entry["score"], p, source)
-                if latest.strip():
-                    self.spawn(self._explain(m, entry, context, latest))
+                self._explain_task = self.spawn(self._explain(m, entry, context, latest)) if latest.strip() else None
         was_off = bool(self._off_since)
         self._off_since = (self._off_since or now) if status == "off_topic" else 0.0
         if status != "off_topic" and self._off_nudge_timer:
@@ -1025,27 +1401,58 @@ class Room:
             self.spawn(self._topic_nudges(m, "off_topic"))
 
     async def _topic_nudges(self, m: Meeting, status: str) -> None:
-        if self.meeting is not m or self.phase != "meeting" or m.paused:
+        if (self.meeting is not m or self.phase != "meeting" or m.paused
+                or self._voice_busy() or time.monotonic() < self._voice_guard_until):
             return
         now = time.time()
         if status == "on_topic" and "drift" in self._fired:
             self._fired.discard("drift")  # back on track: the next drift may be nudged again
-            await self.nudge("praise", line("back_on_topic"), "ON TRACK", GREEN, essential=True)
+            await self.nudge("praise", self._message("back_on_topic"), "ON TRACK", GREEN, essential=True)
         if self._off_since and now - self._off_since >= (0 if settings.demo else OFF_NUDGE_S) and "drift" not in self._fired:
             # The deadline and a classifier result may arrive together.
             self._fired.add("drift")
             try:
-                if not await self.nudge("drift", line("drift"), "OFF TOPIC", RED):
+                text = await self._drift_line(m)
+                if not self._off_since or self.meeting is not m:
+                    self._fired.discard("drift")  # back on topic while the line was rendered
+                elif not await self.nudge("drift", text, "OFF TOPIC", RED):
                     self._fired.discard("drift")
             except BaseException:
                 self._fired.discard("drift")
                 raise
 
-    async def _explain(self, m: Meeting, entry: dict, context: str, latest: str) -> None:
-        """Name what the room is on about, for the dashboard. The score never waits for this."""
+    async def _explain(self, m: Meeting, entry: dict, context: str, latest: str) -> dict:
+        """Name what the room is on about, for the dashboard and the drift nudge. The score never waits for this."""
         out = await llm.check_drift(m.title, m.agenda, [p["text"] for p in m.parked], context, latest)
         entry["topic"], entry["reason"] = out.get("topic", ""), out.get("reason", "")
         await self.broadcast()
+        return out
+
+    async def _drift_line(self, m: Meeting) -> str:
+        """The drift nudge naming the tangent and the agenda item that's up, rendered live.
+        The scripted line when the label or its audio isn't ready in time, or fails slot()."""
+        task = self._explain_task
+        if not settings.named_drift or task is None:
+            return self._message("drift")
+        await asyncio.wait({task}, timeout=LABEL_WAIT_S)
+        if not task.done() or task.cancelled() or task.exception():
+            log.info("named drift: no tangent label within %.1f s", LABEL_WAIT_S)
+            return self._message("drift")
+        out = task.result() or {}
+        names = [*m.invitees, *m.speaker_names.values()]
+        banned = {w.lower() for name in names for w in re.findall(r"\w{3,}", name)}
+        tangent = slot(out.get("tangent", ""), 3, banned)
+        if not tangent:
+            return self._message("drift")
+        text = named_drift(tangent, slot(m.agenda_now(out.get("agenda_item", "")), 6, banned))
+        try:
+            pcm = await asyncio.wait_for(speak_pcm(text), NAMED_TTS_WAIT_S)  # cached: nudge() reads it back
+        except TimeoutError:
+            pcm = None
+        if not pcm:
+            log.info("named drift: no audio within %.1f s for %r", NAMED_TTS_WAIT_S, text)
+            return self._message("drift")
+        return text
 
     # ------------------------------------------------------------------ rendering
     async def send(self, msg: dict) -> None:
@@ -1072,9 +1479,9 @@ class Room:
             rem = m.remaining_s(now)
             status = m.drift[-1]["status"] if m.drift else "on_topic"
             title, color = {"on_topic": ("ON TRACK", GREEN), "drifting": ("DRIFTING", AMBER), "off_topic": ("OFF TOPIC", RED)}[status]
-            last = m.moods[-1] if m.moods else None
-            if last and (last.get("aggression") or last.get("shouting")) and now - last["t1"] < 600:
-                title, color = "HEATED", RED  # Gemini heard it in the last chunk
+            last = self._current_mood()
+            if last and last.get("heated"):
+                title, color = "HEATED", RED
             mins, secs = divmod(int(abs(rem)), 60)
             line = f"{mins}:{secs:02d} left" if rem >= 0 else f"+{mins}:{secs:02d} over"
             if rem < 0:
@@ -1082,10 +1489,20 @@ class Room:
                 grid = {"type": "grid", "mode": "pulse" if -rem > settings.gap(300) else "solid", "color": RED}
             else:
                 grid = {"type": "grid", "mode": "bar", "color": color, "value": round(max(0.0, rem) / (m.minutes * 60), 2)}
+            answering = self._voice_busy() or time.monotonic() < self._voice_guard_until
+            if answering:
+                stage = self.voice_query.get("status")
+                label = {"listening": "LISTENING", "thinking": "THINKING", "preparing": "THINKING",
+                         "speaking": "ANSWERING", "answered": "DONE",
+                         "error": "TRY AGAIN", "audio_unavailable": "TRY AGAIN"}.get(stage, "LISTENING")
+                dots = "." * (1 + int(now) % 3) if label in ("LISTENING", "THINKING", "ANSWERING") else ""
+                title, color = label + dots, BLUE
+                grid = {"type": "grid", "mode": "pulse", "color": BLUE}
             # remaining_s lets the box keep counting down by itself if the link drops.
             ui = {"type": "ui", "title": title, "line": line, "color": color, "remaining_s": int(rem)}
-            if m.focus is not None:
-                ui["score"] = round(m.focus * 100)  # the live on-topic score, drawn next to the clock
+            score = m.score(now)
+            if score is not None and not answering:
+                ui["score"] = score  # overall meeting quality; topic status above stays responsive
             return ui, grid
         if self.phase == "rating":
             wrap = self.meeting.wrap if self.meeting else None
@@ -1128,6 +1545,7 @@ class Room:
             "level": self.last_level,
             "env": self.env,
             "partial": self.partial,
+            "voice_query": dict(self.voice_query),
             "stt": getattr(self.stt, "status", "idle"),
             "topic_feedback": {"checked_at": self._focus_at or None,
                                "latency_ms": self._topic_latency_ms, "source": self._topic_source,
@@ -1139,8 +1557,11 @@ class Room:
             "demo": settings.demo,
             "rating_until": self.rating_until if self.phase == "rating" else None,
             "rating_busy": self._rating_busy,
-            "meeting": m.to_json() if m else None,
+            "meeting": {**m.to_json(), "live_mood": self._current_mood(),
+                        "mood_feedback": {"interval_s": live_mood.EVERY_S, "window_s": live_mood.WINDOW_S,
+                                          "error": self._mood_error}} if m else None,
             "history": self.history[-20:],
+            "leaderboard": self.leaderboard(),
             "calendar": self.calendar,
             "calendar_source": calendar_graph.source(),
             "teams": self._teams_state(),
@@ -1207,6 +1628,15 @@ class Room:
     def _summary(d: dict) -> dict:
         wrap = d.get("wrap") or {}
         return {
+            "ended_at": d.get("ended_at"),
+            "headcount": d.get("headcount"),
+            "on_topic_share": d.get("on_topic_share"),
+            "organizer": d.get("organizer") or "",
+            "invitees": d.get("invitees") or [],
+            "score_parts": d.get("score_parts") or {},
+            "tone": d.get("tone"),
+            "summary": wrap.get("summary"),
+            "speaker_stats": d.get("speaker_stats") or [],
             "id": d["id"],
             "title": d["title"],
             "started_at": d["started_at"],
@@ -1217,7 +1647,36 @@ class Room:
             "email": wrap.get("should_have_been_email"),
         }
 
+    def leaderboard(self) -> list[dict]:
+        """People across the kept meetings, best average rating first. Only named people:
+        "Speaker 2" in one meeting is not the same person as in the next."""
+        people: dict[str, dict] = {}
+        for h in self.history:
+            stats = [x for x in h.get("speaker_stats") or [] if x.get("named")]
+            for i, x in enumerate(stats):
+                p = people.setdefault(x["name"].casefold(), {"name": x["name"], "meetings": 0, "ratings": [], "on_topic": [],
+                                                             "talk_s": 0.0, "best": 0})
+                p["meetings"] += 1
+                p["ratings"].append(x["rating"])
+                if x.get("on_topic") is not None:
+                    p["on_topic"].append(x["on_topic"])
+                p["talk_s"] += x.get("talk_s") or 0
+                p["best"] += i == 0 and len(stats) > 1
+        avg = lambda xs: sum(xs) / len(xs) if xs else None
+        out = [{"name": p["name"], "meetings": p["meetings"], "rating": round(avg(p["ratings"])), "last": p["ratings"][-1],
+                "on_topic": avg(p["on_topic"]), "talk_min": round(p["talk_s"] / 60, 1), "best": p["best"]}
+               for p in people.values()]
+        return sorted(out, key=lambda p: (-p["rating"], -p["meetings"]))
+
+    def insights(self, days: int = 28) -> dict:
+        """The manager's overview over the last `days` (insights.py)."""
+        return insights.overview(self.history, days)
+
     def _load_history(self) -> list[dict]:
+        if settings.mock_history:  # demo meetings in memory; archives from before per-person stats stay hidden
+            from . import mock_history
+
+            return mock_history.history()
         folder = settings.data_dir / "meetings"
         out = []
         for p in sorted(folder.glob("*.json")) if folder.exists() else []:

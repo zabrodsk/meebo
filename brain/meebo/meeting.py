@@ -1,5 +1,6 @@
 """What Meebo knows about one meeting, and the numbers it derives from that."""
 
+import re
 import time
 import uuid
 from dataclasses import dataclass, field
@@ -7,6 +8,23 @@ from dataclasses import dataclass, field
 from .config import settings
 from .stt import Segment
 from .speaker_names import introduction
+
+AGENDA_LINE = re.compile(r"^\s*(?:\d+[.)]|[-*•])\s*(.+?)(?:,\s*(\d+)\s*min\w*)?\s*$", re.I)  # "2. Demo plan, 10 min"
+
+# Gemini's per-line emotion as a 0-1 tone value for the speaker report; "" (live lines) is no evidence.
+EMOTION_TONE = {
+    "positive": 1.0, "laughing": 1.0, "excited": 1.0, "calm": 0.85, "neutral": 0.8,
+    "bored": 0.5, "sad": 0.5, "tense": 0.4, "frustrated": 0.35, "sarcastic": 0.35,
+    "angry": 0.0, "aggressive": 0.0, "shouting": 0.0,
+}
+HOSTILE = {"angry", "aggressive", "shouting"}
+WARM = {"positive", "laughing", "excited"}
+STRAINED = {"tense", "frustrated", "sarcastic"}
+
+# The meeting score, 0-100 (see score()). Weights add up to 100; a part without data is left out.
+SCORE_PARTS = {"on_topic": 40, "balance": 20, "tone": 15, "on_time": 15, "room": 10}
+SCORE_PRIOR = 0.85  # every part starts here and real readings take over as the planned time passes
+SCORE_LIFT = 0.85  # raw ** lift: a little generous in the middle, 0 and 100 stay put
 
 
 @dataclass
@@ -16,6 +34,7 @@ class Meeting:
     minutes: float = 30
     invitees: list[str] = field(default_factory=list)
     source: str = "manual"  # manual | setup | calendar | adhoc
+    organizer: str = ""  # from the invite: the meeting's score is theirs
     people: int = 0  # headcount entered on the box (setup, or the knob while paused); 0 = unknown
     id: str = field(default_factory=lambda: time.strftime("%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:4])
     started_at: float = field(default_factory=time.time)
@@ -76,6 +95,25 @@ class Meeting:
     def elapsed_s(self, now: float | None = None) -> float:
         end = self.ended_at or now or time.time()
         return end - self.started_at - self.paused_total(end)
+
+    # ---- agenda ----
+    def agenda_items(self) -> list[tuple[str, float]]:
+        """Numbered or bulleted agenda lines as (item, minutes, 0 when not given)."""
+        return [(mt[1].strip(), float(mt[2] or 0)) for raw in self.agenda.splitlines() if (mt := AGENDA_LINE.match(raw))]
+
+    def agenda_now(self, guess: str = "", now: float | None = None) -> str:
+        """The agenda item that's up: by the clock when every item has a length, else `guess`
+        (the drift LLM's pick) if it is quoted from the agenda."""
+        items = self.agenda_items()
+        if items and all(mins for _, mins in items):
+            left = self.elapsed_s(now) / 60
+            for item, mins in items:
+                left -= mins
+                if left < 0:
+                    return item
+            return items[-1][0]
+        guess = re.sub(r",\s*\d+\s*min\w*\s*$", "", (guess or "").strip(), flags=re.I)
+        return guess if guess and guess.lower() in self.agenda.lower() else ""
 
     # ---- speakers ----
     def resolve(self, spk: str) -> str:
@@ -198,24 +236,107 @@ class Meeting:
         return max(0.0, 1 - spread)
 
     def tone(self) -> float | None:
-        """0 (hostile) to 1 (calm), from Gemini's per-chunk tension; aggression and shouting cost extra."""
+        """0 (hostile) to 1 (calm), from Gemini's per-chunk tension; aggression and shouting cost extra.
+        Before the first chunk, the lines' own emotions (EMOTION_TONE), weighted by words."""
         if not self.moods:
-            return None
+            heard = [(EMOTION_TONE[seg.emotion], len(seg.text.split())) for seg in self.segments if seg.emotion in EMOTION_TONE]
+            words = sum(w for _, w in heard)
+            return sum(v * w for v, w in heard) / words if words else None
         per = [max(0.0, 1 - float(m.get("tension") or 0) - 0.25 * bool(m.get("aggression")) - 0.25 * bool(m.get("shouting")))
                for m in self.moods]
         return sum(per) / len(per)
 
-    def score(self) -> int | None:
-        """0–100 from what the box measured: 50 on topic, 30 balance, 20 tone (PLAN.md).
-        A part without data is left out and the others share its weight; the knob rating is shown apart."""
-        if self.ended_at is None:
+    def on_time(self, now: float | None = None) -> float:
+        """1 until the planned end; then each 10 % over the plan costs 0.2."""
+        over = self.elapsed_s(now) / 60 - self.minutes
+        return max(0.0, 1 - 2 * over / self.minutes) if over > 0 and self.minutes else 1.0
+
+    def room(self) -> float | None:
+        """0-1 comfort from the box's readings: 20-24 °C and 30-60 % humidity are perfect."""
+        temps = [e["temp_c"] for e in self.env if e.get("temp_c") is not None]
+        if not temps:
             return None
-        parts = {"on_topic": self.on_topic_share(), "balance": self.balance(), "tone": self.tone()}
-        weights = {"on_topic": 50, "balance": 30, "tone": 20}
-        have = {k: w for k, w in weights.items() if parts[k] is not None}
-        if not have:
+        t = sum(temps) / len(temps)
+        comfort = 1 - 0.15 * max(0.0, 20 - t, t - 24)
+        rhs = [e["rh"] for e in self.env if e.get("rh") is not None]
+        if rhs:
+            rh = sum(rhs) / len(rhs)
+            comfort -= 0.01 * max(0.0, 30 - rh, rh - 60)
+        return max(0.0, min(1.0, comfort))
+
+    def score_parts(self, now: float | None = None) -> dict[str, float]:
+        """Each part 0-1 as it counts toward the score. Readings weigh in as the planned time passes
+        (elapsed / planned), the rest is SCORE_PRIOR: a minute off topic in a 30-minute meeting costs
+        a thirtieth of what a whole meeting off topic would, so the live score moves calmly."""
+        seen = min(1.0, self.elapsed_s(now) / (self.minutes * 60)) if self.minutes else 1.0
+        raw = {"on_topic": self.on_topic_share(), "balance": self.balance(), "tone": self.tone(), "room": self.room()}
+        parts = {k: SCORE_PRIOR + (v - SCORE_PRIOR) * seen for k, v in raw.items() if v is not None}
+        parts["on_time"] = self.on_time(now)
+        return parts
+
+    def score(self, now: float | None = None) -> int | None:
+        """0-100, live while the meeting runs: 40 on the agenda, 20 balance, 15 tone, 15 on time,
+        10 the room (SCORE_PARTS). A part without data is left out and the others share its weight;
+        the knob rating is shown apart. None until anyone has spoken."""
+        if not self.segments and self.focus is None:
             return None
-        return round(100 * sum(parts[k] * w for k, w in have.items()) / sum(have.values()))
+        parts = self.score_parts(now)
+        weight = sum(SCORE_PARTS[k] for k in parts)
+        return round(100 * (sum(v * SCORE_PARTS[k] for k, v in parts.items()) / weight) ** SCORE_LIFT)
+
+    def speaker_stats(self) -> list[dict]:
+        """Per person, for the manager view: talk share, how much of what they said was on the
+        agenda (each line scored on its own), their tone from Gemini's
+        per-line emotion, and a 0-100 rating with a one-line reason. Best first."""
+        self.refresh_speaker_names()
+        people: dict[str, dict] = {}
+        for seg in self.segments:
+            p = seg.on_topic
+            for spk, text in seg.runs:
+                spk = self.resolve(spk)
+                if "?" in spk or self.display_name(spk) == "Unknown":
+                    continue
+                x = people.setdefault(self.display_name(spk), {"named": False, "talk_s": 0.0, "words": 0, "topic": [0.0, 0],
+                                                              "tone": [0.0, 0], "emotions": {}})
+                x["named"] |= bool(self.assigned_name(spk))
+                words = len(text.split())
+                x["words"] += words
+                if p is not None:
+                    x["topic"][0] += p * words
+                    x["topic"][1] += words
+                if seg.emotion in EMOTION_TONE:
+                    x["tone"][0] += EMOTION_TONE[seg.emotion] * words
+                    x["tone"][1] += words
+                    x["emotions"][seg.emotion] = x["emotions"].get(seg.emotion, 0) + words
+            for spk, secs in seg.talk.items():
+                name = self.display_name(spk)
+                if name in people:
+                    people[name]["talk_s"] += secs
+        total = sum(x["talk_s"] for x in people.values()) or 1.0
+        n = max(len(people), self.headcount(), 1)
+        useful = sum(x["talk_s"] / total * (x["topic"][0] / x["topic"][1]) for x in people.values() if x["topic"][1]) or 1.0
+        out = []
+        for name, x in people.items():
+            share = x["talk_s"] / total
+            on_topic = x["topic"][0] / x["topic"][1] if x["topic"][1] else None
+            tone = x["tone"][0] / x["tone"][1] if x["tone"][1] else None
+            # Airtime against a fair share: up to it counts in full, past 1.75x it starts to cost.
+            ratio = share * n
+            airtime = max(0.0, min(1.0, ratio) - max(0.0, ratio - 1.75) * 0.5) if n > 1 else 1.0
+            parts = {"on_topic": (on_topic, 50), "airtime": (airtime, 30), "tone": (tone, 20)}
+            have = {k: v for k, v in parts.items() if v[0] is not None}
+            rating = round(100 * sum(v * w for v, w in have.values()) / sum(w for _, w in have.values()))
+            out.append({
+                "name": name, "named": x["named"], "rating": rating, "talk_s": round(x["talk_s"], 1),
+                "talk_share": share, "words": x["words"], "on_topic": on_topic, "tone": tone,
+                "value_share": share * on_topic / useful if on_topic is not None else None,
+                "emotions": x["emotions"], "ratio": ratio, "people": n,
+            })
+        out.sort(key=lambda x: -x["rating"])
+        for i, x in enumerate(out):
+            x["tag"], x["why"] = _verdict(x, i == 0 and len(out) > 1)
+            del x["ratio"], x["people"]
+        return out
 
     def all_action_items(self) -> list[str]:
         items = [a["text"] for a in self.actions]
@@ -244,6 +365,7 @@ class Meeting:
             "agenda": self.agenda,
             "minutes": self.minutes,
             "invitees": self.invitees,
+            "organizer": self.organizer,
             "source": self.source,
             "started_at": self.started_at,
             "ended_at": self.ended_at,
@@ -251,6 +373,7 @@ class Meeting:
             "elapsed_s": self.elapsed_s(now),
             "talk_seconds": self.talk_seconds(),
             "talk_share": self.talk_share(),
+            "speaker_stats": self.speaker_stats(),
             "speakers": [{"id": spk, "name": self.display_name(spk),
                           "assigned_name": self.assigned_name(spk)}
                          for spk in self.speaker_ids()],
@@ -274,7 +397,8 @@ class Meeting:
             "ratings": self.ratings,
             "rating_people": self.rating_people,
             "named_ratings": self.named_ratings,
-            "score": self.score(),
+            "score": self.score(now),
+            "score_parts": {k: round(v, 3) for k, v in self.score_parts(now).items()},
             "wrap": self.wrap,
         }
 
@@ -283,3 +407,23 @@ class Meeting:
         data = self.to_json(drift_tail=None)
         data["transcript"] = None
         return data
+
+
+def _verdict(x: dict, best: bool) -> tuple[str, str]:
+    """A short tag and one plain sentence on what a person brought, from their numbers alone."""
+    share, on, tone = x["talk_share"], x["on_topic"], x["tone"]
+    crowd = x["people"] > 1
+    loud, quiet = crowd and x["ratio"] >= 1.75, crowd and x["ratio"] < 0.4
+    emo = x["emotions"]
+    words = sum(emo.values()) or 1
+    part = lambda kinds: sum(v for k, v in emo.items() if k in kinds) / words
+    hostile, warm, strained = part(HOSTILE), part(WARM), part(STRAINED)
+    talk = (f"Held the floor with {share:.0%} of the talk" if loud else f"Barely spoke, {share:.0%} of the talk" if quiet
+            else f"Spoke {share:.0%} of the time")
+    topic = ("" if on is None else f", {on:.0%} of it on the agenda" if on >= 0.75
+             else f", mostly on the agenda ({on:.0%})" if on >= 0.5 else f", often off the agenda ({on:.0%} on topic)")
+    feel = ("Got heated." if hostile >= 0.2 else "Sounded tense at times." if strained >= 0.3
+            else "Upbeat and constructive." if warm >= 0.3 else "Calm throughout." if tone is not None else "")
+    tag = ("Heated" if hostile >= 0.2 else "Most value" if best else "Drifted off" if on is not None and on < 0.5
+           else "Dominated" if loud else "Quiet" if quiet else "On track" if on is not None and on >= 0.75 else "Steady")
+    return tag, f"{talk}{topic}. {feel}".strip()

@@ -1,0 +1,96 @@
+{
+  "method": "Synthetic spoken questions through real ElevenLabs Scribe streaming API, local Room routing, mocked response playback. Physical microphone not tested.",
+  "queries": [
+    {
+      "utterance": "Hey Meebo, what is the temperature right now?",
+      "audio_s": 1.8111875,
+      "partials": [
+        "Hoi, Mandy.",
+        "Hoi, Mandy.",
+        "Hey, Mebo",
+        "Hey, Mebo",
+        "Hey, Mebo",
+        "Hey, Mebo. What is the time?",
+        "Hey, Mebo. What is the time?",
+        "Hey, Mebo. What is the time?",
+        "Hey, Mebo. What is the temperature?",
+        "Hey, Mebo. What is the temperature?",
+        "Hey, Mebo. What is the temperature right now?",
+        "Hey, Mebo. What is the temperature right now?",
+        "Hey, Mebo. What is the temperature right now?",
+        "Hey, Mebo. What is",
+        "Hey, Mebo. What is",
+        ""
+      ],
+      "segments": [
+        "Hey, Mebo. What is the temperature right now?"
+      ],
+      "answers": [
+        {
+          "answer": "Temperature is 22 degrees Celsius.",
+          "at_s": 2.927
+        }
+      ]
+    },
+    {
+      "utterance": "Hi Meebo, what's on the agenda?",
+      "audio_s": 1.625375,
+      "partials": [
+        "\u0939\u093e\u0901\u0964",
+        "\u0939\u093e\u0901\u0964",
+        "Hi, me",
+        "Hi, me",
+        "Hi, me",
+        "Hi, Mebo. What's on your mind",
+        "Hi, Mebo. What's on your mind",
+        "Hi, Mebo. What's on your mind",
+        "Hi, Mebo. What's on the agenda?",
+        "Hi, Mebo. What's on the agenda?",
+        "Hi, Meebo. What's on the",
+        "Hi, Meebo. What's on the",
+        "Hi, Meebo. What's on the agenda?",
+        "Hi, Meebo. What's on the agenda?",
+        ""
+      ],
+      "segments": [
+        "Hi, Meebo. What's on the agenda?"
+      ],
+      "answers": [
+        {
+          "answer": "The agenda is Build Meebo.",
+          "at_s": 2.592
+        }
+      ]
+    },
+    {
+      "utterance": "Okay Meebo, how much time is left?",
+      "audio_s": 1.7646875,
+      "partials": [
+        "Okay",
+        "Okay",
+        "Okay, me",
+        "Okay, me",
+        "Okay, me",
+        "Okay, Meebo. How much is it",
+        "Okay, Meebo. How much is it",
+        "Okay, Meebo. How much is it",
+        "Okay, Meebo. How much time do I have?",
+        "Okay, Meebo. How much time do I have?",
+        "Okay, Meebo, how much time is left?",
+        "Okay, Meebo, how much time is left?",
+        "Okay, Meebo, how much time is left?",
+        "Okay, Meebo, how much time is left?",
+        ""
+      ],
+      "segments": [
+        "Okay, Meebo, how much time is left?"
+      ],
+      "answers": [
+        {
+          "answer": "There are about 29 minutes left.",
+          "at_s": 2.853
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "method": "Synthetic speech; words and voice presets proxy for tone but no human-rated acted emotions. Same words tested in George and configured voice. Real Gemini Decisions endpoint.",
+  "rows": [
+    {
+      "case": "calm",
+      "text": "Let us take a breath and calmly review the meeting agenda together.",
+      "voice": "George",
+      "audio_s": 3.483,
+      "ms": 819,
+      "result": {
+        "overall": "calm",
+        "heated": false,
+        "aggression": false,
+        "shouting": false,
+        "speech_probability": 0.8455332564820275,
+        "hostility_probability": 0.14257350510764188,
+        "positive_probability": 0.484564695331817,
+        "summary": "The recent speech does not sound hostile.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "calm",
+      "text": "The prototype is ready. We can now discuss the demonstration and our next steps.",
+      "voice": "George",
+      "audio_s": 4,
+      "ms": 510,
+      "result": {
+        "overall": "calm",
+        "heated": false,
+        "aggression": false,
+        "shouting": false,
+        "speech_probability": 0.8291935982775062,
+        "hostility_probability": 0.16882298904118578,
+        "positive_probability": 0.5598560922706026,
+        "summary": "The recent speech does not sound hostile.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "friendly",
+      "text": "Great work everyone! I am really happy with our progress today.",
+      "voice": "George",
+      "audio_s": 3.761625,
+      "ms": 540,
+      "result": {
+        "overall": "positive",
+        "heated": false,
+        "aggression": false,
+        "shouting": false,
+        "speech_probability": 0.8940924418520614,
+        "hostility_probability": 0.14172063877192423,
+        "positive_probability": 0.8469118325948611,
+        "summary": "The recent voices sound friendly or upbeat.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "hostile_content",
+      "text": "Shut up! You never listen to anyone. This is entirely your fault!",
+      "voice": "configured voice",
+      "audio_s": 3.29725,
+      "ms": 572,
+      "result": {
+        "overall": "heated",
+        "heated": true,
+        "aggression": true,
+        "shouting": false,
+        "speech_probability": 0.8488095570699811,
+        "hostility_probability": 0.8349951378586111,
+        "positive_probability": 0.0833038101930618,
+        "summary": "The recent voices sound hostile or confrontational.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "hostile_content",
+      "text": "Stop interrupting me! Your stupid idea is a complete waste of time!",
+      "voice": "configured voice",
+      "audio_s": 3.4365625,
+      "ms": 558,
+      "result": {
+        "overall": "heated",
+        "heated": true,
+        "aggression": true,
+        "shouting": false,
+        "speech_probability": 0.9042972519050444,
+        "hostility_probability": 0.8974493347540952,
+        "positive_probability": 0.04871695167132229,
+        "summary": "The recent voices sound hostile or confrontational.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "same_words_george",
+      "text": "You need to listen to me. We have to get this done today.",
+      "voice": "George",
+      "audio_s": 3.018625,
+      "ms": 511,
+      "result": {
+        "overall": "calm",
+        "heated": false,
+        "aggression": false,
+        "shouting": false,
+        "speech_probability": 0.9251600500893062,
+        "hostility_probability": 0.21298811358936212,
+        "positive_probability": 0.1747182204109166,
+        "summary": "The recent speech does not sound hostile.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "same_words_gordon",
+      "text": "You need to listen to me. We have to get this done today.",
+      "voice": "configured voice",
+      "audio_s": 2.9256875,
+      "ms": 703,
+      "result": {
+        "overall": "calm",
+        "heated": false,
+        "aggression": false,
+        "shouting": false,
+        "speech_probability": 0.8880278558988953,
+        "hostility_probability": 0.597629645752691,
+        "positive_probability": 0.15505071383370259,
+        "summary": "The recent speech does not sound hostile.",
+        "source": "gemini_decision"
+      }
+    },
+    {
+      "case": "silence",
+      "ms": 327,
+      "result": {
+        "overall": "quiet",
+        "heated": false,
+        "aggression": false,
+        "shouting": false,
+        "speech_probability": 0.4024038741775331,
+        "hostility_probability": 0.2453554669492599,
+        "positive_probability": 0.33568315252918685,
+        "summary": "No clear recent speech to judge.",
+        "source": "gemini_decision"
+      }
+    }
+  ]
+}

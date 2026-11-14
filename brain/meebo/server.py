@@ -111,11 +111,14 @@ class StartBody(BaseModel):
     agenda: str = ""
     minutes: float = 30
     invitees: list[str] = []
+    organizer: str = ""
 
 
 class TextBody(BaseModel):
     text: str
     speaker: str = "speaker_0"
+    emotion: str = ""  # as Gemini would hear it (gemini_stt.EMOTIONS); "" = a live line
+    intensity: float = 0.0
 
 
 class RateBody(BaseModel):
@@ -198,10 +201,24 @@ async def state(request: Request):
     return room.state()
 
 
+@app.get("/api/insights")
+async def insights(request: Request, days: int = 28):
+    _check(request)
+    return room.insights(max(1, min(days, 366)))
+
+@app.get("/api/meetings/{meeting_id}")
+async def meeting_report(meeting_id: str, request: Request):
+    """One kept meeting's report, for the manager tab's drill-down (history has more than the live 20)."""
+    _check(request)
+    for h in room.history:
+        if h["id"] == meeting_id:
+            return h
+    raise HTTPException(404, "no such meeting")
+
 @app.post("/api/meeting/start")
 async def start(body: StartBody, request: Request):
     _check(request)
-    m = await room.start_meeting(body.title, body.agenda, body.minutes, body.invitees)
+    m = await room.start_meeting(body.title, body.agenda, body.minutes, body.invitees, organizer=body.organizer)
     return {"id": m.id}
 
 
@@ -297,9 +314,9 @@ async def inject(body: TextBody, request: Request):
     if not room.meeting or room.phase != "meeting":
         raise HTTPException(409, "no meeting in progress")
     words = len(body.text.split())
-    seg = Segment(t=time.time(), text=body.text, talk={body.speaker: words / 2.8}, runs=[(body.speaker, body.text)])
-    room.meeting.segments.append(seg)
-    await room.broadcast()
+    seg = Segment(t=time.time(), text=body.text, talk={body.speaker: words / 2.8}, runs=[(body.speaker, body.text)],
+                  emotion=body.emotion, intensity=body.intensity)
+    await room._on_segment(seg)
     return {"ok": True}
 
 

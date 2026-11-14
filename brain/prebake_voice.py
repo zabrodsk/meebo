@@ -25,9 +25,6 @@ async def main() -> None:
             raise SystemExit(f"TTS failed for {text!r}")
         path.write_bytes(pcm)
         print(f"{len(pcm) / 32000:4.1f} s  {text}")
-    for old in BAKED_DIR.glob("*.pcm"):
-        if old.name not in keep:
-            old.unlink()  # a line that left the script
     print(f"{len(keep)} lines in {BAKED_DIR}")
 
 

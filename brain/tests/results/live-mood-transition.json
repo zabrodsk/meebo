@@ -1,0 +1,56 @@
+{
+  "method": "Synthetic audio streamed at real time through Room.on_device_audio and real Gemini Decisions; no physical microphone.",
+  "switch_to_calm_s": 8.095255749998614,
+  "updates": [
+    {
+      "at_s": 2.831,
+      "input": "heated",
+      "overall": "heated",
+      "heated": true,
+      "latency_ms": 860
+    },
+    {
+      "at_s": 5.359,
+      "input": "heated",
+      "overall": "heated",
+      "heated": true,
+      "latency_ms": 1344
+    },
+    {
+      "at_s": 6.573,
+      "input": "heated",
+      "overall": "heated",
+      "heated": true,
+      "latency_ms": 529
+    },
+    {
+      "at_s": 8.803,
+      "input": "calm",
+      "overall": "heated",
+      "heated": true,
+      "latency_ms": 789
+    },
+    {
+      "at_s": 11.434,
+      "input": "calm",
+      "overall": "heated",
+      "heated": true,
+      "latency_ms": 1372
+    },
+    {
+      "at_s": 12.85,
+      "input": "calm",
+      "overall": "calm",
+      "heated": false,
+      "latency_ms": 716
+    },
+    {
+      "at_s": 15.076,
+      "input": "calm",
+      "overall": "calm",
+      "heated": false,
+      "latency_ms": 996
+    }
+  ],
+  "cleared_after_s": 4.755
+}

@@ -1,0 +1,16 @@
+{
+  "method": "User spoke to the physical box after wake/scoring fix deployment; observed /api/state and user confirmation.",
+  "observed_scribe_wake_variants": [
+    "Hey, Bo.",
+    "Amiibo.",
+    "Hey\uff0cBo\u3002",
+    "Hey\uff0cMebo\u3002"
+  ],
+  "successful_transcript": "Hey Bo\uff0cwhat is the temperature\uff1f",
+  "answer": "Temperature is 21.8 degrees Celsius.",
+  "voice_status": "answered",
+  "user_confirmation": "It answers without a warning",
+  "punctuation_normalization": "Deployed and verified on VM after user-approved restart",
+  "voice_regression_tests": 46,
+  "voice_regression_tests_passed": true
+}

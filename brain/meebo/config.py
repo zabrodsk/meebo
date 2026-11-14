@@ -59,10 +59,14 @@ class Settings:
 
     # Meeting behaviour. MEEBO_DEMO=1 shortens every gap so a 2-minute demo shows everything.
     demo: bool = field(default_factory=lambda: _env("MEEBO_DEMO") == "1")
+    # Fill the manager tab with two weeks of made-up team meetings, kept in memory only (mock_history.py).
+    mock_history: bool = field(default_factory=lambda: _env("MEEBO_MOCK_HISTORY") == "1")
     # The on-topic score is re-checked at most this often, whenever a few new words were said.
     drift_every_s: float = field(default_factory=lambda: _num("MEEBO_DRIFT_EVERY_S", 3))
     max_nudges: int = field(default_factory=lambda: int(_num("MEEBO_MAX_NUDGES", 3)))
     nudge_gap_s: float = field(default_factory=lambda: _num("MEEBO_NUDGE_GAP_S", 180))
+    # Drift nudges name the tangent and the agenda item ("Football? The agenda says demo plan!"), rendered live.
+    named_drift: bool = field(default_factory=lambda: _env("MEEBO_NAMED_DRIFT", "1") == "1")
     rating_window_s: float = field(default_factory=lambda: _num("MEEBO_RATING_WINDOW_S", 120))
     # The AHT20 sits next to the ESP32 and reads high, more so with WiFi on.
     # Subtract this many °C (measure against a reference thermometer); RH is corrected to match.

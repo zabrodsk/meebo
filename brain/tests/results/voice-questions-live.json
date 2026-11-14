@@ -1,0 +1,107 @@
+{
+  "meeting_id": "20261114-195459-0eac",
+  "queries": [
+    {
+      "utterance": "Hey Meebo, what's the temperature and humidity?",
+      "states_s": {
+        "preparing": 0.328,
+        "speaking": 0.587,
+        "answered": 5.131
+      },
+      "answer": "Temperature is 21.8 degrees Celsius. Humidity is 41.1 percent.",
+      "status": "answered",
+      "environment": {
+        "temp_c": 21.8,
+        "raw": {
+          "temp_c": 29.0,
+          "rh": 26.7,
+          "chip_c": 41.7
+        },
+        "t": 1794686085.5194924,
+        "rh": 41.1
+      },
+      "disconnected": false,
+      "state_responses": 17,
+      "stt": "live: connected | gemini gemini-4-hydrogen: listening",
+      "topic_feedback": {
+        "checked_at": null,
+        "latency_ms": null,
+        "source": null,
+        "provider": "text",
+        "interval_s": 3.0,
+        "error": null
+      }
+    },
+    {
+      "utterance": "Hi Meebo, what's on the agenda?",
+      "states_s": {
+        "preparing": 0.086,
+        "speaking": 0.319,
+        "answered": 2.621
+      },
+      "answer": "The agenda: Room readings; Meebo demo plan.",
+      "status": "answered",
+      "environment": {
+        "temp_c": 21.8,
+        "raw": {
+          "temp_c": 29.0,
+          "rh": 26.7,
+          "chip_c": 41.7
+        },
+        "t": 1794686085.5194924,
+        "rh": 41.1
+      },
+      "disconnected": false,
+      "state_responses": 11,
+      "stt": "live: connected | gemini gemini-4-hydrogen: listening",
+      "topic_feedback": {
+        "checked_at": 1794686108.0382164,
+        "latency_ms": 175,
+        "source": "jev",
+        "provider": "text",
+        "interval_s": 3.0,
+        "error": null
+      }
+    },
+    {
+      "utterance": "Okay Meebo, how's the mood?",
+      "states_s": {
+        "preparing": 0.082,
+        "speaking": 0.558,
+        "answered": 4.261
+      },
+      "answer": "I don't have a mood estimate yet. Mood updates arrive less often than the on-topic score.",
+      "status": "answered",
+      "environment": {
+        "temp_c": 21.8,
+        "raw": {
+          "temp_c": 29.0,
+          "rh": 27.0,
+          "chip_c": 41.7
+        },
+        "t": 1794686115.7476456,
+        "rh": 41.5
+      },
+      "disconnected": false,
+      "state_responses": 15,
+      "stt": "live: connected | gemini gemini-4-hydrogen: listening",
+      "topic_feedback": {
+        "checked_at": 1794686113.9027402,
+        "latency_ms": 207,
+        "source": "jev",
+        "provider": "text",
+        "interval_s": 3.0,
+        "error": null
+      }
+    }
+  ],
+  "method": "Injected committed transcript through /api/inject; existing real box connection and ElevenLabs TTS. Does not measure acoustic wake recognition or microphone-to-transcript latency.",
+  "validation": {
+    "full_suite_tests": 104,
+    "full_suite_passed": true,
+    "voice_tests_after_two_added_regressions": 36,
+    "voice_tests_passed": true,
+    "final_phase": "idle",
+    "final_device_connected": true
+  }
+}
