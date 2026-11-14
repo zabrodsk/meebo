@@ -1,0 +1,69 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Atech kit components</title><style>
+:root{--foreground:#1d2526;--muted-foreground:#5b6667;--card:#ffffff;--border:#d6dbd5;--secondary:#eef1ee;--success:#2f8a57;--warning:#b7791f;--radius:10px;--font-sans:system-ui,-apple-system,sans-serif;--font-mono:ui-monospace,Menlo,monospace;--bg:#f3f5f2}
+@media (prefers-color-scheme:dark){:root{--foreground:#e8ecea;--muted-foreground:#9aa5a4;--card:#1e2526;--border:#2f3839;--secondary:#283031;--success:#5cc489;--warning:#e0a64a;--bg:#151a1b}}
+body{margin:0;padding:24px;max-width:1200px;margin:0 auto;background:var(--bg);font-family:var(--font-sans);color:var(--foreground)}
+h2{font-size:15px;font-weight:600;margin:22px 0 10px} h2:first-child{margin-top:0}
+.sub{color:var(--muted-foreground);font-size:13px;margin:-4px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:10px}
+.card{border:1px solid var(--border);border-radius:var(--radius);padding:12px;background:var(--card);display:flex;flex-direction:column;gap:5px}
+.card.used{border-color:color-mix(in srgb,var(--success) 45%,var(--border))}
+.img{height:128px;display:flex;align-items:center;justify-content:center;margin-bottom:4px;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--foreground) 7%,transparent),transparent 70%);border-radius:calc(var(--radius) - 2px)}
+.img img{max-height:118px;max-width:92%;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.nm{font-weight:600;font-size:14px}
+.tag{font-size:11px;padding:2px 7px;border-radius:99px;background:var(--secondary);color:var(--muted-foreground);white-space:nowrap}
+.tag.use{background:color-mix(in srgb,var(--success) 18%,transparent);color:var(--success)}
+.kit{font-size:11.5px;color:var(--success)} .kit.no{color:var(--warning)}
+.chip{font-family:var(--font-mono);font-size:11.5px;color:var(--muted-foreground)}
+.meta{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--foreground);opacity:.85}
+.meta span+span::before{content:"·";margin-right:10px;opacity:.5}
+p{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted-foreground)}
+.board{display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:18px;border:1px solid var(--border);border-radius:var(--radius);padding:16px;background:var(--card);align-items:center}
+.board img{width:100%;max-width:230px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25))}
+.board dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px}
+.board dt{font-family:var(--font-mono);color:var(--muted-foreground);white-space:nowrap} .board dd{margin:0}
+@media (max-width:520px){.board{grid-template-columns:1fr} .board img{max-width:170px;margin:0 auto;display:block}}
+</style></head><body>
+<h2>14-Port Motherboard <span style="font-weight:400;font-size:12px;color:var(--success)">· in your Big Kit</span></h2><div class="board"><img src="reference/renders/frame-2-top.png" alt="14-port motherboard, top view with port numbers">
+<dl><dt>Chip</dt><dd>ESP32-S3 (Wi-Fi + BLE), under the centre cover</dd>
+<dt>Size</dt><dd>60 × 120 × 7 mm, 3 × 6 grid of 20 mm cells</dd>
+<dt>Left</dt><dd>Ports 1–6, top to bottom</dd><dt>Right</dt><dd>Ports 9–14, top to bottom · 12 is the reset button</dd>
+<dt>Ends</dt><dd>7 at the top · 8 at the bottom takes the USB-C module (power in)</dd>
+<dt>2-port pairs</dt><dd>1-2, 2-3, 3-4, 4-5, 5-6, 9-10, 10-11, 13-14</dd>
+<dt>Each port</dt><dd>6 pins: 12 V, 5 V, 3.3 V, GND, 2 data lines</dd>
+<dt>Fitting</dt><dd>Modules sit on a cell and slide inward onto its edge header — no wiring</dd></dl></div>
+<h2>Used in the Honesty Box</h2><div class="grid"><div class="card used"><div class="img"><img src="reference/renders/big-screen.png" alt="Big Screen"></div>
+<div class="hd"><span class="nm">Big Screen</span><span class="tag use">Verdict display</span></div><div class="chip">ST7789 TFT · 320×240 colour</div><div class="kit no">Not in the Big Kit · bought separately</div>
+<div class="meta"><span>2 ports</span><span>39.7 × 59.7 × 9.5 mm</span><span>~40 mA</span></div><p>The main screen: timer, verdict, “should’ve been an email”.</p></div><div class="card used"><div class="img"><img src="reference/renders/microphone.png" alt="Microphone"></div>
+<div class="hd"><span class="nm">Microphone</span><span class="tag use">Noise & speech</span></div><div class="chip">TDK ICS-43434 · I2S MEMS</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>2 ports</span><span>39.5 × 19.5 × 10.8 mm</span><span>~5 mA</span></div><p>Raw audio stays on the board; only loudness and speech flags leave.</p></div><div class="card used"><div class="img"><img src="reference/renders/distance-sensor.png" alt="Distance Sensor"></div>
+<div class="hd"><span class="nm">Distance Sensor</span><span class="tag use">Headcount</span></div><div class="chip">ST VL53L5CX · 8×8-zone ToF</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.5 × 9.5 mm</span><span>~20 mA</span></div><p>64 distance zones; walking direction across them = in or out.</p></div><div class="card used"><div class="img"><img src="reference/renders/co2-sensor.png" alt="CO₂ Sensor"></div>
+<div class="hd"><span class="nm">CO₂ Sensor</span><span class="tag use">Air quality</span></div><div class="chip">Sensirion SCD40 · CO₂ + temp + RH</div><div class="kit no">Not in the Big Kit · bought separately</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.7 × 10.4 mm</span><span>~18 mA</span></div><p>True CO₂ in ppm. Needs ~1 min warm-up and its own vented pocket.</p></div><div class="card used"><div class="img"><img src="reference/renders/temp-sensor.png" alt="Temp & Humidity"></div>
+<div class="hd"><span class="nm">Temp & Humidity</span><span class="tag use">Room comfort</span></div><div class="chip">Aosong AHT20</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.5 × 9.5 mm</span><span>~1 mA</span></div><p>Ambient temperature and humidity, away from the CO₂ sensor’s self-heating.</p></div><div class="card used"><div class="img"><img src="reference/renders/led-grid.png" alt="Light Grid"></div>
+<div class="hd"><span class="nm">Light Grid</span><span class="tag use">Status light</span></div><div class="chip">3×3 WS2812B NeoPixels</div><div class="kit">In your Big Kit × 3</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.5 × 9.5 mm</span><span>~540 mA</span></div><p>Traffic light for air and time left. Brightness capped at 20 %.</p></div><div class="card used"><div class="img"><img src="reference/renders/knob.png" alt="Knob"></div>
+<div class="hd"><span class="nm">Knob</span><span class="tag use">Meeting rating</span></div><div class="chip">EC11 encoder · push · LED ring</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>2 ports</span><span>39.5 × 39.5 × 38.1 mm</span><span>~125 mA</span></div><p>Turn to score 1–5, press to submit, ring shows the score.</p></div><div class="card used"><div class="img"><img src="reference/renders/usb-c.png" alt="USB-C"></div>
+<div class="hd"><span class="nm">USB-C</span><span class="tag use">Power in</span></div><div class="chip">USB-C receptacle · power + data</div><div class="kit">In your Big Kit × 2</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.8 × 10.2 mm</span></div><p>Plugs into port 8. Powers the box and is how firmware gets flashed.</p></div></div>
+<h2>Rest of the Atech catalogue</h2><div class="sub">Rendered from Atech’s published CAD. Sizes are measured from those files; current draw is from Atech’s docs.</div>
+<div class="grid"><div class="card"><div class="img"><img src="reference/renders/speaker.png" alt="Speaker"></div>
+<div class="hd"><span class="nm">Speaker</span><span class="tag">Spare</span></div><div class="chip">MAX98357A · I2S amplifier</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>2 ports</span><span>40 × 40 × 20 mm</span><span>~200 mA</span></div><p>Optional chime when a meeting overruns.</p></div><div class="card"><div class="img"><img src="reference/renders/screen.png" alt="Screen"></div>
+<div class="hd"><span class="nm">Screen</span><span class="tag">Spare</span></div><div class="chip">ST7735 TFT · 160×80 colour</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>2 ports</span><span>39.8 × 19.8 × 9.6 mm</span><span>~25 mA</span></div><p>Small 0.96″ display. Replaced by the Big Screen.</p></div><div class="card"><div class="img"><img src="reference/renders/button.png" alt="Button"></div>
+<div class="hd"><span class="nm">Button</span><span class="tag">Spare</span></div><div class="chip">Momentary push button</div><div class="kit">In your Big Kit × 3</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.5 × 10.0 mm</span><span>~20 mA</span></div><p>Single press input.</p></div><div class="card"><div class="img"><img src="reference/renders/orientation-sensor.png" alt="Orientation Sensor"></div>
+<div class="hd"><span class="nm">Orientation Sensor</span><span class="tag">Spare</span></div><div class="chip">6-axis IMU · ICM-40608 / LSM6DSOX</div><div class="kit">In your Big Kit × 1</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.5 × 9.5 mm</span><span>~4 mA</span></div><p>Tilt and shake detection (>1.8 g).</p></div><div class="card"><div class="img"><img src="reference/renders/micro-sd.png" alt="micro-SD Card"></div>
+<div class="hd"><span class="nm">micro-SD Card</span><span class="tag">Spare</span></div><div class="chip">SPI card slot</div><div class="kit no">Not in the Big Kit · bought separately</div>
+<div class="meta"><span>2 ports</span><span>39.5 × 19.7 × 9.5 mm</span><span>~100 mA</span></div><p>Local logging if Wi-Fi drops.</p></div><div class="card"><div class="img"><img src="reference/renders/camera.png" alt="Camera"></div>
+<div class="hd"><span class="nm">Camera</span><span class="tag">Spare</span></div><div class="chip">OmniVision OV5640 · 5 MP</div><div class="kit no">Not in the Big Kit · bought separately</div>
+<div class="meta"><span>2 ports</span><span>39.5 × 19.7 × 14.4 mm</span><span>~250 mA</span></div><p>Deliberately not used — no cameras in meeting rooms.</p></div><div class="card"><div class="img"><img src="reference/renders/dc-motor.png" alt="DC Motor"></div>
+<div class="hd"><span class="nm">DC Motor</span><span class="tag">Spare</span></div><div class="chip">Geared DC motor + driver</div><div class="kit">In your Big Kit × 4</div>
+<div class="meta"><span>1 port</span><span>19.5 × 19.1 × 48.3 mm</span><span>~500 mA</span></div><p>Moves things. Not needed here.</p></div><div class="card"><div class="img"><img src="reference/renders/motherboard-10port.png" alt="10-Port Motherboard"></div>
+<div class="hd"><span class="nm">10-Port Motherboard</span><span class="tag">Spare</span></div><div class="chip">ESP32-S3 · ports 1–6 front, 7–10 back</div><div class="kit no">Not in the Big Kit · bought separately</div>
+<div class="meta"><span>Board</span><span>40 × 60 × 7.1 mm</span></div><p>Smaller board. Not used.</p></div></div></body></html>

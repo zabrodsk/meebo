@@ -1,0 +1,76 @@
+{
+  "results": [
+    {
+      "case": "movie",
+      "expected": "off",
+      "status": "off",
+      "score": 2.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 252
+    },
+    {
+      "case": "football",
+      "expected": "off",
+      "status": "off",
+      "score": 2.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 158
+    },
+    {
+      "case": "continuation",
+      "expected": "off",
+      "status": "off",
+      "score": 11.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 180
+    },
+    {
+      "case": "actor",
+      "expected": "off",
+      "status": "off",
+      "score": 2.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 178
+    },
+    {
+      "case": "demo_example",
+      "expected": "on",
+      "status": "on",
+      "score": 91.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 199
+    },
+    {
+      "case": "firmware",
+      "expected": "on",
+      "status": "on",
+      "score": 99.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 185
+    },
+    {
+      "case": "enclosure",
+      "expected": "on",
+      "status": "on",
+      "score": 99.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 180
+    },
+    {
+      "case": "logistics",
+      "expected": "on",
+      "status": "on",
+      "score": 98.0,
+      "correct": true,
+      "source": "jev",
+      "latency_ms": 191
+    }
+  ]
+}

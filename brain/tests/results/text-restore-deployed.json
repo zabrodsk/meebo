@@ -1,0 +1,47 @@
+{
+  "verified_at": "2026-11-14T14:57:37.187364+00:00",
+  "provider": "text",
+  "primary_model": "jev-latest",
+  "interval_s": 3,
+  "smoothing_s": 1.5,
+  "speaker_volume": 0.5,
+  "targeted_cases": "8/8 correct using the actual ON TRACK and OFF TOPIC thresholds",
+  "production_spiderman_score": 2,
+  "replay_summary": {
+    "checks": 34,
+    "max_feedback_gap_s": 3.065,
+    "classifier_median_s": 0.17,
+    "classifier_max_s": 0.229,
+    "off_topic_delay_s": 6.325,
+    "back_on_track_delay_s": 5.433,
+    "first_text_s": 0.783,
+    "utterance_landmark_delays_s": [
+      1.257,
+      1.185,
+      1.72,
+      1.352,
+      1.437,
+      1.066,
+      1.161,
+      1.53,
+      1.264,
+      1.796,
+      1.419,
+      1.101,
+      0.837,
+      1.481,
+      1.611,
+      1.253,
+      1.094,
+      1.147,
+      1.214
+    ],
+    "sources": [
+      "jev"
+    ],
+    "feedback_target_met": true,
+    "transition_target_met": true
+  },
+  "unit_tests_passed": 16,
+  "deployment": "User explicitly approved clearing paused meeting 20261114-145047-b8b3; exact-session guard passed. Restart completed; physical box reconnected. API state reports text provider and 3-second interval. Runtime files match local SHA-256 hashes."
+}

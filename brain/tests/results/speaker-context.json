@@ -1,0 +1,74 @@
+[
+  {
+    "case": "addressed response",
+    "expected": {
+      "speaker_1": "Tomas"
+    },
+    "actual": {
+      "speaker_1": "Tomas"
+    },
+    "ms": 1282,
+    "passed": true
+  },
+  {
+    "case": "new person introduction",
+    "expected": {
+      "speaker_0": "Petra"
+    },
+    "actual": {
+      "speaker_0": "Petra"
+    },
+    "ms": 876,
+    "passed": true
+  },
+  {
+    "case": "third person mention",
+    "expected": {},
+    "actual": {},
+    "ms": 767,
+    "passed": true
+  },
+  {
+    "case": "ambiguous yes",
+    "expected": {},
+    "actual": {},
+    "ms": 867,
+    "passed": true
+  },
+  {
+    "case": "fictional quotation",
+    "expected": {},
+    "actual": {},
+    "ms": 1029,
+    "passed": true
+  },
+  {
+    "case": "no evidence",
+    "expected": {},
+    "actual": {},
+    "ms": 970,
+    "passed": true
+  },
+  {
+    "case": "named handoff",
+    "expected": {
+      "speaker_1": "Anna"
+    },
+    "actual": {
+      "speaker_1": "Anna"
+    },
+    "ms": 1139,
+    "passed": true
+  },
+  {
+    "case": "Czech introduction",
+    "expected": {
+      "speaker_0": "Dusan"
+    },
+    "actual": {
+      "speaker_0": "Dusan"
+    },
+    "ms": 1061,
+    "passed": true
+  }
+]

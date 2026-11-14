@@ -1,0 +1,162 @@
+{
+ "variant": "ratchet",
+ "pieces_per_box": {
+  "base": 4,
+  "slider": 4,
+  "total": 8
+ },
+ "sites_board_xy": [
+  [
+   -12.0,
+   30.0
+  ],
+  [
+   -12.0,
+   90.0
+  ],
+  [
+   102.0,
+   30.0
+  ],
+  [
+   102.0,
+   90.0
+  ]
+ ],
+ "numbers": {
+  "formulae": {
+   "pawl_strain": "eps = 3*t*delta/(2*L^2), cantilever with tip deflection; t = beam width 1.2, delta = tooth depth - tip clearance, L = root to the closest tooth (worst case)",
+   "pawl_stiffness": "k = 3*E*I/L^3, I = h*t^3/12 (h = beam depth across layers), L = root to the tooth-group middle",
+   "push_force": "F_z = k*delta*(tan a + mu)/(1 - mu*tan a) per pawl, tan a = depth/pitch, mu = 0.3",
+   "release": "ear load giving tooth deflection depth+0.05 at L_mid: P = d*6EI/(L^2(3L_ear - L)); root strain = P*L_ear*(t/2)/(E*I)",
+   "holding": "min of: tooth shear tau*pitch*engaged_depth*1.5 effective teeth on ONE pawl (tau 20 MPa in-layer), base / slider lip bending across layers (sigma 15 MPa, load centroid 2 mm in from the wall), strap out-of-plane bending at the root (45 MPa in-layer, arm = lip load to strap centre). Rough hand estimates, not FEA.",
+   "clamp": "positive lock, no spring: preload = 0 N at any stack; play after release of the hand = distance to the next catch, 0..pitch/2"
+  },
+  "E_MPa": 2500.0,
+  "pawl_beam_t_mm": 1.2,
+  "pawl_beam_depth_mm": 3.45,
+  "pawl_L_min_mm": 6.8,
+  "pawl_L_mid_mm": 8.0,
+  "pawl_ride_deflection_mm": 0.35000000000000003,
+  "pawl_strain_ride_pct": 1.36,
+  "pawl_stiffness_N_per_mm": 7.28,
+  "push_on_force_per_pawl_peak_N": 3.08,
+  "push_on_force_clip_peak_N": 6.16,
+  "release_ear_spread_each_mm": 0.76,
+  "release_force_per_ear_N": 2.07,
+  "release_root_strain_pct": 1.11,
+  "release_overtravel_stop": "side wall 0.8 mm outside the pawl beam",
+  "engaged_tooth_depth_mm": 1.85,
+  "holding_limits_per_clip_N": {
+   "tooth_shear_one_pawl": 33.3,
+   "base_lip_layer_bending": 36.0,
+   "slider_lip_layer_bending": 56.7,
+   "strap_root_bending": 45.8
+  },
+  "holding_per_clip_N_est": 33.3,
+  "holding_per_box_N_est": 133.0,
+  "clamp_preload_at_nominal_N": 0.0,
+  "clamp_preload_at_+2.5_N": 0.0,
+  "resolution_mm": 0.3,
+  "max_play_mm": 0.3,
+  "mean_play_mm": 0.15
+ },
+ "range": {
+  "min_stack_mm": 21.4,
+  "max_stack_mm": 26.0,
+  "strap_top_above_face_at_min_mm": 0.6,
+  "lip_top_above_face_mm": 1.8,
+  "strap_top_below_head_at_max_mm": 0.9
+ },
+ "pawl_ride_mm": {
+  "nominal": [
+   0.0,
+   0.15
+  ],
+  "shell_2.5_proud": [
+   0.283,
+   0.083
+  ],
+  "stack_21.6": [
+   0.283,
+   0.083
+  ]
+ },
+ "interference_mm3": {
+  "-1_30_nominal": {
+   "shell": 0.0,
+   "back": 0.0,
+   "base_vs_slider": 0.0
+  },
+  "-1_90_nominal": {
+   "shell": 0.0,
+   "back": 0.0,
+   "base_vs_slider": 0.0
+  },
+  "+1_30_nominal": {
+   "shell": 0.0,
+   "back": 0.0,
+   "base_vs_slider": 0.0
+  },
+  "+1_90_nominal": {
+   "shell": 0.0,
+   "back": 0.0,
+   "base_vs_slider": 0.0
+  },
+  "-1_30_shell_2.5_proud": {
+   "shell": 0.0,
+   "back": 0.0,
+   "base_vs_slider": 0.0
+  },
+  "-1_30_stack_21.6": {
+   "shell": 0.0,
+   "back": 0.0,
+   "base_vs_slider": 0.0
+  }
+ },
+ "print": {
+  "base": {
+   "extents_mm": [
+    20.0,
+    23.4,
+    7.45
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.595,
+   "grams_est": 0.74,
+   "steep_overhang_area_mm2": 0.0,
+   "bridges": []
+  },
+  "slider": {
+   "extents_mm": [
+    18.0,
+    15.0,
+    9.05
+   ],
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.745,
+   "grams_est": 0.92,
+   "steep_overhang_area_mm2": 0.0,
+   "bridges": [
+    {
+     "height_mm": 3.85,
+     "area_mm2": 125.32,
+     "span_mm": 10.95,
+     "edge_supported_frac": 0.74
+    }
+   ]
+  },
+  "set": {
+   "extents_mm": [
+    43.0,
+    108.6,
+    9.1
+   ],
+   "grams_est": 6.6,
+   "slicer_time": "14m 3s",
+   "slicer_grams": 6.61
+  }
+ }
+}

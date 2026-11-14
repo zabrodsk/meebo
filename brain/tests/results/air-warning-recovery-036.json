@@ -1,0 +1,1342 @@
+{
+  "summary": {
+    "meeting": "20261114-171001-3b8d",
+    "fw": "0.3.6-link",
+    "duration_s": 80.2,
+    "connections": 1,
+    "disconnected_samples": 0,
+    "partial_changes": 17,
+    "topic_checks": 16,
+    "completed_clips": 4,
+    "segments": 10,
+    "min_heap": 115312
+  },
+  "rows": [
+    {
+      "t": 0.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676201.5447385,
+      "audio": {},
+      "playback": null,
+      "segments": 0,
+      "partial_len": 0,
+      "topic": null,
+      "heartbeat": null
+    },
+    {
+      "t": 2.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676203.7119386,
+      "audio": {},
+      "playback": null,
+      "segments": 0,
+      "partial_len": 0,
+      "topic": null,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 4.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676205.464119,
+      "audio": {},
+      "playback": null,
+      "segments": 0,
+      "partial_len": 6,
+      "topic": 1794676204.9999013,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 6.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676206.744152,
+      "audio": {},
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676204.9999013,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 8.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676209.6645458,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676209.6645527
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 10.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676211.6549194,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676211.511111
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 12.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676213.824322,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676213.8243282
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 14.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676215.5440774,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676215.5440848
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 16.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676217.8241682,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676217.8241751
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 18.0,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676219.624123,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676219.6241293
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 20.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676221.751453,
+      "audio": {
+        "event": "audio_chunk",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676221.7514598
+      },
+      "playback": null,
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 22.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676223.4642556,
+      "audio": {
+        "event": "audio_cached",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676222.7040963
+      },
+      "playback": "start",
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 24.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676225.4640627,
+      "audio": {
+        "event": "audio_cached",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676222.7040963
+      },
+      "playback": "start",
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 26.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676227.8241148,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 28.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676229.5124104,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 1,
+      "partial_len": 6,
+      "topic": 1794676207.9702926,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 30.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676231.4815354,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 1,
+      "partial_len": 11,
+      "topic": 1794676230.1000078,
+      "heartbeat": {
+        "uptime_s": 30,
+        "rssi": -53,
+        "heap": 117416,
+        "link": {
+          "up": 1,
+          "beat": 12404,
+          "step": 2,
+          "stack_free": 7492,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 0,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 32.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676233.5911264,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 3,
+      "partial_len": 24,
+      "topic": 1794676233.108668,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 34.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676234.6640444,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 5,
+      "topic": 1794676233.108668,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 36.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676237.4708955,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 20,
+      "topic": 1794676236.0860136,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 38.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676239.5929604,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 20,
+      "topic": 1794676239.0680714,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 40.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676241.6315322,
+      "audio": {
+        "event": "clip_done",
+        "id": "9f5b8452a7a1ad5ff052205544959688",
+        "at": 1794676227.82412
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 20,
+      "topic": 1794676239.0680714,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 42.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676243.4641178,
+      "audio": {
+        "event": "audio_cached",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676242.184118
+      },
+      "playback": "start",
+      "segments": 4,
+      "partial_len": 20,
+      "topic": 1794676239.0680714,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 44.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676245.5121815,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 20,
+      "topic": 1794676239.0680714,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 46.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676247.5920448,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 20,
+      "topic": 1794676239.0680714,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 48.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676249.671321,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 13,
+      "topic": 1794676248.9516943,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 50.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676251.5515668,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 14,
+      "topic": 1794676248.9516943,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 52.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676253.527938,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 14,
+      "topic": 1794676251.9467134,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 54.1,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676255.547116,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 46,
+      "topic": 1794676254.933932,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 56.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676257.4469523,
+      "audio": {
+        "event": "clip_done",
+        "id": "c49817fcd16ca5c9d1e8c5af1225809c",
+        "at": 1794676245.1921864
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 86,
+      "topic": 1794676257.942006,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 58.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676259.4612582,
+      "audio": {
+        "event": "audio_cached",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676258.3310192
+      },
+      "playback": "start",
+      "segments": 4,
+      "partial_len": 86,
+      "topic": 1794676257.942006,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 60.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676261.5679433,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 86,
+      "topic": 1794676257.942006,
+      "heartbeat": {
+        "uptime_s": 60,
+        "rssi": -56,
+        "heap": 115312,
+        "link": {
+          "up": 1,
+          "beat": 15105,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 160496,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 62.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676263.5368552,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 128,
+      "topic": 1794676262.32567,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 64.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676265.5518398,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 159,
+      "topic": 1794676265.3498397,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 66.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676267.5141428,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 199,
+      "topic": 1794676265.3498397,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 68.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676269.783904,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 4,
+      "partial_len": 190,
+      "topic": 1794676268.3580158,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 70.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676271.4706986,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 10,
+      "partial_len": 12,
+      "topic": 1794676271.9807844,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 72.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676273.6711235,
+      "audio": {
+        "event": "clip_done",
+        "id": "1bb3dd4aa7c60ef92fb3507d2c30f1bb",
+        "at": 1794676261.5679493
+      },
+      "playback": "end",
+      "segments": 10,
+      "partial_len": 38,
+      "topic": 1794676271.9807844,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 74.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676275.9118607,
+      "audio": {
+        "event": "audio_cached",
+        "id": "d44802cdc68362ecd31630b0f19624ad",
+        "at": 1794676275.561304
+      },
+      "playback": "start",
+      "segments": 10,
+      "partial_len": 42,
+      "topic": 1794676274.9574692,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 76.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676277.4640098,
+      "audio": {
+        "event": "clip_done",
+        "id": "d44802cdc68362ecd31630b0f19624ad",
+        "at": 1794676277.424869
+      },
+      "playback": "end",
+      "segments": 10,
+      "partial_len": 42,
+      "topic": 1794676277.9348636,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    },
+    {
+      "t": 78.2,
+      "connected": true,
+      "connection": 1794676175.667015,
+      "event_at": 1794676279.630947,
+      "audio": {
+        "event": "clip_done",
+        "id": "d44802cdc68362ecd31630b0f19624ad",
+        "at": 1794676277.424869
+      },
+      "playback": "end",
+      "segments": 10,
+      "partial_len": 42,
+      "topic": 1794676277.9348636,
+      "heartbeat": {
+        "uptime_s": 90,
+        "rssi": -60,
+        "heap": 117072,
+        "link": {
+          "up": 1,
+          "beat": 18283,
+          "step": 6,
+          "stack_free": 6052,
+          "recoveries": 0
+        },
+        "audio": {
+          "queued": 0,
+          "received": 0,
+          "written": 352200,
+          "dropped": 0,
+          "underruns": 0
+        }
+      }
+    }
+  ]
+}

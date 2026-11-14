@@ -1,0 +1,85 @@
+{
+  "native_stl_bounds_mm": [
+    [
+      0.0,
+      24.260000228881836,
+      -20.0
+    ],
+    [
+      40.0,
+      44.459999084472656,
+      20.0
+    ]
+  ],
+  "native_glb_bounds_mm": [
+    [
+      -20.1500002,
+      -6.69999984381775e-08,
+      -30.100000600000005
+    ],
+    [
+      19.850001624579996,
+      20.198987608929336,
+      9.900001224579992
+    ]
+  ],
+  "stl_height_correction_mm": -26.8,
+  "header_native_bounds_mm": [
+    [
+      [
+        2.380000114440918,
+        24.260000228881836,
+        6.349999904632568
+      ],
+      [
+        17.6200008392334,
+        26.799999237060547,
+        8.890000343322754
+      ]
+    ],
+    [
+      [
+        22.3799991607666,
+        24.260000228881836,
+        6.349999904632568
+      ],
+      [
+        37.619998931884766,
+        26.799999237060547,
+        8.890000343322754
+      ]
+    ]
+  ],
+  "corrected_header_max_difference_from_microphone_mm": 7.629394538355427e-07,
+  "header_placed_bounds_mm": [
+    [
+      [
+        51.109999656677246,
+        82.38000011444092,
+        8.460000228881835
+      ],
+      [
+        53.65000009536743,
+        97.6200008392334,
+        10.999999237060546
+      ]
+    ],
+    [
+      [
+        51.109999656677246,
+        102.3799991607666,
+        8.460000228881835
+      ],
+      [
+        53.65000009536743,
+        117.61999893188477,
+        10.999999237060546
+      ]
+    ]
+  ],
+  "stl_transform": "X=60-native Z; Y=80+native X; Z=11+native Y-26.8",
+  "glb_transform": "X=49.9-native Z; Y=99.85-native X; Z=8.46+native Y; GLB native units scaled to mm first",
+  "orientation": "Headers lie on inward +native Z half; right-column installation points them inward toward board centre. Speaker diaphragm faces +Z toward the room.",
+  "registration_note": "GLB housing registered to 40x40 mm STL envelope. GLB header z datum differs about 0.25 mm from STL after housing registration. Physical seating and connector tolerances remain unverified.",
+  "status": "Reference connector orientation measured; physical mating not verified"
+}

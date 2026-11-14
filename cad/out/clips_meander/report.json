@@ -1,0 +1,51 @@
+{
+ "spring": {
+  "arm_span_mm": 18.0,
+  "stiffness_N_per_mm": 2.21,
+  "clamp_at_nominal_N": 3.3,
+  "clamp_at_max_N": 8.8,
+  "strain_at_nominal_pct": 0.66,
+  "strain_at_max_pct": 1.76,
+  "max_extra_before_limit_mm": 2.59
+ },
+ "free_opening_mm": 20.599999999999998,
+ "sites_board_xy": [
+  [
+   -12.0,
+   30.0
+  ],
+  [
+   -12.0,
+   90.0
+  ],
+  [
+   102.0,
+   30.0
+  ],
+  [
+   102.0,
+   90.0
+  ]
+ ],
+ "interference_mm3": {
+  "-1_30_nominal": 0.0,
+  "-1_30_shell_2.5_proud": 0.0,
+  "-1_90_nominal": 0.0,
+  "-1_90_shell_2.5_proud": 0.0,
+  "+1_30_nominal": 0.0,
+  "+1_30_shell_2.5_proud": 0.0,
+  "+1_90_nominal": 0.0,
+  "+1_90_shell_2.5_proud": -0.0
+ },
+ "print": {
+  "extents_mm": [
+   22.0,
+   23.6,
+   7.0
+  ],
+  "watertight": true,
+  "bodies": 1,
+  "volume_cm3": 1.282,
+  "down_facing_area_above_bed_mm2": 0.0
+ }
+}

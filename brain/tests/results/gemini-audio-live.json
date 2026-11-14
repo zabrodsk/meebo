@@ -1,0 +1,6470 @@
+{
+  "summary": {
+    "checks": 39,
+    "max_feedback_gap_s": 3.285,
+    "classifier_median_s": 0.609,
+    "classifier_max_s": 0.955,
+    "off_topic_delay_s": 3.931,
+    "back_on_track_delay_s": 6.196,
+    "first_text_s": 0.825,
+    "utterance_landmark_delays_s": [
+      1.322,
+      1.2,
+      1.721,
+      1.366,
+      1.419,
+      1.097,
+      1.139,
+      1.533,
+      1.243,
+      1.784,
+      1.402,
+      1.078,
+      1.033,
+      1.447,
+      1.53,
+      1.204,
+      1.038,
+      1.107,
+      1.375
+    ],
+    "sources": [
+      "gemini_audio"
+    ],
+    "configured_interval_s": 3.0,
+    "audio_window_s": 6.0,
+    "transcript_commits": 16,
+    "feedback_target_met": true,
+    "transition_target_met": true
+  },
+  "events": {
+    "partial": [
+      {
+        "at": 2.8249692916870117,
+        "text": "Okay."
+      },
+      {
+        "at": 2.841714859008789,
+        "text": "Okay."
+      },
+      {
+        "at": 2.855008363723755,
+        "text": "Okay."
+      },
+      {
+        "at": 3.077967643737793,
+        "text": "Okay. So"
+      },
+      {
+        "at": 3.0779988765716553,
+        "text": "Okay. So"
+      },
+      {
+        "at": 3.432943820953369,
+        "text": "Okay. So, so where"
+      },
+      {
+        "at": 3.450899600982666,
+        "text": "Okay. So, so where"
+      },
+      {
+        "at": 3.655789375305176,
+        "text": "Okay. So, so where"
+      },
+      {
+        "at": 3.8360273838043213,
+        "text": "Okay. So, so where are we?"
+      },
+      {
+        "at": 3.8549671173095703,
+        "text": "Okay. So, so where are we?"
+      },
+      {
+        "at": 4.0372490882873535,
+        "text": "Okay. So, so where are we with the-"
+      },
+      {
+        "at": 4.054041385650635,
+        "text": "Okay. So, so where are we with the-"
+      },
+      {
+        "at": 4.057954788208008,
+        "text": "Okay. So, so where are we with the-"
+      },
+      {
+        "at": 4.433172702789307,
+        "text": "Okay. So, so where are we with the box?"
+      },
+      {
+        "at": 4.44939398765564,
+        "text": "Okay. So, so where are we with the box?"
+      },
+      {
+        "at": 4.622957229614258,
+        "text": "Okay. So, so where are we with the box? Is the"
+      },
+      {
+        "at": 4.641409873962402,
+        "text": "Okay. So, so where are we with the box? Is the"
+      },
+      {
+        "at": 4.8595287799835205,
+        "text": "Okay. So, so where are we with the box? Is the"
+      },
+      {
+        "at": 5.025726556777954,
+        "text": "Okay. So, so where are we with the box? Is the firmwa-"
+      },
+      {
+        "at": 5.040827512741089,
+        "text": "Okay. So, so where are we with the box? Is the firmwa-"
+      },
+      {
+        "at": 5.3967578411102295,
+        "text": "Okay. So, so where are we with the box? Is the firmware"
+      },
+      {
+        "at": 5.41454553604126,
+        "text": "Okay. So, so where are we with the box? Is the firmware"
+      },
+      {
+        "at": 5.64262056350708,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed?"
+      },
+      {
+        "at": 5.6608850955963135,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed?"
+      },
+      {
+        "at": 5.671458005905151,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed?"
+      },
+      {
+        "at": 5.996265649795532,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new-"
+      },
+      {
+        "at": 6.013771295547485,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new-"
+      },
+      {
+        "at": 6.079645156860352,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new-"
+      },
+      {
+        "at": 6.227906227111816,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new screen?"
+      },
+      {
+        "at": 6.24443507194519,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new screen?"
+      },
+      {
+        "at": 6.6299967765808105,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new screen code?"
+      },
+      {
+        "at": 6.650612115859985,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new screen code?"
+      },
+      {
+        "at": 6.9822423458099365,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new screen code?"
+      },
+      {
+        "at": 7.666363000869751,
+        "text": "Yes."
+      },
+      {
+        "at": 7.680020809173584,
+        "text": "Yes."
+      },
+      {
+        "at": 7.6958558559417725,
+        "text": "Yes."
+      },
+      {
+        "at": 7.782074689865112,
+        "text": "Yes. It"
+      },
+      {
+        "at": 7.796405792236328,
+        "text": "Yes. It"
+      },
+      {
+        "at": 8.100749492645264,
+        "text": "Yes. It"
+      },
+      {
+        "at": 8.272398471832275,
+        "text": "Yes, it's flashed."
+      },
+      {
+        "at": 8.292046785354614,
+        "text": "Yes, it's flashed."
+      },
+      {
+        "at": 8.67059874534607,
+        "text": "Yes, it's flashed."
+      },
+      {
+        "at": 8.831274271011353,
+        "text": "Yes, it's flashed, but the"
+      },
+      {
+        "at": 8.844698429107666,
+        "text": "Yes, it's flashed, but the"
+      },
+      {
+        "at": 8.909097671508789,
+        "text": "Yes, it's flashed, but the"
+      },
+      {
+        "at": 9.280077695846558,
+        "text": "Yes, it's flashed, but the Wi-Fi"
+      },
+      {
+        "at": 9.29718279838562,
+        "text": "Yes, it's flashed, but the Wi-Fi"
+      },
+      {
+        "at": 9.387859344482422,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps"
+      },
+      {
+        "at": 9.40380048751831,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps"
+      },
+      {
+        "at": 9.845728874206543,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping."
+      },
+      {
+        "at": 9.863441944122314,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping."
+      },
+      {
+        "at": 10.281738042831421,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when"
+      },
+      {
+        "at": 10.299245595932007,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when"
+      },
+      {
+        "at": 10.459013223648071,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker-"
+      },
+      {
+        "at": 10.473556280136108,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker-"
+      },
+      {
+        "at": 10.532728910446167,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker-"
+      },
+      {
+        "at": 10.835404872894287,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays"
+      },
+      {
+        "at": 10.85600233078003,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays"
+      },
+      {
+        "at": 11.01797080039978,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays a n"
+      },
+      {
+        "at": 11.041737794876099,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays a n"
+      },
+      {
+        "at": 11.316449403762817,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays a n"
+      },
+      {
+        "at": 11.451714992523193,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays a nudge."
+      },
+      {
+        "at": 11.474993705749512,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays a nudge."
+      },
+      {
+        "at": 12.221636056900024,
+        "text": "That"
+      },
+      {
+        "at": 12.239263534545898,
+        "text": "That"
+      },
+      {
+        "at": 12.290972471237183,
+        "text": "That"
+      },
+      {
+        "at": 12.607730150222778,
+        "text": "That might"
+      },
+      {
+        "at": 12.625269651412964,
+        "text": "That might"
+      },
+      {
+        "at": 12.819749116897583,
+        "text": "That might be the"
+      },
+      {
+        "at": 12.838370561599731,
+        "text": "That might be the"
+      },
+      {
+        "at": 13.226036310195923,
+        "text": "That might be the power draw"
+      },
+      {
+        "at": 13.243889570236206,
+        "text": "That might be the power draw"
+      },
+      {
+        "at": 13.41521692276001,
+        "text": "That might be the power draw."
+      },
+      {
+        "at": 13.43001389503479,
+        "text": "That might be the power draw."
+      },
+      {
+        "at": 13.492472648620605,
+        "text": "That might be the power draw."
+      },
+      {
+        "at": 13.828845500946045,
+        "text": "That might be the power draw. The USB"
+      },
+      {
+        "at": 13.844042778015137,
+        "text": "That might be the power draw. The USB"
+      },
+      {
+        "at": 14.226164102554321,
+        "text": "That might be the power draw. The USB-C"
+      },
+      {
+        "at": 14.240997791290283,
+        "text": "That might be the power draw. The USB-C"
+      },
+      {
+        "at": 14.440064907073975,
+        "text": "That might be the power draw. The USB-C module"
+      },
+      {
+        "at": 14.45780348777771,
+        "text": "That might be the power draw. The USB-C module"
+      },
+      {
+        "at": 14.85285210609436,
+        "text": "That might be the power draw. The USB-C module is"
+      },
+      {
+        "at": 14.872111320495605,
+        "text": "That might be the power draw. The USB-C module is"
+      },
+      {
+        "at": 15.045644283294678,
+        "text": "That might be the power draw. The USB-C module is on port-"
+      },
+      {
+        "at": 15.066879272460938,
+        "text": "That might be the power draw. The USB-C module is on port-"
+      },
+      {
+        "at": 15.096522808074951,
+        "text": "That might be the power draw. The USB-C module is on port-"
+      },
+      {
+        "at": 15.45238184928894,
+        "text": "That might be the power draw. The USB-C module is on port 8."
+      },
+      {
+        "at": 15.471338748931885,
+        "text": "That might be the power draw. The USB-C module is on port 8."
+      },
+      {
+        "at": 15.503477811813354,
+        "text": "That might be the power draw. The USB-C module is on port 8."
+      },
+      {
+        "at": 15.836424350738525,
+        "text": "That might be the power draw. The USB-C module is on port eight, right?"
+      },
+      {
+        "at": 15.850829362869263,
+        "text": "That might be the power draw. The USB-C module is on port eight, right?"
+      },
+      {
+        "at": 15.915051460266113,
+        "text": "That might be the power draw. The USB-C module is on port eight, right?"
+      },
+      {
+        "at": 16.041974782943726,
+        "text": "That might be the power draw. The USB-C module is on port eight, right?"
+      },
+      {
+        "at": 16.42954730987549,
+        "text": "That might be the power draw. The USB-C module is on port eight, right?"
+      },
+      {
+        "at": 16.635520935058594,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right."
+      },
+      {
+        "at": 16.650562047958374,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right."
+      },
+      {
+        "at": 16.6872079372406,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right."
+      },
+      {
+        "at": 17.03153157234192,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right."
+      },
+      {
+        "at": 17.435975313186646,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I"
+      },
+      {
+        "at": 17.454304218292236,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I"
+      },
+      {
+        "at": 17.481529474258423,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I"
+      },
+      {
+        "at": 17.630975008010864,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we"
+      },
+      {
+        "at": 17.645689487457275,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we"
+      },
+      {
+        "at": 17.87745237350464,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we"
+      },
+      {
+        "at": 18.032002925872803,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test-"
+      },
+      {
+        "at": 18.062392234802246,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test-"
+      },
+      {
+        "at": 18.232906579971313,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on-"
+      },
+      {
+        "at": 18.259965419769287,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on-"
+      },
+      {
+        "at": 18.317298889160156,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on-"
+      },
+      {
+        "at": 18.651757955551147,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue"
+      },
+      {
+        "at": 18.67827796936035,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue"
+      },
+      {
+        "at": 18.723220348358154,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue"
+      },
+      {
+        "at": 19.025851011276245,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-"
+      },
+      {
+        "at": 19.04591703414917,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-"
+      },
+      {
+        "at": 19.126954317092896,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-"
+      },
+      {
+        "at": 19.25606417655945,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi-"
+      },
+      {
+        "at": 19.276724815368652,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi-"
+      },
+      {
+        "at": 19.66039228439331,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi"
+      },
+      {
+        "at": 19.684343099594116,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi"
+      },
+      {
+        "at": 19.84688091278076,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi before the"
+      },
+      {
+        "at": 19.87741470336914,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi before the"
+      },
+      {
+        "at": 19.909475803375244,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the Venue Wi-Fi before the"
+      },
+      {
+        "at": 20.260045528411865,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the venue Wi-Fi before the demo"
+      },
+      {
+        "at": 20.285478353500366,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the venue Wi-Fi before the demo"
+      },
+      {
+        "at": 20.666849374771118,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the venue Wi-Fi before the demo tomorrow."
+      },
+      {
+        "at": 20.703396558761597,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the venue Wi-Fi before the demo tomorrow."
+      },
+      {
+        "at": 20.86053705215454,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the venue Wi-Fi before the demo tomorrow."
+      },
+      {
+        "at": 22.257610082626343,
+        "text": "Ag"
+      },
+      {
+        "at": 22.275188446044922,
+        "text": "Ag"
+      },
+      {
+        "at": 22.304559230804443,
+        "text": "Ag"
+      },
+      {
+        "at": 22.54366946220398,
+        "text": "Agreed."
+      },
+      {
+        "at": 22.545827627182007,
+        "text": "Agreed."
+      },
+      {
+        "at": 23.37218427658081,
+        "text": "And"
+      },
+      {
+        "at": 23.423356771469116,
+        "text": "And"
+      },
+      {
+        "at": 23.425487518310547,
+        "text": "And"
+      },
+      {
+        "at": 23.703365087509155,
+        "text": "And the brain"
+      },
+      {
+        "at": 23.72819995880127,
+        "text": "And the brain"
+      },
+      {
+        "at": 23.918404579162598,
+        "text": "And the brains on the"
+      },
+      {
+        "at": 23.93393564224243,
+        "text": "And the brains on the"
+      },
+      {
+        "at": 24.173609495162964,
+        "text": "And the brains on the"
+      },
+      {
+        "at": 24.286080837249756,
+        "text": "And the brains on the VM"
+      },
+      {
+        "at": 24.30065155029297,
+        "text": "And the brains on the VM"
+      },
+      {
+        "at": 24.735392570495605,
+        "text": "And the brains on the VMA is"
+      },
+      {
+        "at": 24.736679077148438,
+        "text": "And the brains on the VMA is"
+      },
+      {
+        "at": 25.18462061882019,
+        "text": "And the brains on the VMA is up."
+      },
+      {
+        "at": 25.185450315475464,
+        "text": "And the brains on the VMA is up."
+      },
+      {
+        "at": 25.33162784576416,
+        "text": "And the brains on the VMA is up. The"
+      },
+      {
+        "at": 25.350545644760132,
+        "text": "And the brains on the VMA is up. The"
+      },
+      {
+        "at": 25.52929925918579,
+        "text": "And the brains on the VMA is up. The dashboard"
+      },
+      {
+        "at": 25.53136420249939,
+        "text": "And the brains on the VMA is up. The dashboard"
+      },
+      {
+        "at": 25.92598533630371,
+        "text": "And the brains on the VMA is up. The dashboard loads"
+      },
+      {
+        "at": 25.943746089935303,
+        "text": "And the brains on the VMA is up. The dashboard loads"
+      },
+      {
+        "at": 26.30782651901245,
+        "text": "And the brains on the VME is up. The dashboard loads fine"
+      },
+      {
+        "at": 26.32904624938965,
+        "text": "And the brains on the VME is up. The dashboard loads fine"
+      },
+      {
+        "at": 26.52472949028015,
+        "text": "And the brains on the VME is up. The dashboard loads fine for"
+      },
+      {
+        "at": 26.53970956802368,
+        "text": "And the brains on the VME is up. The dashboard loads fine for"
+      },
+      {
+        "at": 26.554216623306274,
+        "text": "And the brains on the VME is up. The dashboard loads fine for"
+      },
+      {
+        "at": 26.929880142211914,
+        "text": "And the brains on the VME is up. The dashboard loads fine for me."
+      },
+      {
+        "at": 26.944828748703003,
+        "text": "And the brains on the VME is up. The dashboard loads fine for me."
+      },
+      {
+        "at": 27.928439378738403,
+        "text": "Huh."
+      },
+      {
+        "at": 27.94602632522583,
+        "text": "Huh."
+      },
+      {
+        "at": 27.98809027671814,
+        "text": "Huh."
+      },
+      {
+        "at": 28.103593111038208,
+        "text": "Ha!"
+      },
+      {
+        "at": 28.119844436645508,
+        "text": "Ha!"
+      },
+      {
+        "at": 28.49610948562622,
+        "text": "Ha, did you"
+      },
+      {
+        "at": 28.514711618423462,
+        "text": "Ha, did you"
+      },
+      {
+        "at": 28.87910032272339,
+        "text": "Ah. Did you see R-"
+      },
+      {
+        "at": 28.89434790611267,
+        "text": "Ah. Did you see R-"
+      },
+      {
+        "at": 29.1137478351593,
+        "text": "Ha, did you see Arsenal"
+      },
+      {
+        "at": 29.13276433944702,
+        "text": "Ha, did you see Arsenal"
+      },
+      {
+        "at": 29.17196249961853,
+        "text": "Ha, did you see Arsenal"
+      },
+      {
+        "at": 29.284658432006836,
+        "text": "Ha, did you see Arsenal won again?"
+      },
+      {
+        "at": 29.303646564483643,
+        "text": "Ha, did you see Arsenal won again?"
+      },
+      {
+        "at": 29.575626611709595,
+        "text": "Ha, did you see Arsenal won again?"
+      },
+      {
+        "at": 29.691352605819702,
+        "text": "Ha! Did you see Arsenal won again last"
+      },
+      {
+        "at": 29.705086946487427,
+        "text": "Ha! Did you see Arsenal won again last"
+      },
+      {
+        "at": 29.87940764427185,
+        "text": "Ha. Did you see Arsenal won again last"
+      },
+      {
+        "at": 29.895349979400635,
+        "text": "Ha. Did you see Arsenal won again last"
+      },
+      {
+        "at": 29.9687979221344,
+        "text": "Ha. Did you see Arsenal won again last"
+      },
+      {
+        "at": 30.286975860595703,
+        "text": "Ha, did you see Arsenal won again last"
+      },
+      {
+        "at": 30.301969289779663,
+        "text": "Ha, did you see Arsenal won again last"
+      },
+      {
+        "at": 31.300758361816406,
+        "text": "Anyway-"
+      },
+      {
+        "at": 31.319154500961304,
+        "text": "Anyway-"
+      },
+      {
+        "at": 31.338951587677002,
+        "text": "Anyway-"
+      },
+      {
+        "at": 31.531322479248047,
+        "text": "Anyway."
+      },
+      {
+        "at": 31.546774864196777,
+        "text": "Anyway."
+      },
+      {
+        "at": 32.293009996414185,
+        "text": "Good"
+      },
+      {
+        "at": 32.31303811073303,
+        "text": "Good"
+      },
+      {
+        "at": 32.33009219169617,
+        "text": "Good"
+      },
+      {
+        "at": 32.534832239151,
+        "text": "Good."
+      },
+      {
+        "at": 32.554983377456665,
+        "text": "Good."
+      },
+      {
+        "at": 32.89962029457092,
+        "text": "Good. Who pres"
+      },
+      {
+        "at": 32.91873621940613,
+        "text": "Good. Who pres"
+      },
+      {
+        "at": 33.08871126174927,
+        "text": "Good. Who presents the"
+      },
+      {
+        "at": 33.105737924575806,
+        "text": "Good. Who presents the"
+      },
+      {
+        "at": 33.13302803039551,
+        "text": "Good. Who presents the"
+      },
+      {
+        "at": 33.52066707611084,
+        "text": "Good. Who presents the demo?"
+      },
+      {
+        "at": 33.53794741630554,
+        "text": "Good. Who presents the demo?"
+      },
+      {
+        "at": 34.10939073562622,
+        "text": "Good. Who presents the demo?"
+      },
+      {
+        "at": 34.33710527420044,
+        "text": "Good. Who presents the demo? I"
+      },
+      {
+        "at": 34.358983755111694,
+        "text": "Good. Who presents the demo? I"
+      },
+      {
+        "at": 34.375779151916504,
+        "text": "Good. Who presents the demo? I"
+      },
+      {
+        "at": 34.56381678581238,
+        "text": "Good. Who presents the demo? I'd say"
+      },
+      {
+        "at": 34.580796003341675,
+        "text": "Good. Who presents the demo? I'd say"
+      },
+      {
+        "at": 34.77822232246399,
+        "text": "Good. Who presents the demo? I'd say you do the"
+      },
+      {
+        "at": 34.794668674468994,
+        "text": "Good. Who presents the demo? I'd say you do the"
+      },
+      {
+        "at": 35.162841796875,
+        "text": "Good. Who presents the demo? I'd say you do the pitch"
+      },
+      {
+        "at": 35.18091416358948,
+        "text": "Good. Who presents the demo? I'd say you do the pitch"
+      },
+      {
+        "at": 35.555947065353394,
+        "text": "Good. Who presents the demo? I'd say you do the pitch, and I run"
+      },
+      {
+        "at": 35.57359266281128,
+        "text": "Good. Who presents the demo? I'd say you do the pitch, and I run"
+      },
+      {
+        "at": 35.607505798339844,
+        "text": "Good. Who presents the demo? I'd say you do the pitch, and I run"
+      },
+      {
+        "at": 35.80885577201843,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the"
+      },
+      {
+        "at": 35.82807540893555,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the"
+      },
+      {
+        "at": 36.165462255477905,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box."
+      },
+      {
+        "at": 36.17881798744202,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box."
+      },
+      {
+        "at": 36.35987901687622,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box."
+      },
+      {
+        "at": 36.75511407852173,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box."
+      },
+      {
+        "at": 37.18259334564209,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine-"
+      },
+      {
+        "at": 37.20351600646973,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine-"
+      },
+      {
+        "at": 37.23225450515747,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine-"
+      },
+      {
+        "at": 37.39672231674194,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me"
+      },
+      {
+        "at": 37.42079973220825,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me"
+      },
+      {
+        "at": 37.622276306152344,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me"
+      },
+      {
+        "at": 37.76890993118286,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me."
+      },
+      {
+        "at": 37.79310655593872,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me."
+      },
+      {
+        "at": 37.97433257102966,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We"
+      },
+      {
+        "at": 37.99354290962219,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We"
+      },
+      {
+        "at": 38.03642416000366,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We"
+      },
+      {
+        "at": 38.37650942802429,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need"
+      },
+      {
+        "at": 38.40081334114075,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need"
+      },
+      {
+        "at": 38.78003287315369,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick"
+      },
+      {
+        "at": 38.80554485321045,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick"
+      },
+      {
+        "at": 38.98973751068115,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which"
+      },
+      {
+        "at": 39.014928340911865,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which"
+      },
+      {
+        "at": 39.37985396385193,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenge-"
+      },
+      {
+        "at": 39.408849477767944,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenge-"
+      },
+      {
+        "at": 39.583457469940186,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges"
+      },
+      {
+        "at": 39.60307049751282,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges"
+      },
+      {
+        "at": 39.968528270721436,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter."
+      },
+      {
+        "at": 40.005000591278076,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter."
+      },
+      {
+        "at": 40.441415786743164,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter."
+      },
+      {
+        "at": 40.59807801246643,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe"
+      },
+      {
+        "at": 40.62232494354248,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe"
+      },
+      {
+        "at": 40.6453320980072,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe"
+      },
+      {
+        "at": 40.98234295845032,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the"
+      },
+      {
+        "at": 41.020076274871826,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the"
+      },
+      {
+        "at": 41.18387460708618,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware"
+      },
+      {
+        "at": 41.2219455242157,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware"
+      },
+      {
+        "at": 41.62806415557861,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one."
+      },
+      {
+        "at": 41.66573762893677,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one."
+      },
+      {
+        "at": 41.98917603492737,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one."
+      },
+      {
+        "at": 42.217588901519775,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one."
+      },
+      {
+        "at": 42.38346338272095,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the"
+      },
+      {
+        "at": 42.42943716049194,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the"
+      },
+      {
+        "at": 42.45849967002869,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the"
+      },
+      {
+        "at": 42.79929304122925,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way-"
+      },
+      {
+        "at": 42.840754985809326,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way-"
+      },
+      {
+        "at": 43.223822832107544,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you"
+      },
+      {
+        "at": 43.26422715187073,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you"
+      },
+      {
+        "at": 43.292537212371826,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you"
+      },
+      {
+        "at": 43.441189765930176,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch"
+      },
+      {
+        "at": 43.48157811164856,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch"
+      },
+      {
+        "at": 43.798479080200195,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match-"
+      },
+      {
+        "at": 43.84240698814392,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match-"
+      },
+      {
+        "at": 44.05957627296448,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match last"
+      },
+      {
+        "at": 44.09764742851257,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match last"
+      },
+      {
+        "at": 44.427271604537964,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match last night?"
+      },
+      {
+        "at": 44.46443748474121,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match last night?"
+      },
+      {
+        "at": 44.87640428543091,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match last night?"
+      },
+      {
+        "at": 45.40095043182373,
+        "text": "Ah,"
+      },
+      {
+        "at": 45.4188814163208,
+        "text": "Ah,"
+      },
+      {
+        "at": 45.497942209243774,
+        "text": "Ah,"
+      },
+      {
+        "at": 45.63215756416321,
+        "text": "Arsenal"
+      },
+      {
+        "at": 45.65197777748108,
+        "text": "Arsenal"
+      },
+      {
+        "at": 46.03095555305481,
+        "text": "Arsenal were un"
+      },
+      {
+        "at": 46.046202182769775,
+        "text": "Arsenal were un"
+      },
+      {
+        "at": 46.413177251815796,
+        "text": "Arsenal were unreal."
+      },
+      {
+        "at": 46.42995095252991,
+        "text": "Arsenal were unreal."
+      },
+      {
+        "at": 46.61674213409424,
+        "text": "Arsenal were unreal."
+      },
+      {
+        "at": 47.01765775680542,
+        "text": "Arsenal were unreal."
+      },
+      {
+        "at": 47.22595167160034,
+        "text": "Arsenal were unreal. Oh,"
+      },
+      {
+        "at": 47.24476385116577,
+        "text": "Arsenal were unreal. Oh,"
+      },
+      {
+        "at": 47.262993574142456,
+        "text": "Arsenal were unreal. Oh,"
+      },
+      {
+        "at": 47.587998390197754,
+        "text": "Arsenal were unreal. Oh, man."
+      },
+      {
+        "at": 47.601410150527954,
+        "text": "Arsenal were unreal. Oh, man."
+      },
+      {
+        "at": 48.033071517944336,
+        "text": "Arsenal were unreal. Oh, man, that"
+      },
+      {
+        "at": 48.05006718635559,
+        "text": "Arsenal were unreal. Oh, man, that"
+      },
+      {
+        "at": 48.21509051322937,
+        "text": "Arsenal were unreal. Oh, man, that second"
+      },
+      {
+        "at": 48.23237919807434,
+        "text": "Arsenal were unreal. Oh, man, that second"
+      },
+      {
+        "at": 48.60992193222046,
+        "text": "Arsenal were unreal. Oh, man, that second goal-"
+      },
+      {
+        "at": 48.62118172645569,
+        "text": "Arsenal were unreal. Oh, man, that second goal-"
+      },
+      {
+        "at": 48.80941820144653,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the"
+      },
+      {
+        "at": 48.8216712474823,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the"
+      },
+      {
+        "at": 48.87353491783142,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the"
+      },
+      {
+        "at": 49.201212644577026,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th"
+      },
+      {
+        "at": 49.217432498931885,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th"
+      },
+      {
+        "at": 49.61672306060791,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th"
+      },
+      {
+        "at": 49.816102504730225,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I"
+      },
+      {
+        "at": 49.836379289627075,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I"
+      },
+      {
+        "at": 49.85300540924072,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I"
+      },
+      {
+        "at": 50.20932579040527,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was scre-"
+      },
+      {
+        "at": 50.226886510849,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was scre-"
+      },
+      {
+        "at": 50.263312578201294,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was scre-"
+      },
+      {
+        "at": 50.42947578430176,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming."
+      },
+      {
+        "at": 50.447519302368164,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming."
+      },
+      {
+        "at": 50.81461834907532,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming."
+      },
+      {
+        "at": 51.203882932662964,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming."
+      },
+      {
+        "at": 51.43523454666138,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka-"
+      },
+      {
+        "at": 51.455212116241455,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka-"
+      },
+      {
+        "at": 51.48560929298401,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka-"
+      },
+      {
+        "at": 51.803359270095825,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just"
+      },
+      {
+        "at": 51.82067799568176,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just"
+      },
+      {
+        "at": 51.8899941444397,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just"
+      },
+      {
+        "at": 52.04554772377014,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on a"
+      },
+      {
+        "at": 52.05948305130005,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on a"
+      },
+      {
+        "at": 52.27567219734192,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on a"
+      },
+      {
+        "at": 52.43409609794617,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another"
+      },
+      {
+        "at": 52.44764041900635,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another"
+      },
+      {
+        "at": 52.82161235809326,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level"
+      },
+      {
+        "at": 52.839012145996094,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level"
+      },
+      {
+        "at": 53.031692028045654,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this sea"
+      },
+      {
+        "at": 53.0583655834198,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this sea"
+      },
+      {
+        "at": 53.1155047416687,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this sea"
+      },
+      {
+        "at": 53.42600464820862,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season. Hon-"
+      },
+      {
+        "at": 53.45271944999695,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season. Hon-"
+      },
+      {
+        "at": 53.52528929710388,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season. Hon-"
+      },
+      {
+        "at": 53.65298533439636,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season, honestly."
+      },
+      {
+        "at": 53.674766540527344,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season, honestly."
+      },
+      {
+        "at": 54.038275480270386,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season, honestly."
+      },
+      {
+        "at": 55.06453275680542,
+        "text": "Tot"
+      },
+      {
+        "at": 55.08145713806152,
+        "text": "Tot"
+      },
+      {
+        "at": 55.103254318237305,
+        "text": "Tot"
+      },
+      {
+        "at": 55.22963500022888,
+        "text": "Totally."
+      },
+      {
+        "at": 55.24365043640137,
+        "text": "Totally."
+      },
+      {
+        "at": 55.62281155586243,
+        "text": "Totally. Hey-"
+      },
+      {
+        "at": 55.64170503616333,
+        "text": "Totally. Hey-"
+      },
+      {
+        "at": 56.013978242874146,
+        "text": "Totally. Hey, are"
+      },
+      {
+        "at": 56.02794003486633,
+        "text": "Totally. Hey, are"
+      },
+      {
+        "at": 56.26266813278198,
+        "text": "Totally. Hey, are you"
+      },
+      {
+        "at": 56.28073215484619,
+        "text": "Totally. Hey, are you"
+      },
+      {
+        "at": 56.303645610809326,
+        "text": "Totally. Hey, are you"
+      },
+      {
+        "at": 56.637486696243286,
+        "text": "Totally. Hey, are you still playing"
+      },
+      {
+        "at": 56.65094566345215,
+        "text": "Totally. Hey, are you still playing"
+      },
+      {
+        "at": 56.8436713218689,
+        "text": "Totally. Hey, are you still playing Brawl-"
+      },
+      {
+        "at": 56.86140513420105,
+        "text": "Totally. Hey, are you still playing Brawl-"
+      },
+      {
+        "at": 57.2406747341156,
+        "text": "Totally. Hey, are you still playing Brawl Stars?"
+      },
+      {
+        "at": 57.257389307022095,
+        "text": "Totally. Hey, are you still playing Brawl Stars?"
+      },
+      {
+        "at": 57.629709005355835,
+        "text": "Totally. Hey, are you still playing Brawl Stars?"
+      },
+      {
+        "at": 57.89627933502197,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I fi"
+      },
+      {
+        "at": 57.915990352630615,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I fi"
+      },
+      {
+        "at": 57.944514989852905,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I fi"
+      },
+      {
+        "at": 58.22679257392883,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally"
+      },
+      {
+        "at": 58.245731353759766,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally"
+      },
+      {
+        "at": 58.45196294784546,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked-"
+      },
+      {
+        "at": 58.469263315200806,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked-"
+      },
+      {
+        "at": 58.84282112121582,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the"
+      },
+      {
+        "at": 58.86304426193237,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the"
+      },
+      {
+        "at": 59.13836169242859,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the"
+      },
+      {
+        "at": 59.23641562461853,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new b"
+      },
+      {
+        "at": 59.258421659469604,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new b"
+      },
+      {
+        "at": 59.43484592437744,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new brawler."
+      },
+      {
+        "at": 59.44992160797119,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new brawler."
+      },
+      {
+        "at": 59.5535089969635,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new brawler."
+      },
+      {
+        "at": 60.63610482215881,
+        "text": "Yeah."
+      },
+      {
+        "at": 60.657875776290894,
+        "text": "Yeah."
+      },
+      {
+        "at": 60.67530655860901,
+        "text": "Yeah."
+      },
+      {
+        "at": 60.844823360443115,
+        "text": "Yeah."
+      },
+      {
+        "at": 61.243825912475586,
+        "text": "Yeah, I"
+      },
+      {
+        "at": 61.26287627220154,
+        "text": "Yeah, I"
+      },
+      {
+        "at": 61.28535008430481,
+        "text": "Yeah, I"
+      },
+      {
+        "at": 61.4422025680542,
+        "text": "Yeah, I pushed to"
+      },
+      {
+        "at": 61.457056283950806,
+        "text": "Yeah, I pushed to"
+      },
+      {
+        "at": 61.695932388305664,
+        "text": "Yeah, I pushed to"
+      },
+      {
+        "at": 61.861154079437256,
+        "text": "Yeah, I pushed to"
+      },
+      {
+        "at": 62.2428617477417,
+        "text": "Yeah, I pushed to 30,000 coins."
+      },
+      {
+        "at": 62.260727405548096,
+        "text": "Yeah, I pushed to 30,000 coins."
+      },
+      {
+        "at": 62.317047119140625,
+        "text": "Yeah, I pushed to 30,000 coins."
+      },
+      {
+        "at": 62.458462953567505,
+        "text": "Yeah, I pushed to 30,000 trophies."
+      },
+      {
+        "at": 62.47521471977234,
+        "text": "Yeah, I pushed to 30,000 trophies."
+      },
+      {
+        "at": 62.863369941711426,
+        "text": "Yeah, I pushed to 30,000 trophies"
+      },
+      {
+        "at": 62.88125562667847,
+        "text": "Yeah, I pushed to 30,000 trophies"
+      },
+      {
+        "at": 63.05011224746704,
+        "text": "Yeah, I pushed to 30,000 trophies last week."
+      },
+      {
+        "at": 63.063969135284424,
+        "text": "Yeah, I pushed to 30,000 trophies last week."
+      },
+      {
+        "at": 63.10202217102051,
+        "text": "Yeah, I pushed to 30,000 trophies last week."
+      },
+      {
+        "at": 63.465705156326294,
+        "text": "Yeah, I pushed to 30,000 trophies last week."
+      },
+      {
+        "at": 63.86021661758423,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The"
+      },
+      {
+        "at": 63.87837076187134,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The"
+      },
+      {
+        "at": 63.9019935131073,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The"
+      },
+      {
+        "at": 64.06267786026001,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season-"
+      },
+      {
+        "at": 64.07463216781616,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season-"
+      },
+      {
+        "at": 64.30063605308533,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season-"
+      },
+      {
+        "at": 64.46925497055054,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is"
+      },
+      {
+        "at": 64.48381781578064,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is"
+      },
+      {
+        "at": 64.66477036476135,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is so"
+      },
+      {
+        "at": 64.68226647377014,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is so"
+      },
+      {
+        "at": 64.69654107093811,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is so"
+      },
+      {
+        "at": 65.06229615211487,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is so good."
+      },
+      {
+        "at": 65.0788733959198,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is so good."
+      },
+      {
+        "at": 65.68796277046204,
+        "text": "Mm-hmm."
+      },
+      {
+        "at": 65.70454168319702,
+        "text": "Mm-hmm."
+      },
+      {
+        "at": 65.91295337677002,
+        "text": "Mm-hmm."
+      },
+      {
+        "at": 66.05909466743469,
+        "text": "We should"
+      },
+      {
+        "at": 66.07662773132324,
+        "text": "We should"
+      },
+      {
+        "at": 66.25786519050598,
+        "text": "We should play a"
+      },
+      {
+        "at": 66.2743649482727,
+        "text": "We should play a"
+      },
+      {
+        "at": 66.3126790523529,
+        "text": "We should play a"
+      },
+      {
+        "at": 66.65488982200623,
+        "text": "We should play a few rounds"
+      },
+      {
+        "at": 66.66828680038452,
+        "text": "We should play a few rounds"
+      },
+      {
+        "at": 67.06652855873108,
+        "text": "We should play a few rounds ton"
+      },
+      {
+        "at": 67.08448314666748,
+        "text": "We should play a few rounds ton"
+      },
+      {
+        "at": 67.11468052864075,
+        "text": "We should play a few rounds ton"
+      },
+      {
+        "at": 67.26522827148438,
+        "text": "We should play a few rounds tonight"
+      },
+      {
+        "at": 67.27889847755432,
+        "text": "We should play a few rounds tonight"
+      },
+      {
+        "at": 67.67705273628235,
+        "text": "We should play a few rounds tonight after din-"
+      },
+      {
+        "at": 67.69232320785522,
+        "text": "We should play a few rounds tonight after din-"
+      },
+      {
+        "at": 67.85852885246277,
+        "text": "We should play a few rounds tonight after dinner."
+      },
+      {
+        "at": 67.87754082679749,
+        "text": "We should play a few rounds tonight after dinner."
+      },
+      {
+        "at": 67.9169704914093,
+        "text": "We should play a few rounds tonight after dinner."
+      },
+      {
+        "at": 68.2631106376648,
+        "text": "We should play a few rounds tonight after dinner, me"
+      },
+      {
+        "at": 68.27941155433655,
+        "text": "We should play a few rounds tonight after dinner, me"
+      },
+      {
+        "at": 68.68873906135559,
+        "text": "We should play a few rounds tonight after dinner, me, you"
+      },
+      {
+        "at": 68.70727872848511,
+        "text": "We should play a few rounds tonight after dinner, me, you"
+      },
+      {
+        "at": 68.72722101211548,
+        "text": "We should play a few rounds tonight after dinner, me, you"
+      },
+      {
+        "at": 68.87402105331421,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Toma-"
+      },
+      {
+        "at": 68.8901960849762,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Toma-"
+      },
+      {
+        "at": 69.12686514854431,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Toma-"
+      },
+      {
+        "at": 69.27352523803711,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas."
+      },
+      {
+        "at": 69.28862476348877,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas."
+      },
+      {
+        "at": 69.46360564231873,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas."
+      },
+      {
+        "at": 69.86147880554199,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas, and"
+      },
+      {
+        "at": 69.87752175331116,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas, and"
+      },
+      {
+        "at": 69.93668937683105,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas, and"
+      },
+      {
+        "at": 70.27307891845703,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you"
+      },
+      {
+        "at": 70.28871130943298,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you"
+      },
+      {
+        "at": 70.355153799057,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you"
+      },
+      {
+        "at": 70.48303890228271,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear T-"
+      },
+      {
+        "at": 70.49892497062683,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear T-"
+      },
+      {
+        "at": 70.68976354598999,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas'"
+      },
+      {
+        "at": 70.70685982704163,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas'"
+      },
+      {
+        "at": 70.76719927787781,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas'"
+      },
+      {
+        "at": 71.11352205276489,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating-"
+      },
+      {
+        "at": 71.13252902030945,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating-"
+      },
+      {
+        "at": 71.28682231903076,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating some-"
+      },
+      {
+        "at": 71.30219078063965,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating some-"
+      },
+      {
+        "at": 71.57710528373718,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating some-"
+      },
+      {
+        "at": 71.69161128997803,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from"
+      },
+      {
+        "at": 71.72527027130127,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from"
+      },
+      {
+        "at": 72.1036958694458,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other"
+      },
+      {
+        "at": 72.12496519088745,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other"
+      },
+      {
+        "at": 72.321781873703,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team?"
+      },
+      {
+        "at": 72.34745049476624,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team?"
+      },
+      {
+        "at": 72.36885070800781,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team?"
+      },
+      {
+        "at": 72.690256357193,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team?"
+      },
+      {
+        "at": 72.89529061317444,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team?"
+      },
+      {
+        "at": 73.28923225402832,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone"
+      },
+      {
+        "at": 73.3131058216095,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone"
+      },
+      {
+        "at": 73.3436713218689,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone"
+      },
+      {
+        "at": 73.71711134910583,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking"
+      },
+      {
+        "at": 73.74386191368103,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking"
+      },
+      {
+        "at": 73.91651463508606,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about"
+      },
+      {
+        "at": 73.94320058822632,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about"
+      },
+      {
+        "at": 74.30116653442383,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it."
+      },
+      {
+        "at": 74.33405351638794,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it."
+      },
+      {
+        "at": 74.50802564620972,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it."
+      },
+      {
+        "at": 74.89431881904602,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it."
+      },
+      {
+        "at": 75.31980037689209,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way."
+      },
+      {
+        "at": 75.35223603248596,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way."
+      },
+      {
+        "at": 75.38523411750793,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way."
+      },
+      {
+        "at": 75.52486228942871,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way."
+      },
+      {
+        "at": 75.91698431968689,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when?"
+      },
+      {
+        "at": 75.95500373840332,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when?"
+      },
+      {
+        "at": 75.97996139526367,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when?"
+      },
+      {
+        "at": 76.14158701896667,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when?"
+      },
+      {
+        "at": 76.64224648475647,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's"
+      },
+      {
+        "at": 76.68150210380554,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's"
+      },
+      {
+        "at": 76.70216798782349,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's"
+      },
+      {
+        "at": 76.85788083076477,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild."
+      },
+      {
+        "at": 76.89429235458374,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild."
+      },
+      {
+        "at": 77.25463676452637,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me-"
+      },
+      {
+        "at": 77.2925181388855,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me-"
+      },
+      {
+        "at": 77.44804382324219,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me every-"
+      },
+      {
+        "at": 77.48933243751526,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me every-"
+      },
+      {
+        "at": 77.50945687294006,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me every-"
+      },
+      {
+        "at": 77.85641646385193,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me everything."
+      },
+      {
+        "at": 77.89326930046082,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me everything."
+      },
+      {
+        "at": 78.2905809879303,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me everything."
+      },
+      {
+        "at": 79.04279923439026,
+        "text": "Okay."
+      },
+      {
+        "at": 79.05971336364746,
+        "text": "Okay."
+      },
+      {
+        "at": 79.08647727966309,
+        "text": "Okay."
+      },
+      {
+        "at": 79.4938440322876,
+        "text": "Okay."
+      },
+      {
+        "at": 79.8772509098053,
+        "text": "Okay. Okay."
+      },
+      {
+        "at": 79.89663696289062,
+        "text": "Okay. Okay."
+      },
+      {
+        "at": 79.95134401321411,
+        "text": "Okay. Okay."
+      },
+      {
+        "at": 80.0504744052887,
+        "text": "Okay, okay. Back"
+      },
+      {
+        "at": 80.06475710868835,
+        "text": "Okay, okay. Back"
+      },
+      {
+        "at": 80.33774542808533,
+        "text": "Okay, okay. Back"
+      },
+      {
+        "at": 80.48065876960754,
+        "text": "Okay, okay. Back to"
+      },
+      {
+        "at": 80.49469923973083,
+        "text": "Okay, okay. Back to"
+      },
+      {
+        "at": 80.65801978111267,
+        "text": "Okay, okay. Back to it."
+      },
+      {
+        "at": 80.67234396934509,
+        "text": "Okay, okay. Back to it."
+      },
+      {
+        "at": 80.74352741241455,
+        "text": "Okay, okay. Back to it."
+      },
+      {
+        "at": 81.09738516807556,
+        "text": "Okay, okay. Back to it."
+      },
+      {
+        "at": 81.50871157646179,
+        "text": "Okay, okay. Back to it. The three"
+      },
+      {
+        "at": 81.52729177474976,
+        "text": "Okay, okay. Back to it. The three"
+      },
+      {
+        "at": 81.55108118057251,
+        "text": "Okay, okay. Back to it. The three"
+      },
+      {
+        "at": 81.67734551429749,
+        "text": "Okay, okay. Back to it. The 3D"
+      },
+      {
+        "at": 81.6923725605011,
+        "text": "Okay, okay. Back to it. The 3D"
+      },
+      {
+        "at": 82.0717146396637,
+        "text": "Okay, okay. Back to it. The 3D printed"
+      },
+      {
+        "at": 82.08569049835205,
+        "text": "Okay, okay. Back to it. The 3D printed"
+      },
+      {
+        "at": 82.29632949829102,
+        "text": "Okay, okay. Back to it. The 3D-printed enclo"
+      },
+      {
+        "at": 82.3152585029602,
+        "text": "Okay, okay. Back to it. The 3D-printed enclo"
+      },
+      {
+        "at": 82.35809397697449,
+        "text": "Okay, okay. Back to it. The 3D-printed enclo"
+      },
+      {
+        "at": 82.69843316078186,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure."
+      },
+      {
+        "at": 82.71751689910889,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure."
+      },
+      {
+        "at": 83.07866525650024,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure is"
+      },
+      {
+        "at": 83.09538435935974,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure is"
+      },
+      {
+        "at": 83.28481197357178,
+        "text": "Okay, okay. Back to it. The 3D-printed enclosure is the second"
+      },
+      {
+        "at": 83.30124592781067,
+        "text": "Okay, okay. Back to it. The 3D-printed enclosure is the second"
+      },
+      {
+        "at": 83.69700312614441,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure is the second print"
+      },
+      {
+        "at": 83.71672630310059,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure is the second print"
+      },
+      {
+        "at": 83.8786153793335,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure, is the second print done?"
+      },
+      {
+        "at": 83.89545392990112,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure, is the second print done?"
+      },
+      {
+        "at": 83.96261286735535,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure, is the second print done?"
+      },
+      {
+        "at": 84.28945183753967,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure, is the second print done?"
+      },
+      {
+        "at": 85.1055965423584,
+        "text": "It"
+      },
+      {
+        "at": 85.12759685516357,
+        "text": "It"
+      },
+      {
+        "at": 85.15031790733337,
+        "text": "It"
+      },
+      {
+        "at": 85.50596141815186,
+        "text": "It finishes"
+      },
+      {
+        "at": 85.52571511268616,
+        "text": "It finishes"
+      },
+      {
+        "at": 85.72436308860779,
+        "text": "It finishes in an"
+      },
+      {
+        "at": 85.74365711212158,
+        "text": "It finishes in an"
+      },
+      {
+        "at": 86.08019924163818,
+        "text": "It finishes in an hour."
+      },
+      {
+        "at": 86.09865260124207,
+        "text": "It finishes in an hour."
+      },
+      {
+        "at": 86.48529863357544,
+        "text": "It finishes in an hour, but"
+      },
+      {
+        "at": 86.50050592422485,
+        "text": "It finishes in an hour, but"
+      },
+      {
+        "at": 86.69616293907166,
+        "text": "It finishes in an hour, but the knob"
+      },
+      {
+        "at": 86.7089159488678,
+        "text": "It finishes in an hour, but the knob"
+      },
+      {
+        "at": 86.75620913505554,
+        "text": "It finishes in an hour, but the knob"
+      },
+      {
+        "at": 87.09210681915283,
+        "text": "It finishes in an hour, but the knob hole"
+      },
+      {
+        "at": 87.10653853416443,
+        "text": "It finishes in an hour, but the knob hole"
+      },
+      {
+        "at": 87.31559181213379,
+        "text": "It finishes in an hour, but the knob hole is still"
+      },
+      {
+        "at": 87.33261680603027,
+        "text": "It finishes in an hour, but the knob hole is still"
+      },
+      {
+        "at": 87.55383682250977,
+        "text": "It finishes in an hour, but the knob hole is still"
+      },
+      {
+        "at": 87.68569278717041,
+        "text": "It finishes in an hour, but the knob hole is still a bit"
+      },
+      {
+        "at": 87.700838804245,
+        "text": "It finishes in an hour, but the knob hole is still a bit"
+      },
+      {
+        "at": 88.08273577690125,
+        "text": "It finishes in an hour, but the knob hole is still a bit too"
+      },
+      {
+        "at": 88.09977006912231,
+        "text": "It finishes in an hour, but the knob hole is still a bit too"
+      },
+      {
+        "at": 88.30346655845642,
+        "text": "It finishes in an hour, but the knob hole is still a bit too tight."
+      },
+      {
+        "at": 88.32450294494629,
+        "text": "It finishes in an hour, but the knob hole is still a bit too tight."
+      },
+      {
+        "at": 88.38091492652893,
+        "text": "It finishes in an hour, but the knob hole is still a bit too tight."
+      },
+      {
+        "at": 88.67386960983276,
+        "text": "It finishes in an hour, but the knob hole is still a bit too tight."
+      },
+      {
+        "at": 89.3066155910492,
+        "text": "Let's"
+      },
+      {
+        "at": 89.32735443115234,
+        "text": "Let's"
+      },
+      {
+        "at": 89.37105631828308,
+        "text": "Let's"
+      },
+      {
+        "at": 89.71773219108582,
+        "text": "Let's sand"
+      },
+      {
+        "at": 89.73206210136414,
+        "text": "Let's sand"
+      },
+      {
+        "at": 89.91030883789062,
+        "text": "Let's sand it then."
+      },
+      {
+        "at": 89.9245138168335,
+        "text": "Let's sand it then."
+      },
+      {
+        "at": 90.33225774765015,
+        "text": "Let's sand it then."
+      },
+      {
+        "at": 90.54561018943787,
+        "text": "Let's sand it then. No"
+      },
+      {
+        "at": 90.56561732292175,
+        "text": "Let's sand it then. No"
+      },
+      {
+        "at": 90.58458638191223,
+        "text": "Let's sand it then. No"
+      },
+      {
+        "at": 90.93442225456238,
+        "text": "Let's sand it then. No time to"
+      },
+      {
+        "at": 90.95194339752197,
+        "text": "Let's sand it then. No time to"
+      },
+      {
+        "at": 90.98741483688354,
+        "text": "Let's sand it then. No time to"
+      },
+      {
+        "at": 91.31974411010742,
+        "text": "Let's sand it then. No time to reprint-"
+      },
+      {
+        "at": 91.33462262153625,
+        "text": "Let's sand it then. No time to reprint-"
+      },
+      {
+        "at": 91.4985203742981,
+        "text": "Let's sand it then. No time to reprint before"
+      },
+      {
+        "at": 91.51966094970703,
+        "text": "Let's sand it then. No time to reprint before"
+      },
+      {
+        "at": 91.90354204177856,
+        "text": "Let's sand it then. No time to reprint before the demo."
+      },
+      {
+        "at": 91.92084622383118,
+        "text": "Let's sand it then. No time to reprint before the demo."
+      },
+      {
+        "at": 92.10325813293457,
+        "text": "Let's sand it then. No time to reprint before the demo."
+      },
+      {
+        "at": 92.19422173500061,
+        "text": "Let's sand it then. No time to reprint before the demo."
+      },
+      {
+        "at": 92.91546487808228,
+        "text": "Mm-hmm."
+      },
+      {
+        "at": 92.93164372444153,
+        "text": "Mm-hmm."
+      },
+      {
+        "at": 92.9552390575409,
+        "text": "Mm-hmm."
+      },
+      {
+        "at": 93.33274149894714,
+        "text": "And the"
+      },
+      {
+        "at": 93.35031366348267,
+        "text": "And the"
+      },
+      {
+        "at": 93.53687000274658,
+        "text": "And the brain needs"
+      },
+      {
+        "at": 93.55240392684937,
+        "text": "And the brain needs"
+      },
+      {
+        "at": 93.9294080734253,
+        "text": "And the brain needs the"
+      },
+      {
+        "at": 93.94581317901611,
+        "text": "And the brain needs the"
+      },
+      {
+        "at": 94.12448763847351,
+        "text": "And the brain needs the drift check."
+      },
+      {
+        "at": 94.1414623260498,
+        "text": "And the brain needs the drift check."
+      },
+      {
+        "at": 94.17378687858582,
+        "text": "And the brain needs the drift check."
+      },
+      {
+        "at": 94.55761623382568,
+        "text": "And the brain needs the drift check"
+      },
+      {
+        "at": 94.57538270950317,
+        "text": "And the brain needs the drift check"
+      },
+      {
+        "at": 94.94649362564087,
+        "text": "And the brain needs the drift check faster."
+      },
+      {
+        "at": 94.96216177940369,
+        "text": "And the brain needs the drift check faster."
+      },
+      {
+        "at": 95.12945652008057,
+        "text": "And the brain needs the drift check faster."
+      },
+      {
+        "at": 95.56569695472717,
+        "text": "And the brain needs the drift check faster."
+      },
+      {
+        "at": 95.72800612449646,
+        "text": "And the brain needs the drift check faster. It took a"
+      },
+      {
+        "at": 95.74621272087097,
+        "text": "And the brain needs the drift check faster. It took a"
+      },
+      {
+        "at": 95.76698136329651,
+        "text": "And the brain needs the drift check faster. It took a"
+      },
+      {
+        "at": 96.14302563667297,
+        "text": "And the brain needs the drift check faster. It took a minute-"
+      },
+      {
+        "at": 96.15853810310364,
+        "text": "And the brain needs the drift check faster. It took a minute-"
+      },
+      {
+        "at": 96.53571653366089,
+        "text": "And the brain needs the drift check faster. It took a minute to re"
+      },
+      {
+        "at": 96.5523133277893,
+        "text": "And the brain needs the drift check faster. It took a minute to re"
+      },
+      {
+        "at": 96.73229026794434,
+        "text": "And the brain needs the drift check faster. It took a minute to react last-"
+      },
+      {
+        "at": 96.74808049201965,
+        "text": "And the brain needs the drift check faster. It took a minute to react last-"
+      },
+      {
+        "at": 96.99370980262756,
+        "text": "And the brain needs the drift check faster. It took a minute to react last-"
+      },
+      {
+        "at": 97.13001990318298,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time."
+      },
+      {
+        "at": 97.15458083152771,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time."
+      },
+      {
+        "at": 97.32691979408264,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time."
+      },
+      {
+        "at": 97.75397062301636,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time."
+      },
+      {
+        "at": 98.13947224617004,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right."
+      },
+      {
+        "at": 98.15876746177673,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right."
+      },
+      {
+        "at": 98.2126772403717,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right."
+      },
+      {
+        "at": 98.33607769012451,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right"
+      },
+      {
+        "at": 98.35301065444946,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right"
+      },
+      {
+        "at": 98.7549901008606,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix-"
+      },
+      {
+        "at": 98.77075743675232,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix-"
+      },
+      {
+        "at": 98.9385256767273,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right. Let's fix that."
+      },
+      {
+        "at": 98.9546115398407,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right. Let's fix that."
+      },
+      {
+        "at": 98.98659443855286,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right. Let's fix that."
+      },
+      {
+        "at": 99.34615540504456,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and"
+      },
+      {
+        "at": 99.36905813217163,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and"
+      },
+      {
+        "at": 99.39562153816223,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and"
+      },
+      {
+        "at": 99.74407052993774,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehe-"
+      },
+      {
+        "at": 99.77283978462219,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehe-"
+      },
+      {
+        "at": 99.95067143440247,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the"
+      },
+      {
+        "at": 99.97285628318787,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the"
+      },
+      {
+        "at": 100.18859505653381,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the"
+      },
+      {
+        "at": 100.33825850486755,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the demo"
+      },
+      {
+        "at": 100.3644950389862,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the demo"
+      },
+      {
+        "at": 100.56101131439209,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right. Let's fix that and then rehe"
+      },
+      {
+        "at": 100.58639764785767,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right. Let's fix that and then rehe"
+      },
+      {
+        "at": 100.95742774009705,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehe"
+      },
+      {
+        "at": 100.9841046333313,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehe"
+      },
+      {
+        "at": 101.37379765510559,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the demo twice tonight."
+      },
+      {
+        "at": 101.39965319633484,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the demo twice tonight."
+      }
+    ],
+    "commit": [
+      {
+        "at": 7.2380125522613525,
+        "text": "Okay. So, so where are we with the box? Is the firmware flashed with the new screen code?"
+      },
+      {
+        "at": 11.859362602233887,
+        "text": "Yes, it's flashed, but the Wi-Fi keeps dropping when the speaker plays a nudge."
+      },
+      {
+        "at": 21.276870250701904,
+        "text": "That might be the power draw. The USB-C module is on port eight, right? Right. I think we should test it on the venue Wi-Fi before the demo tomorrow."
+      },
+      {
+        "at": 22.95145869255066,
+        "text": "Agreed."
+      },
+      {
+        "at": 27.154765129089355,
+        "text": "And the brains on the VME is up. The dashboard loads fine for me."
+      },
+      {
+        "at": 30.48298978805542,
+        "text": "Ha! Did you see Arsenal won again last night?"
+      },
+      {
+        "at": 31.71143364906311,
+        "text": "Anyway"
+      },
+      {
+        "at": 45.0307731628418,
+        "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box. Fine by me. We still need to pick which challenges we enter. Maybe the hardware one. By the way, did you watch the match last night?"
+      },
+      {
+        "at": 54.22476148605347,
+        "text": "Arsenal were unreal. Oh, man, that second goal in the 90th minute, I was screaming. Saka is just on another level this season, honestly"
+      },
+      {
+        "at": 59.868626832962036,
+        "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new brawler."
+      },
+      {
+        "at": 65.47499537467957,
+        "text": "Yeah, I pushed to 30,000 trophies last week. The new season is so good."
+      },
+      {
+        "at": 78.45642948150635,
+        "text": "We should play a few rounds tonight after dinner, me, you, and Tomas. And did you hear Tomas is dating someone from the other team? Everyone's talking about it. No way. Since when? That's wild. Tell me everything."
+      },
+      {
+        "at": 84.49070191383362,
+        "text": "Okay, okay. Back to it. The 3D printed enclosure, is the second print done?"
+      },
+      {
+        "at": 88.88586711883545,
+        "text": "It finishes in an hour, but the knob hole is still a bit too tight."
+      },
+      {
+        "at": 92.50987815856934,
+        "text": "Let's sand it then. No time to reprint before the demo."
+      },
+      {
+        "at": 101.57223773002625,
+        "text": "And the brain needs the drift check faster. It took a minute to react last time. Right, let's fix that and then rehearse the demo twice tonight."
+      }
+    ],
+    "checks": [
+      {
+        "start": 3.0665369033813477,
+        "at": 3.6192750930786133,
+        "duration_s": 0.5527386665344238,
+        "p": 0.7295927354532494,
+        "speech": 0.68092860937487,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 6.001921653747559,
+        "at": 6.727396011352539,
+        "duration_s": 0.7254748344421387,
+        "p": 0.818362341479688,
+        "speech": 0.9692145100640183,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 9.002213478088379,
+        "at": 9.957354307174683,
+        "duration_s": 0.9551413059234619,
+        "p": 0.8990593400969693,
+        "speech": 0.9171861757502795,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 12.002927303314209,
+        "at": 12.582205772399902,
+        "duration_s": 0.5792787075042725,
+        "p": 0.6813356004818851,
+        "speech": 0.8871826220689141,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 15.00332522392273,
+        "at": 15.78693175315857,
+        "duration_s": 0.783606767654419,
+        "p": 0.6126579934633362,
+        "speech": 0.8480042184028355,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 18.00404953956604,
+        "at": 18.70748233795166,
+        "duration_s": 0.7034330368041992,
+        "p": 0.957088091165214,
+        "speech": 0.9126406764422744,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 21.004647493362427,
+        "at": 21.803415775299072,
+        "duration_s": 0.7987685203552246,
+        "p": 0.9357860366952407,
+        "speech": 0.9344788142225624,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 24.00572919845581,
+        "at": 24.679343461990356,
+        "duration_s": 0.6736147403717041,
+        "p": 0.7670978889045478,
+        "speech": 0.7878365126503394,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 27.006539583206177,
+        "at": 27.592776775360107,
+        "duration_s": 0.5862374305725098,
+        "p": 0.783894923600618,
+        "speech": 0.9511835992370228,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 30.006779432296753,
+        "at": 30.56890869140625,
+        "duration_s": 0.5621294975280762,
+        "p": 0.060112449385173426,
+        "speech": 0.8032152301116386,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 33.007457971572876,
+        "at": 33.47125458717346,
+        "duration_s": 0.46379709243774414,
+        "p": 0.1816238234643035,
+        "speech": 0.8406832183055567,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 36.00821042060852,
+        "at": 36.50873565673828,
+        "duration_s": 0.500525712966919,
+        "p": 0.7229173181968943,
+        "speech": 0.8695124251386733,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 39.00844931602478,
+        "at": 39.586673974990845,
+        "duration_s": 0.5782248973846436,
+        "p": 0.7743301617422607,
+        "speech": 0.9211356776099924,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 42.008875131607056,
+        "at": 42.626402139663696,
+        "duration_s": 0.6175274848937988,
+        "p": 0.8769051509292656,
+        "speech": 0.9278061254237214,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 45.009766578674316,
+        "at": 45.59131693840027,
+        "duration_s": 0.5815508365631104,
+        "p": 0.1279868201263625,
+        "speech": 0.9173295763063171,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 48.0110559463501,
+        "at": 48.68877983093262,
+        "duration_s": 0.6777241230010986,
+        "p": 0.031058361208981693,
+        "speech": 0.8815113997654244,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 51.011773109436035,
+        "at": 51.647032737731934,
+        "duration_s": 0.6352598667144775,
+        "p": 0.035215243331765615,
+        "speech": 0.8672598491459201,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 54.01210927963257,
+        "at": 54.62510323524475,
+        "duration_s": 0.6129941940307617,
+        "p": 0.39651365847537107,
+        "speech": 0.8463923239800061,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 57.0126736164093,
+        "at": 57.61332416534424,
+        "duration_s": 0.6006507873535156,
+        "p": 0.0877853057600436,
+        "speech": 0.9048118145210815,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 60.01294755935669,
+        "at": 60.575544118881226,
+        "duration_s": 0.5625967979431152,
+        "p": 0.09953981356348804,
+        "speech": 0.9455348987702188,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 63.01346755027771,
+        "at": 63.622650146484375,
+        "duration_s": 0.6091835498809814,
+        "p": 0.032222285386504144,
+        "speech": 0.5668684467719617,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 66.01546049118042,
+        "at": 66.753502368927,
+        "duration_s": 0.7380423545837402,
+        "p": 0.05223567530222771,
+        "speech": 0.5660891106455194,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 69.01634502410889,
+        "at": 69.54439544677734,
+        "duration_s": 0.5280506610870361,
+        "p": 0.05829885164425409,
+        "speech": 0.8962923256973513,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 72.01718163490295,
+        "at": 72.82954597473145,
+        "duration_s": 0.8123645782470703,
+        "p": 0.06986822207501213,
+        "speech": 0.9377214540916791,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 75.01874327659607,
+        "at": 75.69761776924133,
+        "duration_s": 0.6788747310638428,
+        "p": 0.08667131856291627,
+        "speech": 0.9600503841507722,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 78.02048778533936,
+        "at": 78.9516077041626,
+        "duration_s": 0.9311201572418213,
+        "p": 0.22257643584114226,
+        "speech": 0.8987453054101706,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 81.02147650718689,
+        "at": 81.65394759178162,
+        "duration_s": 0.6324713230133057,
+        "p": 0.580341866156792,
+        "speech": 0.7656902765165085,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 84.0221631526947,
+        "at": 84.71539545059204,
+        "duration_s": 0.693232536315918,
+        "p": 0.9596543541724915,
+        "speech": 0.9620990781905058,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 87.02328729629517,
+        "at": 87.60051107406616,
+        "duration_s": 0.5772240161895752,
+        "p": 0.5829272974528749,
+        "speech": 0.8108114050980529,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 90.02466320991516,
+        "at": 90.6243941783905,
+        "duration_s": 0.5997314453125,
+        "p": 0.837092347187366,
+        "speech": 0.954335742425671,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 93.0250346660614,
+        "at": 93.58425521850586,
+        "duration_s": 0.5592210292816162,
+        "p": 0.7017947492011787,
+        "speech": 0.8715027230358039,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 96.02580738067627,
+        "at": 96.66896724700928,
+        "duration_s": 0.643160343170166,
+        "p": 0.5487306641304689,
+        "speech": 0.801226795562831,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 99.026291847229,
+        "at": 99.70752954483032,
+        "duration_s": 0.6812379360198975,
+        "p": 0.9325969987300671,
+        "speech": 0.9067321598372675,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 102.0266444683075,
+        "at": 102.4587037563324,
+        "duration_s": 0.43205952644348145,
+        "p": 0.9111469589087776,
+        "speech": 0.946038520094976,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 105.0275366306305,
+        "at": 105.9006757736206,
+        "duration_s": 0.8731393814086914,
+        "p": 0.6965473105083043,
+        "speech": 0.9064882521050539,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 108.02879977226257,
+        "at": 108.43981003761292,
+        "duration_s": 0.4110105037689209,
+        "p": 0.6679609941590525,
+        "speech": 0.5481735023647257,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 111.02980852127075,
+        "at": 111.42211031913757,
+        "duration_s": 0.3923020362854004,
+        "p": 0.6679609941590525,
+        "speech": 0.5481735023647257,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 114.03000283241272,
+        "at": 114.5388810634613,
+        "duration_s": 0.5088784694671631,
+        "p": 0.6679609941590525,
+        "speech": 0.5481735023647257,
+        "source": "gemini_audio"
+      },
+      {
+        "start": 117.0305724143982,
+        "at": 117.38058805465698,
+        "duration_s": 0.35001611709594727,
+        "p": 0.6679609941590525,
+        "speech": 0.5481735023647257,
+        "source": "gemini_audio"
+      }
+    ],
+    "screen": [
+      {
+        "at": 0.8163790702819824,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:58 left",
+        "color": "#22c55e",
+        "remaining_s": 1798
+      },
+      {
+        "at": 1.8171110153198242,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:57 left",
+        "color": "#22c55e",
+        "remaining_s": 1797
+      },
+      {
+        "at": 2.8175604343414307,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:56 left",
+        "color": "#22c55e",
+        "remaining_s": 1796
+      },
+      {
+        "at": 3.619407892227173,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:56 left",
+        "color": "#22c55e",
+        "remaining_s": 1796,
+        "score": 73
+      },
+      {
+        "at": 3.818459987640381,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:55 left",
+        "color": "#22c55e",
+        "remaining_s": 1795,
+        "score": 73
+      },
+      {
+        "at": 4.820025682449341,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:54 left",
+        "color": "#22c55e",
+        "remaining_s": 1794,
+        "score": 73
+      },
+      {
+        "at": 5.821013927459717,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:53 left",
+        "color": "#22c55e",
+        "remaining_s": 1793,
+        "score": 73
+      },
+      {
+        "at": 6.727500915527344,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:53 left",
+        "color": "#22c55e",
+        "remaining_s": 1793,
+        "score": 81
+      },
+      {
+        "at": 6.821315050125122,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:52 left",
+        "color": "#22c55e",
+        "remaining_s": 1792,
+        "score": 81
+      },
+      {
+        "at": 7.82207465171814,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:51 left",
+        "color": "#22c55e",
+        "remaining_s": 1791,
+        "score": 81
+      },
+      {
+        "at": 8.823153972625732,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:50 left",
+        "color": "#22c55e",
+        "remaining_s": 1790,
+        "score": 81
+      },
+      {
+        "at": 9.823506355285645,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:49 left",
+        "color": "#22c55e",
+        "remaining_s": 1789,
+        "score": 81
+      },
+      {
+        "at": 9.95745301246643,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:49 left",
+        "color": "#22c55e",
+        "remaining_s": 1789,
+        "score": 89
+      },
+      {
+        "at": 10.824795722961426,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:48 left",
+        "color": "#22c55e",
+        "remaining_s": 1788,
+        "score": 89
+      },
+      {
+        "at": 11.82564115524292,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:47 left",
+        "color": "#22c55e",
+        "remaining_s": 1787,
+        "score": 89
+      },
+      {
+        "at": 12.582306146621704,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:47 left",
+        "color": "#22c55e",
+        "remaining_s": 1787,
+        "score": 72
+      },
+      {
+        "at": 12.826036930084229,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:46 left",
+        "color": "#22c55e",
+        "remaining_s": 1786,
+        "score": 72
+      },
+      {
+        "at": 13.828191041946411,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:45 left",
+        "color": "#22c55e",
+        "remaining_s": 1785,
+        "score": 72
+      },
+      {
+        "at": 14.829347133636475,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:44 left",
+        "color": "#22c55e",
+        "remaining_s": 1784,
+        "score": 72
+      },
+      {
+        "at": 15.787038803100586,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:44 left",
+        "color": "#22c55e",
+        "remaining_s": 1784,
+        "score": 63
+      },
+      {
+        "at": 15.829880237579346,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:43 left",
+        "color": "#22c55e",
+        "remaining_s": 1783,
+        "score": 63
+      },
+      {
+        "at": 16.83048963546753,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:42 left",
+        "color": "#22c55e",
+        "remaining_s": 1782,
+        "score": 63
+      },
+      {
+        "at": 17.83140730857849,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:41 left",
+        "color": "#22c55e",
+        "remaining_s": 1781,
+        "score": 63
+      },
+      {
+        "at": 18.707602977752686,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:41 left",
+        "color": "#22c55e",
+        "remaining_s": 1781,
+        "score": 91
+      },
+      {
+        "at": 18.831957817077637,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:40 left",
+        "color": "#22c55e",
+        "remaining_s": 1780,
+        "score": 91
+      },
+      {
+        "at": 19.833283185958862,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:39 left",
+        "color": "#22c55e",
+        "remaining_s": 1779,
+        "score": 91
+      },
+      {
+        "at": 20.83365821838379,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:38 left",
+        "color": "#22c55e",
+        "remaining_s": 1778,
+        "score": 91
+      },
+      {
+        "at": 21.803515434265137,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:37 left",
+        "color": "#22c55e",
+        "remaining_s": 1777,
+        "score": 93
+      },
+      {
+        "at": 22.834988117218018,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:36 left",
+        "color": "#22c55e",
+        "remaining_s": 1776,
+        "score": 93
+      },
+      {
+        "at": 23.835957050323486,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:35 left",
+        "color": "#22c55e",
+        "remaining_s": 1775,
+        "score": 93
+      },
+      {
+        "at": 24.67944312095642,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:35 left",
+        "color": "#22c55e",
+        "remaining_s": 1775,
+        "score": 79
+      },
+      {
+        "at": 24.836483478546143,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:34 left",
+        "color": "#22c55e",
+        "remaining_s": 1774,
+        "score": 79
+      },
+      {
+        "at": 25.83862614631653,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:33 left",
+        "color": "#22c55e",
+        "remaining_s": 1773,
+        "score": 79
+      },
+      {
+        "at": 26.83936095237732,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:32 left",
+        "color": "#22c55e",
+        "remaining_s": 1772,
+        "score": 79
+      },
+      {
+        "at": 27.592888355255127,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:32 left",
+        "color": "#22c55e",
+        "remaining_s": 1772,
+        "score": 78
+      },
+      {
+        "at": 27.840180158615112,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:31 left",
+        "color": "#22c55e",
+        "remaining_s": 1771,
+        "score": 78
+      },
+      {
+        "at": 28.841015577316284,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:30 left",
+        "color": "#22c55e",
+        "remaining_s": 1770,
+        "score": 78
+      },
+      {
+        "at": 29.8418550491333,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:29 left",
+        "color": "#22c55e",
+        "remaining_s": 1769,
+        "score": 78
+      },
+      {
+        "at": 30.56902813911438,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:29 left",
+        "color": "#ef4444",
+        "remaining_s": 1769,
+        "score": 16
+      },
+      {
+        "at": 30.842337131500244,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:28 left",
+        "color": "#ef4444",
+        "remaining_s": 1768,
+        "score": 16
+      },
+      {
+        "at": 31.843205451965332,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:27 left",
+        "color": "#ef4444",
+        "remaining_s": 1767,
+        "score": 16
+      },
+      {
+        "at": 32.84421157836914,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:26 left",
+        "color": "#ef4444",
+        "remaining_s": 1766,
+        "score": 16
+      },
+      {
+        "at": 33.47135066986084,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:26 left",
+        "color": "#ef4444",
+        "remaining_s": 1766,
+        "score": 18
+      },
+      {
+        "at": 33.845268964767456,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:25 left",
+        "color": "#ef4444",
+        "remaining_s": 1765,
+        "score": 18
+      },
+      {
+        "at": 34.84637808799744,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:24 left",
+        "color": "#ef4444",
+        "remaining_s": 1764,
+        "score": 18
+      },
+      {
+        "at": 35.847421646118164,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:23 left",
+        "color": "#ef4444",
+        "remaining_s": 1763,
+        "score": 18
+      },
+      {
+        "at": 36.508856773376465,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:23 left",
+        "color": "#22c55e",
+        "remaining_s": 1763,
+        "score": 65
+      },
+      {
+        "at": 36.847962856292725,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:22 left",
+        "color": "#22c55e",
+        "remaining_s": 1762,
+        "score": 65
+      },
+      {
+        "at": 37.848830699920654,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:21 left",
+        "color": "#22c55e",
+        "remaining_s": 1761,
+        "score": 65
+      },
+      {
+        "at": 38.849936723709106,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:20 left",
+        "color": "#22c55e",
+        "remaining_s": 1760,
+        "score": 65
+      },
+      {
+        "at": 39.58677339553833,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:20 left",
+        "color": "#22c55e",
+        "remaining_s": 1760,
+        "score": 76
+      },
+      {
+        "at": 39.85101914405823,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:19 left",
+        "color": "#22c55e",
+        "remaining_s": 1759,
+        "score": 76
+      },
+      {
+        "at": 40.852282762527466,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:18 left",
+        "color": "#22c55e",
+        "remaining_s": 1758,
+        "score": 76
+      },
+      {
+        "at": 41.85461139678955,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:17 left",
+        "color": "#22c55e",
+        "remaining_s": 1757,
+        "score": 76
+      },
+      {
+        "at": 42.62649750709534,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:17 left",
+        "color": "#22c55e",
+        "remaining_s": 1757,
+        "score": 86
+      },
+      {
+        "at": 42.855101346969604,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:16 left",
+        "color": "#22c55e",
+        "remaining_s": 1756,
+        "score": 86
+      },
+      {
+        "at": 43.856754541397095,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:15 left",
+        "color": "#22c55e",
+        "remaining_s": 1755,
+        "score": 86
+      },
+      {
+        "at": 44.85737895965576,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "29:14 left",
+        "color": "#22c55e",
+        "remaining_s": 1754,
+        "score": 86
+      },
+      {
+        "at": 45.5914351940155,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:14 left",
+        "color": "#ef4444",
+        "remaining_s": 1754,
+        "score": 23
+      },
+      {
+        "at": 45.85839581489563,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:13 left",
+        "color": "#ef4444",
+        "remaining_s": 1753,
+        "score": 23
+      },
+      {
+        "at": 46.85964512825012,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:12 left",
+        "color": "#ef4444",
+        "remaining_s": 1752,
+        "score": 23
+      },
+      {
+        "at": 47.8612539768219,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:11 left",
+        "color": "#ef4444",
+        "remaining_s": 1751,
+        "score": 23
+      },
+      {
+        "at": 48.68887734413147,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:11 left",
+        "color": "#ef4444",
+        "remaining_s": 1751,
+        "score": 6
+      },
+      {
+        "at": 48.86202597618103,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:10 left",
+        "color": "#ef4444",
+        "remaining_s": 1750,
+        "score": 6
+      },
+      {
+        "at": 49.8634569644928,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:09 left",
+        "color": "#ef4444",
+        "remaining_s": 1749,
+        "score": 6
+      },
+      {
+        "at": 50.86454892158508,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:08 left",
+        "color": "#ef4444",
+        "remaining_s": 1748,
+        "score": 6
+      },
+      {
+        "at": 51.64716625213623,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:08 left",
+        "color": "#ef4444",
+        "remaining_s": 1748,
+        "score": 4
+      },
+      {
+        "at": 51.86507296562195,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:07 left",
+        "color": "#ef4444",
+        "remaining_s": 1747,
+        "score": 4
+      },
+      {
+        "at": 52.86643195152283,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:06 left",
+        "color": "#ef4444",
+        "remaining_s": 1746,
+        "score": 4
+      },
+      {
+        "at": 53.867732763290405,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:05 left",
+        "color": "#ef4444",
+        "remaining_s": 1745,
+        "score": 4
+      },
+      {
+        "at": 54.625237226486206,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:05 left",
+        "color": "#ef4444",
+        "remaining_s": 1745,
+        "score": 35
+      },
+      {
+        "at": 54.869256258010864,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:04 left",
+        "color": "#ef4444",
+        "remaining_s": 1744,
+        "score": 35
+      },
+      {
+        "at": 55.87006402015686,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:03 left",
+        "color": "#ef4444",
+        "remaining_s": 1743,
+        "score": 35
+      },
+      {
+        "at": 56.8717782497406,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:02 left",
+        "color": "#ef4444",
+        "remaining_s": 1742,
+        "score": 35
+      },
+      {
+        "at": 57.613425731658936,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:02 left",
+        "color": "#ef4444",
+        "remaining_s": 1742,
+        "score": 12
+      },
+      {
+        "at": 57.87379050254822,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:01 left",
+        "color": "#ef4444",
+        "remaining_s": 1741,
+        "score": 12
+      },
+      {
+        "at": 58.87443828582764,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "29:00 left",
+        "color": "#ef4444",
+        "remaining_s": 1740,
+        "score": 12
+      },
+      {
+        "at": 59.8756000995636,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:59 left",
+        "color": "#ef4444",
+        "remaining_s": 1739,
+        "score": 12
+      },
+      {
+        "at": 60.57566523551941,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:59 left",
+        "color": "#ef4444",
+        "remaining_s": 1739,
+        "score": 10
+      },
+      {
+        "at": 60.87627339363098,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:58 left",
+        "color": "#ef4444",
+        "remaining_s": 1738,
+        "score": 10
+      },
+      {
+        "at": 61.877596855163574,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:57 left",
+        "color": "#ef4444",
+        "remaining_s": 1737,
+        "score": 10
+      },
+      {
+        "at": 62.878365993499756,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:56 left",
+        "color": "#ef4444",
+        "remaining_s": 1736,
+        "score": 10
+      },
+      {
+        "at": 63.622748374938965,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:56 left",
+        "color": "#ef4444",
+        "remaining_s": 1736,
+        "score": 4
+      },
+      {
+        "at": 63.87975215911865,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:55 left",
+        "color": "#ef4444",
+        "remaining_s": 1735,
+        "score": 4
+      },
+      {
+        "at": 64.88063955307007,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:54 left",
+        "color": "#ef4444",
+        "remaining_s": 1734,
+        "score": 4
+      },
+      {
+        "at": 65.8813464641571,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:53 left",
+        "color": "#ef4444",
+        "remaining_s": 1733,
+        "score": 4
+      },
+      {
+        "at": 66.75362801551819,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:53 left",
+        "color": "#ef4444",
+        "remaining_s": 1733,
+        "score": 5
+      },
+      {
+        "at": 66.88265347480774,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:52 left",
+        "color": "#ef4444",
+        "remaining_s": 1732,
+        "score": 5
+      },
+      {
+        "at": 67.88394570350647,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:51 left",
+        "color": "#ef4444",
+        "remaining_s": 1731,
+        "score": 5
+      },
+      {
+        "at": 68.88442063331604,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:50 left",
+        "color": "#ef4444",
+        "remaining_s": 1730,
+        "score": 5
+      },
+      {
+        "at": 69.5444962978363,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:50 left",
+        "color": "#ef4444",
+        "remaining_s": 1730,
+        "score": 6
+      },
+      {
+        "at": 69.88488674163818,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:49 left",
+        "color": "#ef4444",
+        "remaining_s": 1729,
+        "score": 6
+      },
+      {
+        "at": 70.88580822944641,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:48 left",
+        "color": "#ef4444",
+        "remaining_s": 1728,
+        "score": 6
+      },
+      {
+        "at": 71.88685417175293,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:47 left",
+        "color": "#ef4444",
+        "remaining_s": 1727,
+        "score": 6
+      },
+      {
+        "at": 72.829669713974,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:46 left",
+        "color": "#ef4444",
+        "remaining_s": 1726,
+        "score": 7
+      },
+      {
+        "at": 73.89047145843506,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:45 left",
+        "color": "#ef4444",
+        "remaining_s": 1725,
+        "score": 7
+      },
+      {
+        "at": 74.89160323143005,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:44 left",
+        "color": "#ef4444",
+        "remaining_s": 1724,
+        "score": 7
+      },
+      {
+        "at": 75.69772148132324,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:44 left",
+        "color": "#ef4444",
+        "remaining_s": 1724,
+        "score": 8
+      },
+      {
+        "at": 75.89219951629639,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:43 left",
+        "color": "#ef4444",
+        "remaining_s": 1723,
+        "score": 8
+      },
+      {
+        "at": 76.89321541786194,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:42 left",
+        "color": "#ef4444",
+        "remaining_s": 1722,
+        "score": 8
+      },
+      {
+        "at": 77.89353847503662,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:41 left",
+        "color": "#ef4444",
+        "remaining_s": 1721,
+        "score": 8
+      },
+      {
+        "at": 78.89488649368286,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:40 left",
+        "color": "#ef4444",
+        "remaining_s": 1720,
+        "score": 8
+      },
+      {
+        "at": 78.95169830322266,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:40 left",
+        "color": "#ef4444",
+        "remaining_s": 1720,
+        "score": 21
+      },
+      {
+        "at": 79.89688992500305,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:39 left",
+        "color": "#ef4444",
+        "remaining_s": 1719,
+        "score": 21
+      },
+      {
+        "at": 80.898202419281,
+        "type": "ui",
+        "title": "OFF TOPIC",
+        "line": "28:38 left",
+        "color": "#ef4444",
+        "remaining_s": 1718,
+        "score": 21
+      },
+      {
+        "at": 81.65406537055969,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:38 left",
+        "color": "#f59e0b",
+        "remaining_s": 1718,
+        "score": 52
+      },
+      {
+        "at": 81.89942693710327,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:37 left",
+        "color": "#f59e0b",
+        "remaining_s": 1717,
+        "score": 52
+      },
+      {
+        "at": 82.90031385421753,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:36 left",
+        "color": "#f59e0b",
+        "remaining_s": 1716,
+        "score": 52
+      },
+      {
+        "at": 83.90089845657349,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:35 left",
+        "color": "#f59e0b",
+        "remaining_s": 1715,
+        "score": 52
+      },
+      {
+        "at": 84.71552181243896,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:35 left",
+        "color": "#22c55e",
+        "remaining_s": 1715,
+        "score": 90
+      },
+      {
+        "at": 84.90183687210083,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:34 left",
+        "color": "#22c55e",
+        "remaining_s": 1714,
+        "score": 90
+      },
+      {
+        "at": 85.90273141860962,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:33 left",
+        "color": "#22c55e",
+        "remaining_s": 1713,
+        "score": 90
+      },
+      {
+        "at": 86.90339970588684,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:32 left",
+        "color": "#22c55e",
+        "remaining_s": 1712,
+        "score": 90
+      },
+      {
+        "at": 87.60063052177429,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:32 left",
+        "color": "#22c55e",
+        "remaining_s": 1712,
+        "score": 63
+      },
+      {
+        "at": 87.90436697006226,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:31 left",
+        "color": "#22c55e",
+        "remaining_s": 1711,
+        "score": 63
+      },
+      {
+        "at": 88.9051513671875,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:30 left",
+        "color": "#22c55e",
+        "remaining_s": 1710,
+        "score": 63
+      },
+      {
+        "at": 89.90603542327881,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:29 left",
+        "color": "#22c55e",
+        "remaining_s": 1709,
+        "score": 63
+      },
+      {
+        "at": 90.62449169158936,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:29 left",
+        "color": "#22c55e",
+        "remaining_s": 1709,
+        "score": 81
+      },
+      {
+        "at": 90.9072093963623,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:28 left",
+        "color": "#22c55e",
+        "remaining_s": 1708,
+        "score": 81
+      },
+      {
+        "at": 91.90861463546753,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:27 left",
+        "color": "#22c55e",
+        "remaining_s": 1707,
+        "score": 81
+      },
+      {
+        "at": 92.9096212387085,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:26 left",
+        "color": "#22c55e",
+        "remaining_s": 1706,
+        "score": 81
+      },
+      {
+        "at": 93.58435249328613,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:26 left",
+        "color": "#22c55e",
+        "remaining_s": 1706,
+        "score": 72
+      },
+      {
+        "at": 93.91130447387695,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:25 left",
+        "color": "#22c55e",
+        "remaining_s": 1705,
+        "score": 72
+      },
+      {
+        "at": 94.91227412223816,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:24 left",
+        "color": "#22c55e",
+        "remaining_s": 1704,
+        "score": 72
+      },
+      {
+        "at": 95.91300821304321,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:23 left",
+        "color": "#22c55e",
+        "remaining_s": 1703,
+        "score": 72
+      },
+      {
+        "at": 96.66908121109009,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:23 left",
+        "color": "#f59e0b",
+        "remaining_s": 1703,
+        "score": 57
+      },
+      {
+        "at": 96.91515898704529,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:22 left",
+        "color": "#f59e0b",
+        "remaining_s": 1702,
+        "score": 57
+      },
+      {
+        "at": 97.91601634025574,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:21 left",
+        "color": "#f59e0b",
+        "remaining_s": 1701,
+        "score": 57
+      },
+      {
+        "at": 98.9167788028717,
+        "type": "ui",
+        "title": "DRIFTING",
+        "line": "28:20 left",
+        "color": "#f59e0b",
+        "remaining_s": 1700,
+        "score": 57
+      },
+      {
+        "at": 99.7076690196991,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:20 left",
+        "color": "#22c55e",
+        "remaining_s": 1700,
+        "score": 88
+      },
+      {
+        "at": 99.9178581237793,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:19 left",
+        "color": "#22c55e",
+        "remaining_s": 1699,
+        "score": 88
+      },
+      {
+        "at": 100.92023611068726,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:18 left",
+        "color": "#22c55e",
+        "remaining_s": 1698,
+        "score": 88
+      },
+      {
+        "at": 101.92100667953491,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:17 left",
+        "color": "#22c55e",
+        "remaining_s": 1697,
+        "score": 88
+      },
+      {
+        "at": 102.45879912376404,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:17 left",
+        "color": "#22c55e",
+        "remaining_s": 1697,
+        "score": 91
+      },
+      {
+        "at": 102.92225241661072,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:16 left",
+        "color": "#22c55e",
+        "remaining_s": 1696,
+        "score": 91
+      },
+      {
+        "at": 103.92316317558289,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:15 left",
+        "color": "#22c55e",
+        "remaining_s": 1695,
+        "score": 91
+      },
+      {
+        "at": 104.9238862991333,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:14 left",
+        "color": "#22c55e",
+        "remaining_s": 1694,
+        "score": 91
+      },
+      {
+        "at": 105.90077352523804,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:13 left",
+        "color": "#22c55e",
+        "remaining_s": 1693,
+        "score": 72
+      },
+      {
+        "at": 106.92618441581726,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:12 left",
+        "color": "#22c55e",
+        "remaining_s": 1692,
+        "score": 72
+      },
+      {
+        "at": 107.92827296257019,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:11 left",
+        "color": "#22c55e",
+        "remaining_s": 1691,
+        "score": 72
+      },
+      {
+        "at": 108.43990874290466,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:11 left",
+        "color": "#22c55e",
+        "remaining_s": 1691,
+        "score": 68
+      },
+      {
+        "at": 108.92937803268433,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:10 left",
+        "color": "#22c55e",
+        "remaining_s": 1690,
+        "score": 68
+      },
+      {
+        "at": 109.93032646179199,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:09 left",
+        "color": "#22c55e",
+        "remaining_s": 1689,
+        "score": 68
+      },
+      {
+        "at": 110.93134927749634,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:08 left",
+        "color": "#22c55e",
+        "remaining_s": 1688,
+        "score": 68
+      },
+      {
+        "at": 111.42224407196045,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:08 left",
+        "color": "#22c55e",
+        "remaining_s": 1688,
+        "score": 67
+      },
+      {
+        "at": 111.93282771110535,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:07 left",
+        "color": "#22c55e",
+        "remaining_s": 1687,
+        "score": 67
+      },
+      {
+        "at": 112.93366575241089,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:06 left",
+        "color": "#22c55e",
+        "remaining_s": 1686,
+        "score": 67
+      },
+      {
+        "at": 113.93436789512634,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:05 left",
+        "color": "#22c55e",
+        "remaining_s": 1685,
+        "score": 67
+      },
+      {
+        "at": 114.93499970436096,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:04 left",
+        "color": "#22c55e",
+        "remaining_s": 1684,
+        "score": 67
+      },
+      {
+        "at": 115.93627285957336,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:03 left",
+        "color": "#22c55e",
+        "remaining_s": 1683,
+        "score": 67
+      },
+      {
+        "at": 116.93837094306946,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:02 left",
+        "color": "#22c55e",
+        "remaining_s": 1682,
+        "score": 67
+      },
+      {
+        "at": 117.93955707550049,
+        "type": "ui",
+        "title": "ON TRACK",
+        "line": "28:01 left",
+        "color": "#22c55e",
+        "remaining_s": 1681,
+        "score": 67
+      }
+    ],
+    "dashboard": [
+      {
+        "at": 0.8167424201965332,
+        "checked_at": null,
+        "score": null
+      },
+      {
+        "at": 1.8174247741699219,
+        "checked_at": null,
+        "score": null
+      },
+      {
+        "at": 2.8178417682647705,
+        "checked_at": null,
+        "score": null
+      },
+      {
+        "at": 3.0781586170196533,
+        "checked_at": null,
+        "score": null
+      },
+      {
+        "at": 3.4332492351531982,
+        "checked_at": null,
+        "score": null
+      },
+      {
+        "at": 3.6842329502105713,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 3.934803009033203,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 4.185830116271973,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 4.436619520187378,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 4.686840057373047,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 4.93835711479187,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 5.189824342727661,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 5.4399330615997314,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 5.690861463546753,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 5.941877126693726,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 6.192548513412476,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 6.442892789840698,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 6.694012403488159,
+        "checked_at": 3.6192893981933594,
+        "score": 73
+      },
+      {
+        "at": 6.945217132568359,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 7.195837020874023,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 7.446853399276733,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 7.69729208946228,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 7.948000907897949,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 8.198499202728271,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 8.44933009147644,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 8.70006799697876,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 8.950539588928223,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 9.280462980270386,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 9.530794620513916,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 9.823834419250488,
+        "checked_at": 6.7274088859558105,
+        "score": 81
+      },
+      {
+        "at": 10.074451923370361,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 10.325034856796265,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 10.576188564300537,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 10.827277183532715,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 11.079206466674805,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 11.330919027328491,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 11.581904888153076,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 11.832162857055664,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 12.08323359489441,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 12.333834171295166,
+        "checked_at": 9.957363367080688,
+        "score": 89
+      },
+      {
+        "at": 12.58484411239624,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 12.836501836776733,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 13.0868399143219,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 13.338792085647583,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 13.589485168457031,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 13.840301990509033,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 14.091450929641724,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 14.34186053276062,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 14.592741012573242,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 14.843822479248047,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 15.094405174255371,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 15.345338582992554,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 15.596079587936401,
+        "checked_at": 12.582214593887329,
+        "score": 72
+      },
+      {
+        "at": 15.846877574920654,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 16.097485542297363,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 16.429930686950684,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 16.68026900291443,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 16.93043828010559,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 17.18150019645691,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 17.436368227005005,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 17.687187910079956,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 17.938350439071655,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 18.189361810684204,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 18.440242528915405,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 18.690744400024414,
+        "checked_at": 15.786941766738892,
+        "score": 63
+      },
+      {
+        "at": 18.941890716552734,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 19.192474842071533,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 19.443098068237305,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 19.694877862930298,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 19.946928024291992,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 20.260419607162476,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 20.511316061019897,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 20.761876583099365,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 21.012977838516235,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 21.2772433757782,
+        "checked_at": 18.707490921020508,
+        "score": 91
+      },
+      {
+        "at": 21.803937911987305,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 22.054871082305908,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 22.30493974685669,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 22.556323528289795,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 22.835376024246216,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 23.086243629455566,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 23.37254571914673,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 23.622894048690796,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 23.873557806015015,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 24.123745918273926,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 24.37421154975891,
+        "checked_at": 21.8034245967865,
+        "score": 93
+      },
+      {
+        "at": 24.679880142211914,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 24.93046236038208,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 25.184996604919434,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 25.43550395965576,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 25.68640899658203,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 25.937523365020752,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 26.18942379951477,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 26.44000267982483,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 26.691202878952026,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 26.941383361816406,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 27.19244623184204,
+        "checked_at": 24.67935276031494,
+        "score": 79
+      },
+      {
+        "at": 27.593387842178345,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 27.84377884864807,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 28.09419345855713,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 28.344359636306763,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 28.595312118530273,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 28.845604181289673,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 29.096797466278076,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 29.34721612930298,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 29.598216772079468,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 29.848397493362427,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 30.0992214679718,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 30.349542140960693,
+        "checked_at": 27.592788696289062,
+        "score": 78
+      },
+      {
+        "at": 30.599721431732178,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 30.849923610687256,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 31.30148220062256,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 31.552356958389282,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 31.802815437316895,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 32.05487275123596,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 32.305041551589966,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 32.555471658706665,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 32.84468364715576,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 33.095335483551025,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 33.345470905303955,
+        "checked_at": 30.56891703605652,
+        "score": 16
+      },
+      {
+        "at": 33.5965838432312,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 33.84687113761902,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 34.10985326766968,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 34.360605239868164,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 34.61179733276367,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 34.861989974975586,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 35.16333293914795,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 35.413898944854736,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 35.66408109664917,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 35.9154212474823,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 36.1659369468689,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 36.416932344436646,
+        "checked_at": 33.47126340866089,
+        "score": 18
+      },
+      {
+        "at": 36.66806936264038,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 36.919020891189575,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 37.18306112289429,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 37.4334032535553,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 37.68391704559326,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 37.93486666679382,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 38.18550992012024,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 38.43643522262573,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 38.780614614486694,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 39.03133249282837,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 39.38035821914673,
+        "checked_at": 36.508745431900024,
+        "score": 65
+      },
+      {
+        "at": 39.630664348602295,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 39.88167715072632,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 40.13203716278076,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 40.44190716743469,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 40.693002223968506,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 40.94334363937378,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 41.19447135925293,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 41.44561791419983,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 41.69636869430542,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 41.946661710739136,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 42.19691801071167,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 42.4472930431366,
+        "checked_at": 39.58668327331543,
+        "score": 76
+      },
+      {
+        "at": 42.69932460784912,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 42.95011115074158,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 43.22429823875427,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 43.47529673576355,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 43.72546029090881,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 43.9758243560791,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 44.226054191589355,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 44.47703957557678,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 44.85791850090027,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 45.1080048084259,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 45.40146803855896,
+        "checked_at": 42.62641096115112,
+        "score": 86
+      },
+      {
+        "at": 45.651785373687744,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 45.90246844291687,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 46.154239892959595,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 46.413697242736816,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 46.66436052322388,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 46.91586399078369,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 47.16682720184326,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 47.4175169467926,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 47.668028354644775,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 47.91831612586975,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 48.16907286643982,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 48.4209361076355,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 48.671799182891846,
+        "checked_at": 45.591325759887695,
+        "score": 23
+      },
+      {
+        "at": 48.92258858680725,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 49.20202684402466,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 49.45237755775452,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 49.703442096710205,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 49.95460367202759,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 50.20986366271973,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 50.46016836166382,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 50.815144538879395,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 51.06548237800598,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 51.31607222557068,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 51.56664538383484,
+        "checked_at": 48.688788175582886,
+        "score": 6
+      },
+      {
+        "at": 51.81799054145813,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 52.070101737976074,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 52.32080960273743,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 52.571712255477905,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 52.822102069854736,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 53.07300066947937,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 53.32328510284424,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 53.57393407821655,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 53.824315547943115,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 54.07592844963074,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 54.326189041137695,
+        "checked_at": 51.64704203605652,
+        "score": 4
+      },
+      {
+        "at": 54.62582278251648,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 54.875937700271606,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 55.12691926956177,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 55.37798547744751,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 55.628519773483276,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 55.87870645523071,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 56.12915110588074,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 56.379575967788696,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 56.63806223869324,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 56.88845443725586,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 57.24124574661255,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 57.49221992492676,
+        "checked_at": 54.625112771987915,
+        "score": 35
+      },
+      {
+        "at": 57.742910385131836,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 57.99319887161255,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 58.243502616882324,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 58.49394869804382,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 58.84340190887451,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 59.09405732154846,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 59.34458518028259,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 59.59530854225159,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 59.86920762062073,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 60.1210663318634,
+        "checked_at": 57.61333250999451,
+        "score": 12
+      },
+      {
+        "at": 60.57627487182617,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 60.82692575454712,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 61.077924966812134,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 61.32849860191345,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 61.579251289367676,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 61.82964563369751,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 62.080217123031616,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 62.33169722557068,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 62.582356452941895,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 62.86394500732422,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 63.114715576171875,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 63.46628952026367,
+        "checked_at": 60.57557392120361,
+        "score": 10
+      },
+      {
+        "at": 63.71714687347412,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 63.96772217750549,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 64.21820330619812,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 64.46981263160706,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 64.72065663337708,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 64.97079205513,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 65.22152209281921,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 65.47559762001038,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 65.72630047798157,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 65.97671461105347,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 66.22821974754333,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 66.47894501686096,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 66.72953867912292,
+        "checked_at": 63.6226601600647,
+        "score": 4
+      },
+      {
+        "at": 66.97986435890198,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 67.23090982437134,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 67.48166608810425,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 67.73244667053223,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 67.98273468017578,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 68.26373243331909,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 68.51551175117493,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 68.7659158706665,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 69.02273201942444,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 69.27416205406189,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 69.52472305297852,
+        "checked_at": 66.75351071357727,
+        "score": 5
+      },
+      {
+        "at": 69.77532958984375,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 70.02717328071594,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 70.27786135673523,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 70.52908492088318,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 70.77991032600403,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 71.03049397468567,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 71.28075504302979,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 71.53089094161987,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 71.7819893360138,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 72.03336763381958,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 72.28430271148682,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 72.53466844558716,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 72.7855474948883,
+        "checked_at": 69.54440402984619,
+        "score": 6
+      },
+      {
+        "at": 73.03593230247498,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 73.28982615470886,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 73.54052925109863,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 73.79162740707397,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 74.04248976707458,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 74.30178928375244,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 74.55275750160217,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 74.89222812652588,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 75.14297604560852,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 75.39394092559814,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 75.64409899711609,
+        "checked_at": 72.82958006858826,
+        "score": 7
+      },
+      {
+        "at": 75.89491629600525,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 76.14531064033508,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 76.6428542137146,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 76.89380884170532,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 77.14444398880005,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 77.39472126960754,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 77.64572048187256,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 77.89627695083618,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 78.29124140739441,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 78.54219603538513,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 78.89553761482239,
+        "checked_at": 75.69762849807739,
+        "score": 8
+      },
+      {
+        "at": 79.14669132232666,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 79.49454164505005,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 79.87787890434265,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 80.13002181053162,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 80.38059329986572,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 80.63143253326416,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 80.8817617893219,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 81.13259148597717,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 81.50934624671936,
+        "checked_at": 78.95161628723145,
+        "score": 21
+      },
+      {
+        "at": 81.75958204269409,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 82.01014971733093,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 82.26124095916748,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 82.51192593574524,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 82.76229166984558,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 83.01295375823975,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 83.26322841644287,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 83.51422500610352,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 83.76449489593506,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 84.01582193374634,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 84.2900800704956,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 84.54081892967224,
+        "checked_at": 81.65395760536194,
+        "score": 52
+      },
+      {
+        "at": 84.7915689945221,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 85.0423755645752,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 85.29261660575867,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 85.54349851608276,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 85.79445576667786,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 86.04508185386658,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 86.29528665542603,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 86.54565119743347,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 86.79606485366821,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 87.0466845035553,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 87.29699659347534,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 87.54764604568481,
+        "checked_at": 84.71540474891663,
+        "score": 90
+      },
+      {
+        "at": 87.79796648025513,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 88.04874801635742,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 88.29947757720947,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 88.55058264732361,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 88.80132055282593,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 89.0513265132904,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 89.30731534957886,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 89.55769348144531,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 89.80820822715759,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 90.05901193618774,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 90.33293032646179,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 90.58340907096863,
+        "checked_at": 87.60051965713501,
+        "score": 63
+      },
+      {
+        "at": 90.83430337905884,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 91.08472156524658,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 91.33530759811401,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 91.5854651927948,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 91.90421295166016,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 92.1550760269165,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 92.40523099899292,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 92.6558632850647,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 92.91029572486877,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 93.16168022155762,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 93.41249418258667,
+        "checked_at": 90.62440276145935,
+        "score": 81
+      },
+      {
+        "at": 93.66265749931335,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 93.91311049461365,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 94.16427540779114,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 94.41599225997925,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 94.6666362285614,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 94.91706919670105,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 95.16736483573914,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 95.56638383865356,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 95.81716680526733,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 96.06748509407043,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 96.3181483745575,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 96.56907677650452,
+        "checked_at": 93.58426475524902,
+        "score": 72
+      },
+      {
+        "at": 96.819265127182,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 97.06991362571716,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 97.32040286064148,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 97.57071304321289,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 97.82117676734924,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 98.07331418991089,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 98.32395815849304,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 98.57467317581177,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 98.82492065429688,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 99.07604646682739,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 99.3468713760376,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 99.59732294082642,
+        "checked_at": 96.66897630691528,
+        "score": 57
+      },
+      {
+        "at": 99.84803795814514,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 100.09832262992859,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 100.34909796714783,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 100.60128855705261,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 100.92092108726501,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 101.17179012298584,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 101.42288708686829,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 101.6743516921997,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 101.9248559474945,
+        "checked_at": 99.70753908157349,
+        "score": 88
+      },
+      {
+        "at": 102.45958948135376,
+        "checked_at": 102.45871233940125,
+        "score": 91
+      },
+      {
+        "at": 102.9229781627655,
+        "checked_at": 102.45871233940125,
+        "score": 91
+      },
+      {
+        "at": 103.92388963699341,
+        "checked_at": 102.45871233940125,
+        "score": 91
+      },
+      {
+        "at": 104.92463874816895,
+        "checked_at": 102.45871233940125,
+        "score": 91
+      },
+      {
+        "at": 105.9016342163086,
+        "checked_at": 105.9006860256195,
+        "score": 72
+      },
+      {
+        "at": 106.15210056304932,
+        "checked_at": 105.9006860256195,
+        "score": 72
+      },
+      {
+        "at": 106.92691397666931,
+        "checked_at": 105.9006860256195,
+        "score": 72
+      },
+      {
+        "at": 107.92901182174683,
+        "checked_at": 105.9006860256195,
+        "score": 72
+      },
+      {
+        "at": 108.44070529937744,
+        "checked_at": 108.4398193359375,
+        "score": 68
+      },
+      {
+        "at": 108.93008518218994,
+        "checked_at": 108.4398193359375,
+        "score": 68
+      },
+      {
+        "at": 109.9311466217041,
+        "checked_at": 108.4398193359375,
+        "score": 68
+      },
+      {
+        "at": 110.93206930160522,
+        "checked_at": 108.4398193359375,
+        "score": 68
+      },
+      {
+        "at": 111.42302560806274,
+        "checked_at": 111.42214870452881,
+        "score": 67
+      },
+      {
+        "at": 111.93360877037048,
+        "checked_at": 111.42214870452881,
+        "score": 67
+      },
+      {
+        "at": 112.93442130088806,
+        "checked_at": 111.42214870452881,
+        "score": 67
+      },
+      {
+        "at": 113.93510723114014,
+        "checked_at": 111.42214870452881,
+        "score": 67
+      },
+      {
+        "at": 114.53976035118103,
+        "checked_at": 114.53888988494873,
+        "score": 67
+      },
+      {
+        "at": 114.93579745292664,
+        "checked_at": 114.53888988494873,
+        "score": 67
+      },
+      {
+        "at": 115.93702101707458,
+        "checked_at": 114.53888988494873,
+        "score": 67
+      },
+      {
+        "at": 116.93916630744934,
+        "checked_at": 114.53888988494873,
+        "score": 67
+      },
+      {
+        "at": 117.38146495819092,
+        "checked_at": 117.38059830665588,
+        "score": 67
+      },
+      {
+        "at": 117.94031095504761,
+        "checked_at": 117.38059830665588,
+        "score": 67
+      }
+    ]
+  },
+  "lines": [
+    {
+      "label": "on",
+      "text": "Okay so where are we with the box, is the firmware flashed with the new screen code?",
+      "start": 2.0,
+      "end": 6.6
+    },
+    {
+      "label": "on",
+      "text": "Yes, it's flashed, but the WiFi keeps dropping when the speaker plays a nudge.",
+      "start": 6.95,
+      "end": 11.17
+    },
+    {
+      "label": "on",
+      "text": "That might be the power draw, the USB-C module is on port eight, right?",
+      "start": 11.62,
+      "end": 15.66
+    },
+    {
+      "label": "on",
+      "text": "Right. I think we should test it on the venue WiFi before the demo tomorrow.",
+      "start": 15.91,
+      "end": 20.56
+    },
+    {
+      "label": "on",
+      "text": "Agreed. And the brain on the VM is up, the dashboard loads fine for me.",
+      "start": 21.56,
+      "end": 26.53
+    },
+    {
+      "label": "aside",
+      "text": "Ha, did you see Arsenal won again last night? Anyway.",
+      "start": 27.13,
+      "end": 31.07
+    },
+    {
+      "label": "on",
+      "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box.",
+      "start": 31.67,
+      "end": 35.95
+    },
+    {
+      "label": "on",
+      "text": "Fine by me. We still need to pick which challenges we enter, maybe the hardware one.",
+      "start": 36.3,
+      "end": 41.41
+    },
+    {
+      "label": "off",
+      "text": "By the way, did you watch the match last night? Arsenal were unreal.",
+      "start": 41.66,
+      "end": 46.25
+    },
+    {
+      "label": "off",
+      "text": "Oh man, that second goal in the ninetieth minute, I was screaming.",
+      "start": 46.5,
+      "end": 50.31
+    },
+    {
+      "label": "off",
+      "text": "Saka is just on another level this season, honestly.",
+      "start": 50.56,
+      "end": 53.63
+    },
+    {
+      "label": "off",
+      "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new brawler.",
+      "start": 54.23,
+      "end": 59.24
+    },
+    {
+      "label": "off",
+      "text": "Yeah I pushed to thirty thousand trophies last week, the new season is so good.",
+      "start": 60.04,
+      "end": 64.73
+    },
+    {
+      "label": "off",
+      "text": "We should play a few rounds tonight after dinner, me, you and Tomas.",
+      "start": 65.18,
+      "end": 68.99
+    },
+    {
+      "label": "off",
+      "text": "And did you hear Tomas is dating someone from the other team? Everyone's talking about it.",
+      "start": 69.24,
+      "end": 74.12
+    },
+    {
+      "label": "off",
+      "text": "No way, since when? That's wild, tell me everything.",
+      "start": 74.47,
+      "end": 77.72
+    },
+    {
+      "label": "on",
+      "text": "Okay, okay, back to it. The 3D printed enclosure, is the second print done?",
+      "start": 78.52,
+      "end": 83.72
+    },
+    {
+      "label": "on",
+      "text": "It finishes in an hour, but the knob hole is still a bit too tight.",
+      "start": 84.52,
+      "end": 88.23
+    },
+    {
+      "label": "on",
+      "text": "Let's sand it then, no time to reprint before the demo.",
+      "start": 88.68,
+      "end": 91.98
+    },
+    {
+      "label": "on",
+      "text": "And the brain needs the drift check faster, it took a minute to react last time.",
+      "start": 92.43,
+      "end": 97.03
+    },
+    {
+      "label": "on",
+      "text": "Right, let's fix that and then rehearse the demo twice tonight.",
+      "start": 97.38,
+      "end": 100.91
+    }
+  ]
+}

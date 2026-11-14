@@ -1,0 +1,7 @@
+{
+  "name": "meebo",
+  "version": "0.1.0",
+  "description": "Meebo box: audio queues and the brain link (WiFi WebSocket + USB serial). Pulled in by project.yaml through libraries: symlink://../meebo.",
+  "frameworks": "arduino",
+  "platforms": "espressif32"
+}

@@ -1,0 +1,17 @@
+{
+  "case_mm": [
+    114.0,
+    156.0,
+    31.46
+  ],
+  "fit_status": "ENCLOSURE PASS; hardware-to-motherboard mating, factory mic inlet, acoustic performance and flexible cable service motion UNVERIFIED",
+  "v8_status": "PASS: closure release/engagement, housing capture, shell lift, stand clips, print meshes and analytical strain",
+  "v7_archive_files_verified": 72,
+  "design_B_files_unchanged": 62,
+  "viewer_embedded_glb_matches": true,
+  "meshopt_compression": true,
+  "viewer_runtime_verified": false,
+  "front_art_applied": false,
+  "front_design_files_edited": false,
+  "model_sha256": "59d97072ff7584f18f828255987586f7e0645c665e10950bd867510a99457c47"
+}

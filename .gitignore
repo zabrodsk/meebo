@@ -1,0 +1,34 @@
+# secrets and deploy targets
+.env
+*.env
+!*.env.example
+
+# environments and builds
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+firmware/build/
+.DS_Store
+
+# local agent state
+.omc/
+.a5c/
+
+# private meeting data and raw recordings
+brain/data/meetings/
+brain/data/debug/
+recordings/
+
+# CAD history and scratch output (final parts stay in cad/out)
+cad/out/v[0-9]*/
+cad/out_viewer_test/
+cad/compare/
+cad/print/_png_test/
+cad/print/_proxy/
+cad/*.log
+cad/print/out/
+cad/layouts/
+cad/out/clips_fingers/
+cad-alt/
+viewer-alt.html

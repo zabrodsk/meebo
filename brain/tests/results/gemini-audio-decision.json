@@ -1,0 +1,54 @@
+{
+  "decision": "retain current Scribe + Jev scoring; Gemini audio candidate not enabled or deployed",
+  "reason": "All four audio trials falsely classified the brief football aside as OFF TOPIC. Current VM replay stayed ON TRACK.",
+  "method": "Synthetic PCM sent to real APIs from deployment VM. Candidate rolling timelines simulate 2-second request scheduling using measured request durations and existing 3-second smoothing. Baseline is a real-time Scribe/Room replay from the main thread.",
+  "baseline_source": "after-1.json",
+  "baseline_aside_min_score": 63,
+  "trials": [
+    {
+      "source": "gemini-audio.json",
+      "window_s": 6,
+      "off_topic_delay_s": 6.899,
+      "back_on_track_delay_s": 6.088,
+      "aside_min_score": 25.1,
+      "passes_10s_transition_gate": true,
+      "passes_aside_gate": false
+    },
+    {
+      "source": "gemini-audio.json",
+      "window_s": 8,
+      "off_topic_delay_s": 6.935,
+      "back_on_track_delay_s": 6.27,
+      "aside_min_score": 18.7,
+      "passes_10s_transition_gate": true,
+      "passes_aside_gate": false
+    },
+    {
+      "source": "gemini-audio-v2.json",
+      "window_s": 8,
+      "off_topic_delay_s": 6.863,
+      "back_on_track_delay_s": 6.026,
+      "aside_min_score": 20.4,
+      "passes_10s_transition_gate": true,
+      "passes_aside_gate": false
+    },
+    {
+      "source": "gemini-audio-v2.json",
+      "window_s": 10,
+      "off_topic_delay_s": 7.103,
+      "back_on_track_delay_s": 6.271,
+      "aside_min_score": 19.2,
+      "passes_10s_transition_gate": true,
+      "passes_aside_gate": false
+    }
+  ],
+  "paired_cases": {
+    "source": "gemini-audio-cases-v2.json",
+    "unique_clips": 16,
+    "repetitions": 2,
+    "audio_correct": 30,
+    "text_correct": 30,
+    "total": 32
+  },
+  "production_changes": false
+}

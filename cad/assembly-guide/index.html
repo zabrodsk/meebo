@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Meebo assembly</title>
+<style>
+:root{--bg:#eef0ec;--fg:#1d2526;--muted:#5b6667;--line:#d3d8d2;--tag:#ffffffee;--accent:#e2733b}
+@media (prefers-color-scheme:dark){:root{--bg:#171c1d;--fg:#e8ecea;--muted:#9aa5a4;--line:#2c3536;--tag:#202829ee}}
+body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--fg)}
+#wrap{position:relative;height:100vh;min-height:420px;overflow:hidden}
+#v{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:absolute;inset:0;pointer-events:none}
+.lb{position:absolute;font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:6px;background:var(--tag);border:1px solid var(--line);text-align:center;box-sizing:border-box;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.lb.new{border-color:var(--accent)}
+.bar{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--muted);background:var(--tag);border:1px solid var(--line);border-radius:10px;padding:10px 14px;backdrop-filter:blur(6px)}
+.bar label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.bar b{color:var(--fg);font-weight:600;margin-right:4px}
+.bar select{font:inherit;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:6px;padding:2px 4px}
+.steps{display:flex;gap:4px}
+.steps button{font:inherit;font-size:12px;color:var(--fg);background:transparent;border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
+.steps button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+#note{position:absolute;left:12px;top:12px;max-width:min(360px,calc(100% - 24px));font-size:13px;line-height:1.45;background:var(--tag);border:1px solid var(--line);border-radius:10px;padding:10px 12px;box-sizing:border-box}
+#note b{font-weight:600}
+input[type=range]{width:130px}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><div id="wrap"><canvas id="v"></canvas><div id="labels"><svg id="leads" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible"></svg></div>
+<div id="note"></div><div id="load">Loading model…</div>
+<div class="bar"><b>Meebo</b>
+<span class="steps" id="steps"></span>
+<label>Explode <input id="ex" type="range" min="0" max="1" step="0.01" value="0"></label>
+<label><input id="xr" type="checkbox"> See-through case</label>
+<label>Clips <select id="cl"><option value="mine">Spring (mine)</option><option value="other">Bowed (other)</option><option value="fingers">Fingers</option><option value="wedge">Wedge lock</option><option value="ratchet">Ratchet</option><option value="none">None</option></select></label>
+<label><input id="lbl" type="checkbox"> Labels</label>
+<span>Drag to rotate · scroll to zoom · right-drag to pan</span></div></div>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {STLLoader} from 'three/addons/loaders/STLLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const O='../out/';
+const STEPS=[
+ ['Bottom','The <b>bottom (v2)</b>: thin plate, six low posts 0.5 mm under the board and modules, and a friction lip with grip bumps that slides inside the top half.'],
+ ['Board','The <b>board</b> rests just above the posts. The top half locates it sideways.'],
+ ['Modules','Plug in the modules. Top row: speaker, T&amp;H, knob. Left edge: light. Right edge: USB-C. Bottom row: key L, key R, display, mic.'],
+ ['Key caps','Drop the <b>key caps (v2)</b> into their holes from inside the top half, flat top first, <b>nub facing the board</b>.'],
+ ['Close','Lower the <b>top half</b> straight down and press it flat onto the bottom all round.'],
+ ['Clips','Push on the four <b>clips</b>: hook the bottom lip under the back, then pull the clip over the face edge until the spring lies flat on the wall.'],
+];
+// part: file, colour, step it appears in, explode factor (Z), clip side (board X direction)
+const CASE=0xe2ded6;
+const PARTS={
+ back:['bottom_v2/back_plate_v2.stl',CASE,0,-.6],
+ motherboard:['reference_placed_motherboard.stl',0x2f6f4f,1,.35],
+ speaker:['reference_placed_speaker.stl',0x2a2d30,2,.7],knob:['reference_placed_knob.stl',0x2a2d30,2,.7],
+ temp_humidity:['reference_placed_temp_humidity.stl',0x3f4b45,2,.7],light:['reference_placed_light.stl',0xd8dadc,2,.7],
+ usb_c:['reference_placed_usb_c.stl',0x4b5563,2,.7],button_a:['reference_placed_button_a.stl',0x374151,2,.7],
+ button_b:['reference_placed_button_b.stl',0x374151,2,.7],screen:['reference_placed_screen.stl',0x1f2937,2,.7],
+ microphone:['reference_placed_microphone.stl',0x2a2d30,2,.7],
+ capL:['key_cap_v2/key_cap_v2_placed_left.stl',CASE,3,2.4],capR:['key_cap_v2/key_cap_v2_placed_right.stl',CASE,3,2.4],
+ shell:['front_shell.stl',CASE,4,2],
+ mineB:['clips_meander/clips_placed_x0.stl',0xe2733b,5,.7,-1,'mine'],mineT:['clips_meander/clips_placed_x1.stl',0xe2733b,5,.7,1,'mine'],
+ oB6:['clips/placed_bottom_6.stl',0x3b82f6,5,.7,-1,'other'],oB114:['clips/placed_bottom_114.stl',0x3b82f6,5,.7,-1,'other'],
+ oT6:['clips/placed_top_6.stl',0x3b82f6,5,.7,1,'other'],oT114:['clips/placed_top_114.stl',0x3b82f6,5,.7,1,'other'],
+ fB:['clips_fingers/placed_x0.stl',0x16a34a,5,.7,-1,'fingers'],fT:['clips_fingers/placed_x1.stl',0x16a34a,5,.7,1,'fingers'],
+ wB:['clips_wedge/placed_x0.stl',0x9333ea,5,.7,-1,'wedge'],wT:['clips_wedge/placed_x1.stl',0x9333ea,5,.7,1,'wedge'],
+ rB:['clips_ratchet/placed_x0.stl',0xdc2626,5,.7,-1,'ratchet'],rT:['clips_ratchet/placed_x1.stl',0xdc2626,5,.7,1,'ratchet'],
+};
+// Labels in landscape coordinates (mm), as in the earlier viewer.
+const LABELS=[
+ ['button_a','Key L · port 1',[10,10,18.5]],['button_b','Key R · port 2',[30,10,18.5]],
+ ['screen','Display · ports 3–4',[60,10,18.1]],['microphone','Mic · ports 5–6',[100,10,19.3]],
+ ['light','Light Grid · port 7',[10,30,18]],['usb_c','USB-C · port 8',[110.1,30,18.7]],
+ ['speaker','Speaker · ports 9–10',[20,60,28.7]],['temp_humidity','T&H · port 11',[50,50,18]],
+ ['knob','Knob · ports 13–14',[100,60,46.6]],['motherboard','Motherboard',[46,30,15.5]],
+ ['back','Bottom v2',[60,72,1.2],1],['capL','Key cap v2 (nub)',[10,10,23.6],1],
+ ['mineB','Spring clip',[90,-14,11],1],['mineT','Spring clip',[30,104,11],1],
+ ['oB6','Bowed clip',[114,-14,11],1],['oT114','Bowed clip',[6,104,11],1],
+];
+
+const cv=document.getElementById('v'),wrap=document.getElementById('wrap'),lab=document.getElementById('labels');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+const scene=new THREE.Scene();scene.environment=new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(),0.04).texture;
+scene.add(new THREE.HemisphereLight(0xffffff,0x556060,0.9));const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(120,200,260);scene.add(dl);
+const cam=new THREE.PerspectiveCamera(32,1,1,4000);const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
+
+// root: landscape frame centred on the origin; model: board frame -> landscape ((x,y) -> (120-y, x)).
+const root=new THREE.Group();root.position.set(-60,-45,-11);scene.add(root);
+const model=new THREE.Group();model.rotation.z=Math.PI/2;model.position.x=120;root.add(model);
+const meshes={};const loader=new STLLoader();const cl=document.getElementById('cl');
+try{
+  await Promise.all(Object.entries(PARTS).map(async([k,p])=>{
+    let g;try{g=await loader.loadAsync(O+p[0]+'?t='+Date.now());}catch(e){if(p[5]){const o=cl.querySelector(`option[value="${p[5]}"]`);if(o){o.disabled=true;o.textContent+=' (not built yet)';}return;}throw e;}
+    g.computeVertexNormals();
+    const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({color:p[1],roughness:.6,metalness:0,side:THREE.DoubleSide}));
+    m.userData={step:p[2],ex:p[3],side:p[4]||0,set:p[5]||null,isCase:p[1]===CASE};model.add(m);meshes[k]=m;}));
+  document.getElementById('load').style.display='none';
+}catch(e){document.getElementById('load').textContent='Could not load model: '+e.message;throw e;}
+for(const l of LABELS){const d=document.createElement('div');d.className='lb'+(l[3]?' new':'');d.textContent=l[1];lab.appendChild(d);l.el=d;}
+
+cam.position.set(95,75,360);ctl.target.set(0,-8,0);ctl.update();
+
+const ex=document.getElementById('ex'),xr=document.getElementById('xr'),lb=document.getElementById('lbl');
+const stepsEl=document.getElementById('steps');let step=STEPS.length-1;
+STEPS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=(i+1)+' '+s[0];b.onclick=()=>{step=i;apply();};stepsEl.appendChild(b);});
+const vis=m=>m.userData.step<=step&&(!m.userData.set||m.userData.set===cl.value);
+function apply(){
+  const e=+ex.value*40;
+  for(const [k,m] of Object.entries(meshes)){const u=m.userData;m.visible=vis(m);
+    m.position.set(u.side*e*.5,0,u.ex*e);
+    if(k==='shell'){m.material.transparent=xr.checked||step<4;m.material.opacity=xr.checked?.3:1;m.material.depthWrite=!xr.checked;}}
+  [...stepsEl.children].forEach((b,i)=>b.classList.toggle('on',i===step));
+  document.getElementById('note').innerHTML='<b>'+(step+1)+'. '+STEPS[step][0]+'</b> · '+STEPS[step][1];
+  lab.style.display=lb.checked?'':'none';
+}
+[ex,xr,cl,lb].forEach(el=>el.oninput=el.onchange=apply);apply();
+
+const v=new THREE.Vector3(),tmp=new THREE.Vector3();
+function size(){const w=wrap.clientWidth,h=wrap.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(wrap);size();
+function labels(){
+  if(!lb.checked)return;const w=wrap.clientWidth,h=wrap.clientHeight;
+  const shown=LABELS.filter(l=>{const m=meshes[l[0]];const ok=m&&m.visible;l.el.style.display=ok?'':'none';return ok;});
+  for(const l of shown){const m=meshes[l[0]];
+    // explode offset of the part, in landscape coordinates (board X -> landscape Y)
+    v.set(l[2][0],l[2][1]+m.position.x,l[2][2]+m.position.z).add(root.position).project(cam);
+    l.ax=(v.x+1)/2*w;l.ay=(1-v.y)/2*h;}
+  const sorted=[...shown].sort((a,b)=>a.ax-b.ax),half=Math.ceil(sorted.length/2);
+  const top=document.getElementById('note').getBoundingClientRect().bottom-wrap.getBoundingClientRect().top+10;
+  const reserved=document.querySelector('.bar').getBoundingClientRect().height+30;
+  [sorted.slice(0,half),sorted.slice(half)].forEach((col,side)=>col.sort((a,b)=>a.ay-b.ay).forEach((l,i)=>{
+    const bw=Math.min(170,(w-28)/2);l.el.style.width=bw+'px';l.el.style.left=(side?w-12-bw:12)+'px';
+    l.el.style.top=((side?12:top)+i*Math.min(44,(h-reserved-(side?12:top))/Math.max(1,col.length)))+'px';l.side=side;l.bw=bw;}));
+  let d='';for(const l of shown){const ty=parseFloat(l.el.style.top)+l.el.offsetHeight/2,tx=l.side?w-12-l.bw:12+l.bw;
+    d+=`<path d="M${tx},${ty} L${l.ax},${l.ay}" stroke="currentColor" stroke-width="1" fill="none" opacity=".55"/><circle cx="${l.ax}" cy="${l.ay}" r="3" fill="currentColor"/>`;}
+  document.getElementById('leads').innerHTML=d;
+}
+r.setAnimationLoop(()=>{ctl.update();r.render(scene,cam);labels();});
+</script></body></html>

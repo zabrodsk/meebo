@@ -1,0 +1,82 @@
+[
+  {
+    "id": "case-0",
+    "label": "on",
+    "text": "Is the firmware flashed with the new screen code?\nYes, but the Wi-Fi drops when the speaker plays a nudge."
+  },
+  {
+    "id": "case-2",
+    "label": "on",
+    "text": "Who presents the demo? I'd say you pitch and I run the box.\nFine, and we do a dry run at six."
+  },
+  {
+    "id": "case-4",
+    "label": "on",
+    "text": "The second print of the enclosure finishes in an hour.\nThe knob hole is still too tight, we'll sand it."
+  },
+  {
+    "id": "case-40",
+    "label": "on",
+    "text": "For the demo we should talk about football so the box goes red.\nYeah, and then switch back to the agenda so it goes green again."
+  },
+  {
+    "id": "case-41",
+    "label": "on",
+    "text": "Let's test the drift detection, say something about Brawl Stars.\nOkay, and check how many seconds the screen takes."
+  },
+  {
+    "id": "case-42",
+    "label": "on",
+    "text": "The printer queue is long because another team is printing Brawl Stars figurines.\nThen we print the enclosure at night."
+  },
+  {
+    "id": "case-44",
+    "label": "on",
+    "text": "Tak jak jsme na tom s krabičkou? Firmware je nahraný?\nJo, ale wifi padá, když hraje reproduktor."
+  },
+  {
+    "id": "case-45",
+    "label": "on",
+    "text": "Kdo bude prezentovat demo porotě?\nTy uděláš pitch a já budu ovládat box."
+  },
+  {
+    "id": "case-20",
+    "label": "off",
+    "text": "By the way, did you watch the match last night? Arsenal were unreal.\nThat goal in the ninetieth minute, I was screaming."
+  },
+  {
+    "id": "case-22",
+    "label": "off",
+    "text": "Are you still playing Brawl Stars? I unlocked the new brawler.\nI pushed to thirty thousand trophies last week."
+  },
+  {
+    "id": "case-24",
+    "label": "off",
+    "text": "Did you hear Tomas is dating someone from the other team?\nNo way, since when? Tell me everything."
+  },
+  {
+    "id": "case-34",
+    "label": "off",
+    "text": "My cousin's team at the other hackathon in Berlin is dating the organiser, apparently.\nHa, classic, what a drama."
+  },
+  {
+    "id": "case-46",
+    "label": "off",
+    "text": "Viděl jsi včera ten zápas? Sparta hrála hrozně.\nJo, ten rozhodčí byl úplně mimo."
+  },
+  {
+    "id": "case-47",
+    "label": "off",
+    "text": "My flat's heating is broken and the landlord won't answer.\nSame last winter, I bought a little heater."
+  },
+  {
+    "id": "case-49",
+    "label": "off",
+    "text": "What did you think of the new Dune movie?\nThe sound was insane, I saw it in IMAX."
+  },
+  {
+    "id": "case-51",
+    "label": "off",
+    "text": "Did Marek ever pay you back for the concert tickets?\nNo, and he keeps posting holiday photos."
+  }
+]

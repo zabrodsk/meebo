@@ -1,0 +1,30 @@
+{
+ "shell": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/out/A_instrument_front_shell.stl",
+ "back": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/back_plate.stl",
+ "hardware": {
+  "knob": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_knob.stl",
+  "speaker": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_speaker.stl",
+  "screen": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_screen.stl",
+  "light": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_light.stl",
+  "distance_sensor": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_distance_sensor.stl",
+  "microphone": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_microphone.stl",
+  "temp_humidity": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_temp_humidity.stl",
+  "button_mute": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_button_mute.stl",
+  "motherboard": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_motherboard.stl",
+  "usb_c": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/out/v7/reference_placed_usb_c.stl"
+ },
+ "face_out": 31.46,
+ "swap": 0.8,
+ "swap_back": 1.2,
+ "colours": {
+  "a": "#ECE8E1",
+  "b": "#24292C"
+ },
+ "jobs": [
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/concept_A_instrument_front.png",
+   "view": "front",
+   "palette": "two_tone"
+  }
+ ]
+}

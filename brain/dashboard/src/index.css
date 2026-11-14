@@ -1,0 +1,215 @@
+/* Meebo: Arc light theme with a red accent. */
+/* The box screen's own font (Adafruit GFX 5x7), built by scripts/make_box_font.py.
+   It is 8 px per em, so it stays sharp at multiples of 8: 16, 24, 32, 48. */
+@font-face { font-family: "Meebo Box"; src: url("./fonts/meebo-box.woff2") format("woff2"); font-display: block; }
+
+:root {
+  --font-geist: "Meebo Box";
+  --tracking-display: 0;
+  --text-3xl: 32px;
+  --text-5xl: 48px;
+  --font-inter: "Inter";
+  --background: #f6f8fb;
+  --surface: #ffffff;
+  --accent: #e5484d;
+  --accent-strong: #c22f36;
+  --accent-subtle: #fdeaea;
+  --accent-foreground: #ffffff;
+  --series-1: #7fb2e5;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--background); color: var(--foreground); }
+body { font-family: var(--font-body); font-size: var(--text-base); letter-spacing: var(--tracking-body); line-height: var(--leading-body); -webkit-font-smoothing: antialiased; }
+
+/* One spacing scale: 4, 8, 12, 16, 24, 32. Cards sit 16 apart and are 24 in from their edge (16 on a phone).
+   --name-col is the speaker column shared by talk time and the transcript, so their names line up. */
+:root { --name-col: 80px; }
+@media (max-width: 520px) { :root { --name-col: 72px; } }
+
+.page { width: 100%; max-width: 1200px; margin-inline: auto; padding: 32px clamp(16px, 4vw, 32px) 64px; display: grid; gap: 16px; }
+.page > * { min-width: 0; }
+
+.header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; padding-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 40px; height: 40px; display: block; }
+.title { margin: 0; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 400; line-height: 1; }
+.chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+
+/* Room readings: always one row of three; on a phone they shrink to label and value. */
+.kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 620px) {
+  .kpis { gap: 8px; }
+  .kpis > article { padding: 12px; }
+  .kpis > article > div:first-child { margin-bottom: 8px; }
+  .kpis > article > p { display: none; }
+  .kpis > article [class*="counter"] { font-size: 24px; }
+}
+
+/* Left: the meeting, how it's going, and its notes. Right: the calendar, then the transcript. */
+.grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: stretch; }
+.col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+@media (min-width: 901px) {
+  /* The transcript is last on the right and takes whatever height the left column leaves (at least 280 px),
+     so both columns end on one line and the spare room shows more transcript, not an empty card. */
+  .col > .transcriptPanel { flex: 1 1 0; min-height: 280px; contain: size; display: flex; flex-direction: column; }
+  .transcriptPanel .transcript { flex: 1 1 0; min-height: 0; max-height: none; align-content: start; }
+}
+@media (max-width: 900px) {
+  .grid { grid-template-columns: minmax(0, 1fr); }
+  .grid > .col { display: contents; }
+  /* One column: during a meeting it comes first, then the transcript, notes and calendar; with none, the calendar leads. */
+  .grid:not([data-meeting]) .calendar { order: -1; }
+  .grid[data-meeting] .notes { order: 1; }
+  .grid[data-meeting] .calendar { order: 2; }
+}
+
+.panel { border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--surface); padding: 24px; min-width: 0; }
+@media (max-width: 520px) { .panel { padding: 16px; } }
+.panel h2 { margin: 0 0 16px; font-family: var(--font-display); font-size: 16px; line-height: 1; font-weight: 500; color: var(--foreground); }
+.panelHead { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.panelHead h2, .subHead h2 { margin: 0; }
+.subHead h2 { line-height: 1.25; }
+.sub { margin-top: 24px; }
+.subHead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.foot { margin: 16px 0 0; }
+.prose { margin: 12px 0 0; }
+/* Every empty state: one short muted line, no illustration. */
+.empty { margin: 0; color: var(--text-muted); font-size: var(--text-sm); }
+.form { display: grid; gap: 16px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.row.between { justify-content: space-between; }
+.split { display: grid; grid-template-columns: 160px 1fr; gap: 16px; }
+@media (max-width: 520px) { .split { grid-template-columns: 1fr; } }
+.hint { color: var(--text-muted); font-size: var(--text-sm); }
+.secondary { color: var(--text-secondary); }
+
+/* A big number with its caption on the same baseline, then its bar. */
+.figure { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin: 24px 0 12px; }
+.panel h2 + .figure { margin-top: 0; }
+/* The bar's own label repeats the caption above it; the bar keeps it as its accessible name. */
+.bare > div:first-child:not(:last-child) { display: none; }
+.clock { font-family: var(--font-display); font-size: var(--text-5xl); font-weight: 400; letter-spacing: var(--tracking-display); font-variant-numeric: tabular-nums; line-height: 1; }
+.meetingTitle { margin: 8px 0 0; font-family: var(--font-display); font-size: 24px; line-height: 1.2; overflow-wrap: anywhere; }
+.meetingStatus { margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.actions .end { margin-left: auto; }
+@media (max-width: 520px) { .actions > * { flex: 1 1 0; } .actions .end { flex-basis: 100%; margin-left: 0; } }
+
+.talk { display: grid; grid-template-columns: var(--name-col) minmax(0, 1fr) 40px; gap: 12px; align-items: center; min-height: 24px; font-size: var(--text-sm); }
+.talk + .talk { margin-top: 8px; }
+.talk .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.talk .num { text-align: right; font-variant-numeric: tabular-nums; color: var(--text-secondary); }
+.track { height: 8px; border-radius: var(--radius-pill); background: var(--accent-subtle); overflow: hidden; }
+.track > i { display: block; height: 100%; border-radius: inherit; background: var(--accent); transition: width .4s var(--ease-standard); }
+.track > i[data-tone="warning"] { background: var(--warning); }
+details > summary { cursor: pointer; font-size: var(--text-sm); }
+.speaker { margin-top: 12px; }
+.speaker .hint { margin: 0 0 8px; }
+.inline { display: flex; align-items: flex-end; gap: 12px; }
+.inline > :first-child { flex: 1; min-width: 0; }
+
+.timeline { display: flex; gap: 1px; margin-top: 16px; border-radius: 6px; overflow: hidden; }
+.panel h2 + .timeline { margin-top: 0; }
+.timeline span { flex: 1; min-width: 0; height: 24px; }
+
+.transcript { max-height: 360px; overflow-y: auto; display: grid; gap: 8px; font-size: var(--text-sm); }
+.transcript p { margin: 0; display: grid; grid-template-columns: var(--name-col) minmax(0, 1fr); gap: 12px; align-items: baseline; }
+.transcript p.empty { display: block; }
+.transcript .who { color: var(--accent-strong); font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.transcript .partial { color: var(--text-muted); }
+.emo { display: inline-flex; margin-right: 6px; vertical-align: 1px; }
+
+/* Mood: one block per Gemini chunk, coloured by tension; the picked one is full strength. */
+.moods { margin-top: 0; gap: 4px; border-radius: 0; overflow: visible; }
+.moods button { flex: 1; min-width: 10px; height: 32px; padding: 0; border: 0; border-radius: 6px; cursor: pointer; opacity: .45;
+  color: #fff; font: 500 var(--text-sm)/1 var(--font-body); transition: opacity .2s var(--ease-standard); }
+.moods button[aria-pressed="true"] { opacity: 1; }
+@media (hover: hover) { .moods button:hover { opacity: .8; } .moods button[aria-pressed="true"]:hover { opacity: 1; } }
+.moodMeta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
+.heated { margin: 16px 0 0; padding: 12px 16px; border-radius: var(--radius-control); font-size: var(--text-sm);
+  color: var(--danger); background: color-mix(in oklab, var(--danger) 10%, var(--surface)); }
+
+.list { list-style: none; margin: 0; padding: 0; display: grid; }
+.list li { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--border-subtle); font-size: var(--text-sm); }
+.list li:first-child { border-top: 0; padding-top: 0; }
+.list li:last-child { padding-bottom: 0; }
+.list time { color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Notes: action items, parking lot and nudges as sections of one card. */
+.noteGroup h2 { margin-bottom: 12px; }
+.noteGroup + .noteGroup { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border-subtle); }
+
+.verdict { margin: 8px 0 0; font-family: var(--font-display); font-size: var(--text-3xl); font-weight: 400; line-height: 1.2; }
+/* Wrap-up figures: equal tiles in one row; two per row on a phone, a lone last one spans both. */
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 12px; margin-top: 24px; }
+.stats > div { display: grid; gap: 4px; align-content: start; padding: 12px 16px; border: 1px solid var(--border-subtle); border-radius: var(--radius-control); background: var(--background); }
+.stats b { font-family: var(--font-display); font-size: 24px; font-weight: 400; line-height: 1; font-variant-numeric: tabular-nums; }
+.stats span { color: var(--text-muted); font-size: var(--text-sm); }
+@media (max-width: 520px) {
+  .stats { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .stats > div:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+.email { white-space: pre-wrap; overflow-wrap: anywhere; background: var(--background); border: 1px solid var(--border-subtle); border-radius: var(--radius-control); padding: 16px; font-size: var(--text-sm); }
+.tableScroll { overflow-x: auto; overscroll-behavior-x: contain; }
+.leagueWhen { display: block; }
+/* On a phone the table folds into rows without headers, so each number carries its column name. */
+@media (max-width: 620px) { .league td[data-numeric]::before { content: attr(data-label) " "; color: var(--text-muted); } }
+.tools { display: grid; gap: 16px; }
+
+/* Diagnostics: the accordion lines up with the other cards' content; its rows are label and value. */
+.diagnostics { padding-block: 8px; }
+.diagnostics > div { border-top: 0; }
+.diagnostics > div > div:last-child { border-bottom: 0; }
+.diag { display: grid; gap: 16px; padding-top: 4px; }
+.diag dl { margin: 0; display: grid; gap: 8px; }
+.diag dl > div { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 12px; }
+.diag dt { color: var(--text-muted); }
+.diag dd { margin: 0; color: var(--foreground); overflow-wrap: anywhere; }
+
+/* Calendar card (mock Microsoft Teams). */
+.calHead { display: flex; align-items: center; gap: 12px; }
+.calHead svg { flex: none; }
+.calHead h2 { margin: 0; }
+.calAccount { margin: 4px 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.calIntro { margin: 16px 0; }
+.calCount { margin: 16px 0 8px; }
+.calList { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.calEvent { display: grid; grid-template-columns: 52px 1fr; gap: 12px; padding: 8px 12px; margin: 0 -12px; border-radius: var(--radius-control); font-size: var(--text-sm); }
+.calEvent time { font-variant-numeric: tabular-nums; color: var(--foreground); line-height: 1.3; }
+.calEvent time span { display: block; color: var(--text-muted); }
+.calEvent p { margin: 0; }
+.calEvent[data-past] { opacity: .5; }
+.calEvent[data-box] { background: var(--accent-subtle); box-shadow: inset 3px 0 0 var(--accent); }
+.calTitle { font-weight: 500; color: var(--foreground); overflow-wrap: anywhere; }
+.calTags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.calFoot { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.calFoot .linkButton { flex: none; }
+.linkButton { padding: 0; border: 0; background: none; font: inherit; font-size: var(--text-sm); color: var(--accent-strong); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.linkButton:disabled { opacity: .5; cursor: default; }
+
+/* The mock Microsoft sign-in, in Microsoft's own look rather than Meebo's. */
+.msOverlay { position: fixed; inset: 0; background: oklch(0% 0 0 / .4); z-index: 50; }
+.msDialog { position: fixed; z-index: 51; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(440px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow-y: auto;
+  padding: 44px; background: #fff; color: #1b1b1b; box-shadow: 0 2px 6px rgb(0 0 0 / .2); font: 15px/1.4 "Segoe UI", -apple-system, system-ui, sans-serif; letter-spacing: 0; }
+@media (max-width: 520px) { .msDialog { padding: 28px 24px; } }
+.msBrand { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 600; color: #737373; margin-bottom: 16px; }
+.msTitle { margin: 0 0 12px; font-size: 24px; font-weight: 600; line-height: 1.25; color: #1b1b1b; font-family: inherit; }
+.msText { margin: 0 0 12px; }
+.msSmall { font-size: 13px; color: #555; }
+.msLink { color: #0067b8; }
+.msInput { display: block; width: 100%; margin: 8px 0 16px; padding: 6px 0; border: 0; border-bottom: 1px solid #666; font: inherit; font-size: 15px; outline: none; background: transparent; color: inherit; }
+.msInput:focus { border-bottom-color: #0067b8; }
+.msActions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 24px; }
+.msButton { min-width: 108px; min-height: 32px; padding: 4px 12px; border: 1px solid #0067b8; background: #0067b8; color: #fff; font: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.msButton:hover { background: #005da6; }
+.msSecondary { background: #ccc; border-color: #ccc; color: #1b1b1b; }
+.msSecondary:hover { background: #bbb; }
+.msApp { display: flex; align-items: center; gap: 12px; margin: 4px 0 16px; }
+.msApp span { color: #555; }
+.msScopes { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 6px; }
+.msDone { display: grid; justify-items: center; text-align: center; gap: 4px; padding: 16px 0 8px; }
+.msDone .msTitle { margin-top: 16px; }
+.msSpinner { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .4); border-top-color: #fff; animation: msSpin .8s linear infinite; }
+.msSpinnerLarge { width: 44px; height: 44px; border-width: 4px; border-color: #e1dfdd; border-top-color: #5059C9; }
+@keyframes msSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .msSpinner { animation-duration: 2.4s; } }

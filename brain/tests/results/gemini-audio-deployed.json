@@ -1,0 +1,53 @@
+{
+  "verified_at": "2026-11-14T14:49:25.981032+00:00",
+  "provider": "gemini_audio",
+  "model": "gemini-decision-1",
+  "interval_s": 3,
+  "window_s": 6,
+  "smoothing_s": 1.5,
+  "speaker_volume": 0.5,
+  "stt_provider": "both",
+  "tts": "ElevenLabs",
+  "short_tangents": "User explicitly accepted brief off-topic flags, superseding the earlier rejection gate.",
+  "replay_summary": {
+    "checks": 39,
+    "max_feedback_gap_s": 3.285,
+    "classifier_median_s": 0.609,
+    "classifier_max_s": 0.955,
+    "off_topic_delay_s": 3.931,
+    "back_on_track_delay_s": 6.196,
+    "first_text_s": 0.825,
+    "utterance_landmark_delays_s": [
+      1.322,
+      1.2,
+      1.721,
+      1.366,
+      1.419,
+      1.097,
+      1.139,
+      1.533,
+      1.243,
+      1.784,
+      1.402,
+      1.078,
+      1.033,
+      1.447,
+      1.53,
+      1.204,
+      1.038,
+      1.107,
+      1.375
+    ],
+    "sources": [
+      "gemini_audio"
+    ],
+    "configured_interval_s": 3.0,
+    "audio_window_s": 6.0,
+    "transcript_commits": 16,
+    "feedback_target_met": true,
+    "transition_target_met": true
+  },
+  "tests_passed": 16,
+  "production": "Backend files match local hashes; API state advertises gemini_audio at 3s; physical box connected. Production-module audio probes scored project=85 and football=14. No live microphone Gemini score yet because the room is idle.",
+  "deployment_incident": "The first restart proceeded after the idle guard failed and cleared an active paused meeting. Disclosed to the user. Later volume-default restart checked idle and skipped restart if active."
+}

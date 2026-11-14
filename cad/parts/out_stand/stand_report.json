@@ -1,0 +1,192 @@
+{
+ "tilt_deg": 18.0,
+ "parts": {
+  "desk_stand_left": {
+   "band_y_mm": [
+    86.2,
+    93.8
+   ],
+   "volume_cm3": 2.161,
+   "mass_g_PLA": 2.68,
+   "installed_interference_mm3": {
+    "front_shell": 0,
+    "back_plate": 0,
+    "button_b": 0.0,
+    "motherboard": 0.0
+   },
+   "hook_release_sweep_interference_mm3": {
+    "straight": 0,
+    "arc": 0.0
+   },
+   "removal_pose_interference_mm3": {
+    "0": 0.0,
+    "0.1": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "4": 0.0,
+    "8": 0.0,
+    "16": 0.0,
+    "40.0": 0.0
+   },
+   "continuous_removal_sweep_interference_mm3": {
+    "front_shell": 0,
+    "back_plate": 0,
+    "button_b": 0.0,
+    "motherboard": 0.0
+   },
+   "locked_withdrawal_1mm_obstruction_mm3": 3.220342,
+   "table_v_min_mm": -15.606817865815042,
+   "contact_h_mm": [
+    -27.5,
+    30.095763456993676
+   ]
+  },
+  "desk_stand_right": {
+   "band_y_mm": [
+    26.2,
+    33.8
+   ],
+   "volume_cm3": 2.161,
+   "mass_g_PLA": 2.68,
+   "installed_interference_mm3": {
+    "front_shell": 0,
+    "back_plate": 0,
+    "microphone": 0.0,
+    "motherboard": 0.0
+   },
+   "hook_release_sweep_interference_mm3": {
+    "straight": 0,
+    "arc": 0.0
+   },
+   "removal_pose_interference_mm3": {
+    "0": 0.0,
+    "0.1": 0.0,
+    "0.25": 0.0,
+    "0.5": 0.0,
+    "1": 0.0,
+    "2": 0.0,
+    "4": 0.0,
+    "8": 0.0,
+    "16": 0.0,
+    "40.0": 0.0
+   },
+   "continuous_removal_sweep_interference_mm3": {
+    "front_shell": 0,
+    "back_plate": 0,
+    "microphone": 0.0,
+    "motherboard": 0.0
+   },
+   "locked_withdrawal_1mm_obstruction_mm3": 3.220342,
+   "table_v_min_mm": -15.606817865815042,
+   "contact_h_mm": [
+    -27.5,
+    30.095763456993676
+   ]
+  }
+ },
+ "leaf": {
+  "length_mm": 15.42,
+  "thickness_mm": 1.6,
+  "width_mm": 7.6,
+  "release_lift_mm": 0.8,
+  "install_lift_mm": 0.6,
+  "hook_depth_in_face_mm": 0.5,
+  "release_angle_deg": 2.97,
+  "nominal_strain_percent": 0.807,
+  "local_strain_percent_PLA_x1.5": 1.211,
+  "install_local_strain_percent": 0.908,
+  "installed_preload_mm": 0.0,
+  "clearance_mm": 0.1
+ },
+ "stability": {
+  "centre_board_mm": [
+   43.32,
+   57.38,
+   14.86
+  ],
+  "centre_h_mm": 0.75,
+  "centre_height_mm": 61.4,
+  "contact_span_h_mm": [
+   -27.5,
+   30.1
+  ],
+  "margin_rear_mm": 28.25,
+  "margin_front_mm": 29.35,
+  "case_clearance_to_table_mm": 4.318,
+  "table_plane_board_v_mm": -15.6068,
+  "tip_force_per_N_weight": {
+   "keys_x10": 1.728,
+   "display_x10": 1.728,
+   "knob_x60": 0.426
+  },
+  "limitation": "Uniform-density bounding-box centre; real mass, desk friction, cable pull and knob push loads need a physical test."
+ },
+ "print": {
+  "desk_stand_left": {
+   "extents_mm": [
+    24.14,
+    55.12,
+    7.6
+   ],
+   "watertight": true,
+   "components": 1,
+   "bed_z_mm": 0.0,
+   "steepest_overhang_from_vertical_deg": 0.0,
+   "bridges_mm": 0,
+   "regions_per_layer": 1,
+   "orientation": "broad side down (board +Y -> print +Z), 7.6 tall prism"
+  },
+  "desk_stand_right": {
+   "extents_mm": [
+    24.14,
+    55.12,
+    7.6
+   ],
+   "watertight": true,
+   "components": 1,
+   "bed_z_mm": 0.0,
+   "steepest_overhang_from_vertical_deg": 0.0,
+   "bridges_mm": 0,
+   "regions_per_layer": 1,
+   "orientation": "broad side down (board +Y -> print +Z), 7.6 tall prism"
+  }
+ },
+ "desk_transform": {
+  "matrix": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.309017,
+    -0.951057,
+    0.0
+   ],
+   [
+    0.0,
+    0.951057,
+    0.309017,
+    15.606818
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "feet_min_z_mm": -8.881784197001252e-15,
+  "case_and_modules_min_z_mm": 4.318,
+  "face_normal_table": [
+   0.0,
+   -0.9511,
+   0.309
+  ],
+  "face_elevation_deg": 18.0
+ }
+}

@@ -1,0 +1,1835 @@
+{
+ "method": "Supplied hardware meshes are open/nonmanifold. Conservative envelopes (bbox; hulls for USB, T&H and buttons; r1.5 rounded box for the speaker; per-body hulls for the motherboard; v8 split for the knob, whose cap sweep, push and pad are checked in parts/knob.py) bound the hardware. Interference is Boolean volume; clearance is exact BRep distance to the envelope, a lower bound. Board spring contact is intentional.",
+ "mesh_checks": {
+  "back_plate.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 37689.10936935458
+  },
+  "back_plate_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 37689.1110950449
+  },
+  "front_shell.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 47694.102761861075
+  },
+  "front_shell_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 47694.102570266514
+  },
+  "key_cap_left.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 433.83638634524794
+  },
+  "key_cap_left_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 433.83489057475373
+  },
+  "key_cap_right.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 433.8357232466864
+  },
+  "key_cap_right_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 433.83489057475373
+  },
+  "knob_coupon_back.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 1888.9392733759494
+  },
+  "knob_coupon_back_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 1888.9392733759487
+  },
+  "knob_coupon_face.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 2905.2272456054766
+  },
+  "knob_coupon_face_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 2905.2272425199812
+  },
+  "meebo_all_parts_plate.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 86250.88674625942
+  },
+  "snap_coupon_back.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 591.4551150028851
+  },
+  "snap_coupon_back_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 591.4551205389645
+  },
+  "snap_coupon_shell.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 487.91780493970265
+  },
+  "snap_coupon_shell_print.stl": {
+   "watertight": true,
+   "winding_consistent": true,
+   "volume_mm3": 487.9178049397028
+  }
+ },
+ "hardware_fit": {
+  "button_a": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.65
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.167
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 1.757
+   }
+  },
+  "button_b": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 6.46
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 1.757
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.167
+   }
+  },
+  "screen": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 3.96
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 21.2811
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 1.6949
+   }
+  },
+  "microphone": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.65
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 61.25
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 41.25
+   }
+  },
+  "light": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 2.4829
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 1.757
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 5.6361
+   }
+  },
+  "usb_c": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.5873
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 2.7324
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 82.0029
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 62.2104
+   }
+  },
+  "speaker": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.6
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 3.96
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 21.0
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 21.0
+   }
+  },
+  "temp_humidity": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 3.96
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 34.4267
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 23.3879
+   }
+  },
+  "knob": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.6
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.2566
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 67.388
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 49.5247
+   }
+  },
+  "motherboard": {
+   "front_shell": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.4127
+   },
+   "back_plate": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 0.0
+   },
+   "key_cap_left": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 5.1
+   },
+   "key_cap_right": {
+    "interference_upper_bound_mm3": 0,
+    "clearance_lower_bound_mm": 4.2989
+   }
+  }
+ },
+ "printed_solid_counts": {
+  "front_shell": 1,
+  "back_plate": 1,
+  "key_cap_left": 1,
+  "key_cap_right": 1
+ },
+ "screen_optics": {
+  "center_mm": [
+   9.999025,
+   59.25017
+  ],
+  "window_mm": [
+   13.8,
+   25.5
+  ],
+  "window_in_mm": [
+   15.8,
+   27.5
+  ],
+  "window_face_mm": [
+   17.8,
+   29.5
+  ],
+  "active_area_mm": [
+   12.80019,
+   24.49854
+  ],
+  "panel_z_mm": 14.62984,
+  "rim_z_mm": 18.09932,
+  "face_in_z_mm": 19.9,
+  "active_area_obstruction_mm3": 0,
+  "rim_to_face_gap_mm": 1.80068,
+  "panel_to_face_out_mm": 7.47,
+  "margin_per_side_mm": [
+   1.499905,
+   1.5007300000000008
+  ],
+  "full_panel_half_angle_deg": {
+   "landscape_horizontal": 13.1,
+   "landscape_vertical": 13.1
+  },
+  "note": "Angles from the window straight wall; the factory black rim (Z18.1) also limits off-axis view."
+ },
+ "acoustic": {
+  "speaker_grille_center_mm": [
+   60.0,
+   100.0
+  ],
+  "mic_grille_center_mm": [
+   9.8182,
+   20.0
+  ],
+  "grille_center_distance_mm": 94.436,
+  "housing_envelope_distance_mm": 45.5757,
+  "mic_slot_open_area_mm2": 114.85,
+  "speaker_opening": {
+   "mm": 41.2,
+   "corner_r_mm": 2.1,
+   "lateral_clearance_mm": 0.6
+  },
+  "note": "The speaker housing pokes 6.56 mm through the face and fires into the room; no internal chamber. Echo/feedback still needs firmware gating and a powered test."
+ },
+ "printed_part_interference": {
+  "front_shell / back_plate": 0,
+  "front_shell / key_cap_left": 0,
+  "front_shell / key_cap_right": 0,
+  "back_plate / key_cap_left": 0,
+  "back_plate / key_cap_right": 0,
+  "key_cap_left / key_cap_right": 0
+ },
+ "module_interference": {
+  "button_a / button_b": 0,
+  "button_a / screen": 0,
+  "button_a / microphone": 0,
+  "button_a / light": 0,
+  "button_a / usb_c": 0,
+  "button_a / speaker": 0,
+  "button_a / temp_humidity": 0,
+  "button_a / knob": 0,
+  "button_b / screen": 0,
+  "button_b / microphone": 0,
+  "button_b / light": 0,
+  "button_b / usb_c": 0,
+  "button_b / speaker": 0,
+  "button_b / temp_humidity": 0,
+  "button_b / knob": 0,
+  "screen / microphone": 0,
+  "screen / light": 0,
+  "screen / usb_c": 0,
+  "screen / speaker": 0,
+  "screen / temp_humidity": 0,
+  "screen / knob": 0,
+  "microphone / light": 0,
+  "microphone / usb_c": 0,
+  "microphone / speaker": 0,
+  "microphone / temp_humidity": 0,
+  "microphone / knob": 0,
+  "light / usb_c": 0,
+  "light / speaker": 0,
+  "light / temp_humidity": 0,
+  "light / knob": 0,
+  "usb_c / speaker": 0,
+  "usb_c / temp_humidity": 0,
+  "usb_c / knob": 0,
+  "speaker / temp_humidity": 0,
+  "speaker / knob": 0,
+  "temp_humidity / knob": 0
+ },
+ "module_clearance_mm": {
+  "button_a / button_b": 0.5,
+  "button_a / screen": 20.5,
+  "button_a / microphone": 60.5,
+  "button_a / light": 0.5,
+  "button_a / usb_c": 80.5741,
+  "button_a / speaker": 20.25,
+  "button_a / temp_humidity": 30.2368,
+  "button_a / knob": 64.2067,
+  "button_b / screen": 0.5,
+  "button_b / microphone": 40.5,
+  "button_b / light": 1.3284,
+  "button_b / usb_c": 60.5982,
+  "button_b / speaker": 20.25,
+  "button_b / temp_humidity": 20.7601,
+  "button_b / knob": 45.7992,
+  "screen / microphone": 0.5,
+  "screen / light": 20.5061,
+  "screen / usb_c": 20.5908,
+  "screen / speaker": 20.3198,
+  "screen / temp_humidity": 20.4995,
+  "screen / knob": 20.2557,
+  "microphone / light": 60.5021,
+  "microphone / usb_c": 0.4995,
+  "microphone / speaker": 45.5757,
+  "microphone / temp_humidity": 29.6154,
+  "microphone / knob": 19.4718,
+  "light / usb_c": 80.5,
+  "light / speaker": 0.25,
+  "light / temp_humidity": 20.5915,
+  "light / knob": 60.5005,
+  "usb_c / speaker": 60.3328,
+  "usb_c / temp_humidity": 40.6419,
+  "usb_c / knob": 0.25,
+  "speaker / temp_humidity": 0.25,
+  "speaker / knob": 40.25,
+  "temp_humidity / knob": 20.5
+ },
+ "removal_paths": {
+  "button_a": {
+   "direction_mm": [
+    -30.0,
+    0.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "usb_c": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "button_b": {
+   "direction_mm": [
+    -30.0,
+    0.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "usb_c": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "screen": {
+   "direction_mm": [
+    -30.0,
+    0.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "microphone": 0,
+    "light": 0,
+    "usb_c": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "microphone": {
+   "direction_mm": [
+    -30.0,
+    0.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "light": 0,
+    "usb_c": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "light": {
+   "direction_mm": [
+    0.0,
+    45.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "usb_c": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "usb_c": {
+   "direction_mm": [
+    0.0,
+    -45.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "speaker": {
+   "direction_mm": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "usb_c": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   }
+  },
+  "temp_humidity": {
+   "direction_mm": [
+    45.0,
+    0.0,
+    0.0
+   ],
+   "tray_interference_upper_bound_mm3": 0,
+   "other_module_interference_upper_bound_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "usb_c": 0,
+    "speaker": 0,
+    "knob": 0
+   }
+  }
+ },
+ "removal_order_note": "Remove USB-C before the knob. The knob sweep (parts/knob.py) runs strip-wise over its back support ribs.",
+ "plug_paths": {
+  "straight": {
+   "closed_case_continuous_50mm_sweep": {
+    "front_shell": {
+     "interference_mm3": 0,
+     "clearance_mm": 0.5
+    },
+    "back_plate": {
+     "interference_mm3": 0,
+     "clearance_mm": 6.671
+    },
+    "key_cap_left": {
+     "interference_mm3": 0,
+     "clearance_mm": 95.6679
+    },
+    "key_cap_right": {
+     "interference_mm3": 0,
+     "clearance_mm": 75.9688
+    }
+   },
+   "other_modules_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   },
+   "temp_humidity_clearance_mm": 54.1646
+  },
+  "right_angle": {
+   "closed_case_continuous_50mm_sweep": {
+    "front_shell": {
+     "interference_mm3": 0,
+     "clearance_mm": 0.5
+    },
+    "back_plate": {
+     "interference_mm3": 0,
+     "clearance_mm": 6.671
+    },
+    "key_cap_left": {
+     "interference_mm3": 0,
+     "clearance_mm": 95.6679
+    },
+    "key_cap_right": {
+     "interference_mm3": 0,
+     "clearance_mm": 75.9688
+    }
+   },
+   "other_modules_mm3": {
+    "button_a": 0,
+    "button_b": 0,
+    "screen": 0,
+    "microphone": 0,
+    "light": 0,
+    "speaker": 0,
+    "temp_humidity": 0,
+    "knob": 0
+   },
+   "temp_humidity_clearance_mm": 54.1646
+  }
+ },
+ "plug_motherboard_surface_checks": {
+  "straight": {
+   "surface_intersection": false
+  },
+  "right_angle": {
+   "surface_intersection": false
+  }
+ },
+ "motherboard_surface_checks": {
+  "button_a": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "button_b": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "screen": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "microphone": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "light": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "usb_c": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "speaker": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "temp_humidity": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  },
+  "knob": {
+   "surface_intersection": true,
+   "status": "UNVERIFIED mating region: supplied reference surfaces intersect at the headers"
+  }
+ },
+ "knob": {
+  "mode": "round",
+  "body_top_z": 18.46,
+  "cap_r_max": 10.669,
+  "cap_top_z": 37.991,
+  "led_r": 14.512,
+  "cap_profile": [
+   [
+    18.46,
+    18.96,
+    5.034
+   ],
+   [
+    18.96,
+    19.46,
+    4.929
+   ],
+   [
+    19.46,
+    19.96,
+    10.669
+   ],
+   [
+    19.96,
+    20.46,
+    10.643
+   ],
+   [
+    20.46,
+    20.96,
+    10.606
+   ],
+   [
+    20.96,
+    21.46,
+    10.57
+   ],
+   [
+    21.46,
+    21.96,
+    10.533
+   ],
+   [
+    21.96,
+    22.46,
+    10.497
+   ],
+   [
+    22.46,
+    22.96,
+    10.46
+   ],
+   [
+    22.96,
+    23.46,
+    10.424
+   ],
+   [
+    23.46,
+    23.96,
+    10.388
+   ],
+   [
+    23.96,
+    24.46,
+    10.352
+   ],
+   [
+    24.46,
+    24.96,
+    10.316
+   ],
+   [
+    24.96,
+    25.46,
+    10.28
+   ],
+   [
+    25.46,
+    25.96,
+    10.244
+   ],
+   [
+    25.96,
+    26.46,
+    10.209
+   ],
+   [
+    26.46,
+    26.96,
+    10.173
+   ],
+   [
+    26.96,
+    27.46,
+    10.137
+   ],
+   [
+    27.46,
+    27.96,
+    10.102
+   ],
+   [
+    27.96,
+    28.46,
+    10.067
+   ],
+   [
+    28.46,
+    28.96,
+    10.031
+   ],
+   [
+    28.96,
+    29.46,
+    9.996
+   ],
+   [
+    29.46,
+    29.96,
+    9.961
+   ],
+   [
+    29.96,
+    30.46,
+    9.926
+   ],
+   [
+    30.46,
+    30.96,
+    9.891
+   ],
+   [
+    30.96,
+    31.46,
+    9.856
+   ],
+   [
+    31.46,
+    31.96,
+    9.822
+   ],
+   [
+    31.96,
+    32.46,
+    9.787
+   ],
+   [
+    32.46,
+    32.96,
+    9.753
+   ],
+   [
+    32.96,
+    33.46,
+    9.718
+   ],
+   [
+    33.46,
+    33.96,
+    9.684
+   ],
+   [
+    33.96,
+    34.46,
+    9.65
+   ],
+   [
+    34.46,
+    34.96,
+    9.616
+   ],
+   [
+    34.96,
+    35.46,
+    9.617
+   ],
+   [
+    35.46,
+    35.96,
+    9.67
+   ],
+   [
+    35.96,
+    36.46,
+    9.725
+   ],
+   [
+    36.46,
+    36.96,
+    9.782
+   ],
+   [
+    36.96,
+    37.46,
+    9.843
+   ],
+   [
+    37.46,
+    37.96,
+    9.899
+   ],
+   [
+    37.96,
+    37.99,
+    9.445
+   ]
+  ],
+  "roof_bridge": {
+   "needed_face_in": 20.11,
+   "face_in": 19.9,
+   "fits": false,
+   "used": false
+  },
+  "rest": {
+   "shell": {
+    "body_mm3": 0,
+    "cap_mm3": 0,
+    "led_mm3": 0,
+    "body_clear": 0.6098,
+    "cap_clear": 5.8307,
+    "led_clear": 2.4549
+   },
+   "back": {
+    "body_mm3": 0,
+    "cap_mm3": 0,
+    "led_mm3": 0,
+    "body_clear": 0.3,
+    "cap_clear": 10.2566,
+    "led_clear": 4.7966
+   },
+   "light_path_obstruction_mm3": 0,
+   "radial_cap_gap": 5.831,
+   "radial_led_gap": 1.988,
+   "vertical_led_to_face": 1.44
+  },
+  "push": {
+   "shell": {
+    "mm3": 0,
+    "clear": 5.8472
+   },
+   "back": {
+    "mm3": 0,
+    "clear": 9.7566
+   }
+  },
+  "rotation_sweep": {
+   "shell": {
+    "mm3": 0,
+    "clear": 5.8307
+   },
+   "back": {
+    "mm3": 0,
+    "clear": 10.2566
+   }
+  },
+  "removal": {
+   "direction": [
+    45,
+    0,
+    0
+   ],
+   "back_mm3": 0,
+   "back_clear": 0.3
+  },
+  "capture": {
+   "stop_gap": 0.6098,
+   "at_gap_minus_0.05_mm3": 0,
+   "at_plus_1_mm3": 15.961735
+  },
+  "pad": {
+   "volume_mm3_above_skin": 688.9,
+   "back_z": 2.0,
+   "rib_tops": {
+    "8.0": 8.143,
+    "16.0": 8.203,
+    "24.0": 8.078,
+    "32.0": 8.16
+   },
+   "gap_to_sweep_floor": 0.3,
+   "gap_to_underside_above": {
+    "8.0": 0.441,
+    "16.0": 0.313,
+    "24.0": 0.45,
+    "32.0": 0.3
+   }
+  }
+ },
+ "keys": {
+  "method": "CadQuery Boolean volume (mm3) and exact BRep distance (mm). Button envelopes: convex hull of the reference mesh; the stop and push contact use the hull split at the frame top Z18.0 (frame hull + push-cap prism). Full-hull numbers are reported for reference.",
+  "face_left": {
+   "outer_face_features_bbox": [
+    1.2,
+    101.2,
+    18.8,
+    118.8
+   ],
+   "footprint": [
+    1.2,
+    101.2,
+    18.8,
+    118.8
+   ],
+   "outer_face_inside_footprint": true,
+   "counterbore_bbox_inner_face": [
+    0.75,
+    100.75,
+    19.25,
+    119.25
+   ],
+   "solid_over_counterbore_under_bezel_mm": 1.0,
+   "face_beyond_counterbore_mm": 2.2
+  },
+  "face_right": {
+   "outer_face_features_bbox": [
+    1.2,
+    81.2,
+    18.8,
+    98.8
+   ],
+   "footprint": [
+    1.2,
+    81.2,
+    18.8,
+    98.8
+   ],
+   "outer_face_inside_footprint": true,
+   "counterbore_bbox_inner_face": [
+    0.75,
+    80.75,
+    19.25,
+    99.25
+   ],
+   "solid_over_counterbore_under_bezel_mm": 1.0,
+   "face_beyond_counterbore_mm": 2.2
+  },
+  "key_cap_left": {
+   "volume_cm3": 0.4372,
+   "solids": 1,
+   "rest": {
+    "shell_mm3": 0,
+    "own_button_full_hull_mm3": 0,
+    "other_button_full_hull_mm3": 0,
+    "other_cap_mm3": 0,
+    "screen_hull_mm3": 0,
+    "gap_to_push_cap_mm": 0.2,
+    "gap_to_frame_mm": 0.5,
+    "gap_to_full_hull_mm": 0.167,
+    "gap_to_other_cap_mm": 2.0,
+    "gap_to_screen_hull_mm": 21.2811,
+    "shell_contact_mm": 0.0,
+    "preload_free": true
+   },
+   "first_contact": {
+    "shell_mm3": 0,
+    "push_cap_mm3": 0,
+    "frame_mm3": 0,
+    "gap_to_push_cap_mm": 0.0,
+    "gap_to_frame_mm": 0.3
+   },
+   "pressed": {
+    "shell_mm3": 0,
+    "frame_mm3": 0,
+    "gap_to_frame_mm": 0.0,
+    "push_cap_overlap_mm3": 4.167555,
+    "push_cap_overlap_depth_mm": 0.3,
+    "full_hull_mm3_reference": 22.000622,
+    "other_cap_mm3": 0,
+    "stop_ring_lands_on_z": 18.0
+   },
+   "captive_plus1z_shell_mm3": 77.754418,
+   "halo_gap_mm": 0.5,
+   "flange_radial_clearance_mm": 0.25,
+   "skin_min_mm": 0.8,
+   "skin_apex_mm": 1.15,
+   "light_path": {
+    "axis_bore_hits_cap_mm3": 0,
+    "push_cap_top_open_fraction": 0.733,
+    "path": "push-cap top -> pocket between and beside the bars -> dome cavity -> 0.8 skin"
+   }
+  },
+  "key_cap_right": {
+   "volume_cm3": 0.4372,
+   "solids": 1,
+   "rest": {
+    "shell_mm3": 0,
+    "own_button_full_hull_mm3": 0,
+    "other_button_full_hull_mm3": 0,
+    "other_cap_mm3": 0,
+    "screen_hull_mm3": 0,
+    "gap_to_push_cap_mm": 0.2,
+    "gap_to_frame_mm": 0.5,
+    "gap_to_full_hull_mm": 0.167,
+    "gap_to_other_cap_mm": 2.0,
+    "gap_to_screen_hull_mm": 1.6949,
+    "shell_contact_mm": 0.0,
+    "preload_free": true
+   },
+   "first_contact": {
+    "shell_mm3": 0,
+    "push_cap_mm3": 0,
+    "frame_mm3": 0,
+    "gap_to_push_cap_mm": 0.0,
+    "gap_to_frame_mm": 0.3
+   },
+   "pressed": {
+    "shell_mm3": 0,
+    "frame_mm3": 0,
+    "gap_to_frame_mm": 0.0,
+    "push_cap_overlap_mm3": 4.167555,
+    "push_cap_overlap_depth_mm": 0.3,
+    "full_hull_mm3_reference": 22.000622,
+    "other_cap_mm3": 0,
+    "stop_ring_lands_on_z": 18.0
+   },
+   "captive_plus1z_shell_mm3": 77.754418,
+   "halo_gap_mm": 0.5,
+   "flange_radial_clearance_mm": 0.25,
+   "skin_min_mm": 0.8,
+   "skin_apex_mm": 1.15,
+   "light_path": {
+    "axis_bore_hits_cap_mm3": 0,
+    "push_cap_top_open_fraction": 0.733,
+    "path": "push-cap top -> pocket between and beside the bars -> dome cavity -> 0.8 skin"
+   }
+  },
+  "stack_z": {
+   "push_cap_top": 18.5,
+   "frame_top": 18.0,
+   "bar_bottom": 18.7,
+   "stop_ring": 18.5,
+   "face_in": 19.9,
+   "counterbore_roof": 20.299999999999997,
+   "bezel_floor": 21.299999999999997,
+   "face_out": 22.099999999999998,
+   "cap_edge": 23.099999999999998,
+   "cap_top": 23.599999999999998,
+   "cavity_roof": 22.45
+  }
+ },
+ "sensors": {
+  "interference_mm3": {
+   "button_a": 0,
+   "button_b": 0,
+   "screen": 0,
+   "microphone": 0,
+   "light": 0,
+   "usb_c": 0,
+   "speaker": 0,
+   "temp_humidity": 0,
+   "knob": 0
+  },
+  "clearance_mm": {
+   "light_bbox": 0.4,
+   "temp_humidity_hull": 0.4,
+   "usb_plug_sweep": 38.0722,
+   "motherboard_stl_sampled": 0.413,
+   "esp32_frame_glb_sampled": 0.401
+  },
+  "light": {
+   "window_face_mm": [
+    20.606,
+    99.019,
+    38.6,
+    120.992
+   ],
+   "window_face_mm2": 395.4,
+   "well_bottom_mm": [
+    21.294,
+    101.031,
+    38.6,
+    120.108
+   ],
+   "well_bottom_mm2": 330.2,
+   "footprint": [
+    20.6,
+    99.0,
+    38.6,
+    121.0
+   ],
+   "flare_deg_off_vertical": {
+    "-X": 17.7,
+    "-Y": 43.0,
+    "+X": 0.0,
+    "+Y": 22.2
+   },
+   "web_to_speaker_opening_mm": 0.8,
+   "web_slab_filled_fraction": 1.0,
+   "key_bezel_land_mm": 1.806,
+   "key_counterbore_web_mm": 1.923,
+   "led_area_mm": [
+    21.5,
+    101.5,
+    38.5,
+    118.5
+   ],
+   "led_area_mm2": 289.0,
+   "led_die_area_mm2": 144.0,
+   "obstruction_over_led_area_mm3": 0,
+   "stop": [
+    26.0,
+    120.15,
+    16.5,
+    8.0,
+    1.2,
+    3.4099999999999984
+   ],
+   "capture_plus1y_mm3": 7.2
+  },
+  "temp_humidity": {
+   "baffles": {
+    "-X": {
+     "x": [
+      38.85,
+      39.85
+     ],
+     "y": [
+      58.85,
+      79.4
+     ],
+     "bottom_z": [
+      15.217,
+      15.9009
+     ]
+    },
+    "-Y": {
+     "x": [
+      38.85,
+      61.6
+     ],
+     "y": [
+      58.85,
+      59.85
+     ],
+     "bottom_z": {
+      "over_housing": 15.9009,
+      "x>=40.45": 13.3
+     }
+    },
+    "+X": {
+     "x": [
+      60.4,
+      61.6
+     ],
+     "y": [
+      58.85,
+      79.4
+     ],
+     "bottom_z": 2.0
+    },
+    "+Y": "speaker skirt Y78.2-79.4, Z18.6-19.9, over the 18.0 lid"
+   },
+   "vents": {
+    "count": 6,
+    "open_area_mm2": 162.8,
+    "slot_mm": [
+     14.0,
+     2.0
+    ],
+    "inside_footprint": true
+   },
+   "side_vents": "none: the case side wall is ~38 mm beyond the +X wall",
+   "stop": [
+    60.4,
+    67.75,
+    16.5,
+    1.2,
+    4.0,
+    3.4099999999999984
+   ],
+   "capture_plus1x_mm3": 57.4121,
+   "air_path_rays": {
+    "esp32_centre": {
+     "from_sensor_first_hits_mm": {
+      "temp_humidity": 10.44,
+      "esp32_frame": 11.28,
+      "motherboard": 13.33
+     },
+     "from_sensor_blocked": true,
+     "from_sensor_blocked_by_shell": false,
+     "from_lid_inlet_rays": 25,
+     "from_lid_inlet_blocked_by_shell": 25
+    },
+    "reset_cell": {
+     "from_sensor_first_hits_mm": {
+      "shell": 9.9,
+      "temp_humidity": 8.4
+     },
+     "from_sensor_blocked": true,
+     "from_sensor_blocked_by_shell": true,
+     "from_lid_inlet_rays": 25,
+     "from_lid_inlet_blocked_by_shell": 25
+    }
+   }
+  },
+  "retention": [
+   {
+    "module": "light",
+    "x": 30.0,
+    "y": 100.4,
+    "roof_z_mm": 18.0,
+    "gap_mm": 0.4,
+    "along_x": true,
+    "width_mm": 1.2,
+    "stack_top_z": 19.65,
+    "fits_under_face": true,
+    "posts_on_solid_face_mm3": [
+     0.1,
+     0.1
+    ],
+    "module_gap_mm": 0.4,
+    "other_modules_mm3": {}
+   },
+   {
+    "module": "temp_humidity",
+    "x": 41.6,
+    "y": 70.0,
+    "roof_z_mm": 18.0,
+    "gap_mm": 0.4,
+    "along_x": false,
+    "width_mm": 1.2,
+    "stack_top_z": 19.65,
+    "fits_under_face": true,
+    "posts_on_solid_face_mm3": [
+     0.1,
+     0.1
+    ],
+    "module_gap_mm": 0.4,
+    "other_modules_mm3": {}
+   }
+  ],
+  "stops": [
+   {
+    "module": "light",
+    "box": [
+     26.0,
+     120.15,
+     16.5,
+     8.0,
+     1.2,
+     3.4099999999999984
+    ]
+   },
+   {
+    "module": "temp_humidity",
+    "box": [
+     60.4,
+     67.75,
+     16.5,
+     1.2,
+     4.0,
+     3.4099999999999984
+    ]
+   }
+  ],
+  "back_keep": [
+   38.6,
+   58.6,
+   61.8,
+   79.6
+  ],
+  "method": "CadQuery Boolean volumes and BRep distances against module bboxes (convex hull for T&H); motherboard STL and ESP32 frame GLB by sampled mesh distance; window and vents measured on mesh sections at FACE_OUT-0.02 and FACE_IN+0.02; rays by trimesh."
+ },
+ "printed_mesh_components": {
+  "back_plate_print.stl": 1,
+  "front_shell_print.stl": 1,
+  "key_cap_left_print.stl": 1,
+  "key_cap_right_print.stl": 1,
+  "knob_coupon_back_print.stl": 1,
+  "knob_coupon_face_print.stl": 1,
+  "snap_coupon_back_print.stl": 1,
+  "snap_coupon_shell_print.stl": 1
+ },
+ "print_budget": {
+  "per_part": {
+   "front_shell": {
+    "volume_cm3": 47.694,
+    "mass_g_PLA": 59.1
+   },
+   "back_plate": {
+    "volume_cm3": 37.689,
+    "mass_g_PLA": 46.7
+   },
+   "key_cap_left": {
+    "volume_cm3": 0.434,
+    "mass_g_PLA": 0.5
+   },
+   "key_cap_right": {
+    "volume_cm3": 0.434,
+    "mass_g_PLA": 0.5
+   }
+  },
+  "set_volume_cm3": 86.251,
+  "set_mass_g_PLA": 107.0,
+  "guard_cm3": 120.0,
+  "time_limit_h": 4,
+  "material": "PLA 1.24 g/cm3; solid-volume mass (slicer infill lowers it)"
+ },
+ "core": {
+  "board_roof_measurement": {
+   "glb_at_pads_z_mm": [
+    15.500900017044998,
+    15.500900017044998
+   ],
+   "stl_envelope_top_z_mm": 14.988983154296875
+  },
+  "port_map": {
+   "map": {
+    "button_a": [
+     1
+    ],
+    "button_b": [
+     2
+    ],
+    "screen": [
+     3,
+     4
+    ],
+    "microphone": [
+     5,
+     6
+    ],
+    "light": [
+     7
+    ],
+    "usb_c": [
+     8
+    ],
+    "speaker": [
+     9,
+     10
+    ],
+    "temp_humidity": [
+     11
+    ],
+    "knob": [
+     13,
+     14
+    ]
+   },
+   "port_12": "reset, no module",
+   "sdk": "validated by the Atech SDK for this map (layouts/L3/metrics.json)"
+  },
+  "closure": [
+   {
+    "side": -1,
+    "y": -5.5,
+    "beam_direction_y": 1,
+    "length_mm": 20,
+    "effective_length_mm": 16,
+    "thickness_mm": 1.2,
+    "width_mm": 7.2,
+    "release_mm": 1.1,
+    "engagement_mm": 0.8,
+    "axial_play_mm": 0.2,
+    "release_sweep_interference_mm3": 0,
+    "released_lift_sweep_interference_mm3": 0,
+    "locked_lift_obstruction_mm3": 4.48,
+    "engagement_pose_interference_mm3": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nominal_strain_percent": 0.7734375,
+    "local_strain_percent_PLA": 1.16015625,
+    "PLA_target_percent": 1.5
+   },
+   {
+    "side": -1,
+    "y": 125.0,
+    "beam_direction_y": -1,
+    "length_mm": 20,
+    "effective_length_mm": 16,
+    "thickness_mm": 1.2,
+    "width_mm": 7.2,
+    "release_mm": 1.1,
+    "engagement_mm": 0.8,
+    "axial_play_mm": 0.2,
+    "release_sweep_interference_mm3": 0,
+    "released_lift_sweep_interference_mm3": 0,
+    "locked_lift_obstruction_mm3": 4.48,
+    "engagement_pose_interference_mm3": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nominal_strain_percent": 0.7734375,
+    "local_strain_percent_PLA": 1.16015625,
+    "PLA_target_percent": 1.5
+   },
+   {
+    "side": 1,
+    "y": -5.5,
+    "beam_direction_y": 1,
+    "length_mm": 20,
+    "effective_length_mm": 16,
+    "thickness_mm": 1.2,
+    "width_mm": 7.2,
+    "release_mm": 1.1,
+    "engagement_mm": 0.8,
+    "axial_play_mm": 0.2,
+    "release_sweep_interference_mm3": 0,
+    "released_lift_sweep_interference_mm3": 0,
+    "locked_lift_obstruction_mm3": 4.48,
+    "engagement_pose_interference_mm3": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nominal_strain_percent": 0.7734375,
+    "local_strain_percent_PLA": 1.16015625,
+    "PLA_target_percent": 1.5
+   },
+   {
+    "side": 1,
+    "y": 125.0,
+    "beam_direction_y": -1,
+    "length_mm": 20,
+    "effective_length_mm": 16,
+    "thickness_mm": 1.2,
+    "width_mm": 7.2,
+    "release_mm": 1.1,
+    "engagement_mm": 0.8,
+    "axial_play_mm": 0.2,
+    "release_sweep_interference_mm3": 0,
+    "released_lift_sweep_interference_mm3": 0,
+    "locked_lift_obstruction_mm3": 4.48,
+    "engagement_pose_interference_mm3": [
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "nominal_strain_percent": 0.7734375,
+    "local_strain_percent_PLA": 1.16015625,
+    "PLA_target_percent": 1.5
+   }
+  ],
+  "retention": [
+   {
+    "module": "motherboard",
+    "x": 26,
+    "y": 30,
+    "roof_z_mm": 15.5009,
+    "gap_mm": 0.0,
+    "span_mm": 12.0,
+    "thickness_mm": 0.8,
+    "working_deflection_mm": 0.15,
+    "along_x": false,
+    "width_mm": 1.2,
+    "support_y_mm": [
+     24,
+     36
+    ],
+    "local_strain_percent_PLA": 1.3,
+    "note": "Fixed-fixed bridge, 0.15 mm working travel after contact; no installed preload."
+   },
+   {
+    "module": "motherboard",
+    "x": 34,
+    "y": 90,
+    "roof_z_mm": 15.5009,
+    "gap_mm": 0.0,
+    "span_mm": 12.0,
+    "thickness_mm": 0.8,
+    "working_deflection_mm": 0.15,
+    "along_x": false,
+    "width_mm": 1.2,
+    "support_y_mm": [
+     84,
+     96
+    ],
+    "local_strain_percent_PLA": 1.3,
+    "note": "Fixed-fixed bridge, 0.15 mm working travel after contact; no installed preload."
+   },
+   {
+    "module": "screen",
+    "x": 10.0,
+    "y": 77.0,
+    "roof_z_mm": 18.1,
+    "gap_mm": 0.4,
+    "span_mm": 12.0,
+    "thickness_mm": 0.8,
+    "working_deflection_mm": 0.15,
+    "along_x": true,
+    "width_mm": 1.2,
+    "support_y_mm": [
+     71.0,
+     83.0
+    ],
+    "local_strain_percent_PLA": 1.3,
+    "note": "Fixed-fixed bridge, 0.15 mm working travel after contact; no installed preload."
+   },
+   {
+    "module": "light",
+    "x": 30.0,
+    "y": 100.4,
+    "roof_z_mm": 18.0,
+    "gap_mm": 0.4,
+    "span_mm": 12.0,
+    "thickness_mm": 0.8,
+    "working_deflection_mm": 0.15,
+    "along_x": true,
+    "width_mm": 1.2,
+    "support_y_mm": [
+     94.4,
+     106.4
+    ],
+    "local_strain_percent_PLA": 1.3,
+    "note": "Fixed-fixed bridge, 0.15 mm working travel after contact; no installed preload."
+   },
+   {
+    "module": "temp_humidity",
+    "x": 41.6,
+    "y": 70.0,
+    "roof_z_mm": 18.0,
+    "gap_mm": 0.4,
+    "span_mm": 12.0,
+    "thickness_mm": 0.8,
+    "working_deflection_mm": 0.15,
+    "along_x": false,
+    "width_mm": 1.2,
+    "support_y_mm": [
+     64.0,
+     76.0
+    ],
+    "local_strain_percent_PLA": 1.3,
+    "note": "Fixed-fixed bridge, 0.15 mm working travel after contact; no installed preload."
+   }
+  ],
+  "back_pad_springs": [
+   {
+    "center_mm": [
+     26,
+     30
+    ],
+    "contact_z_mm": 8.5,
+    "span_mm": 12,
+    "thickness_mm": 0.8,
+    "local_strain_percent_PLA": 1.3
+   },
+   {
+    "center_mm": [
+     34,
+     90
+    ],
+    "contact_z_mm": 8.5,
+    "span_mm": 12,
+    "thickness_mm": 0.8,
+    "local_strain_percent_PLA": 1.3
+   }
+  ],
+  "retention_capture": {
+   "button_a": {
+    "unplug": [
+     -1,
+     0
+    ],
+    "obstruction_mm3": 1.26856,
+    "how": "key-cap stop feet 0.5 mm + -X stop"
+   },
+   "button_b": {
+    "unplug": [
+     -1,
+     0
+    ],
+    "obstruction_mm3": 1.26856,
+    "how": "key-cap stop feet 0.5 mm + -X stop"
+   },
+   "screen": {
+    "unplug": [
+     -1,
+     0
+    ],
+    "obstruction_mm3": 2.399999,
+    "how": "spring bridge + stop"
+   },
+   "microphone": {
+    "unplug": [
+     -1,
+     0
+    ],
+    "obstruction_mm3": 2.399998,
+    "how": "face 0.6 mm above the lid + -X stop"
+   },
+   "light": {
+    "unplug": [
+     0,
+     1
+    ],
+    "obstruction_mm3": 7.2,
+    "how": "spring bridge + stop"
+   },
+   "usb_c": {
+    "unplug": [
+     0,
+     -1
+    ],
+    "obstruction_mm3": 1.032667,
+    "how": "face 1.24 mm above + -Y stop"
+   },
+   "speaker": {
+    "unplug": [
+     1,
+     0
+    ],
+    "obstruction_mm3": 54.785457,
+    "how": "41.2 opening walls, 0.6 mm (unplugs +X into the wall)"
+   },
+   "temp_humidity": {
+    "unplug": [
+     1,
+     0
+    ],
+    "obstruction_mm3": 57.41208,
+    "how": "spring bridge + stop"
+   },
+   "knob": {
+    "unplug": [
+     1,
+     0
+    ],
+    "obstruction_mm3": 32.0,
+    "how": "parts/knob.py"
+   }
+  },
+  "shell_removal": {
+   "button_a": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "button_b": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "screen": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "microphone": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "light": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "usb_c": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "speaker": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "temp_humidity": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "knob": {
+    "continuous_45mm_lift_interference_mm3": 0
+   },
+   "motherboard": {
+    "continuous_45mm_lift_interference_mm3": 0
+   }
+  },
+  "placement": "Lying flat on a desk, face up, on the closed back skin; no feet and no wall slot.",
+  "print_parts": {
+   "front_shell": {
+    "bounds_mm": [
+     114.0,
+     156.0,
+     20.1
+    ],
+    "volume_cm3": 47.694,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 879.0
+   },
+   "back_plate": {
+    "bounds_mm": [
+     114.0,
+     156.0,
+     9.2
+    ],
+    "volume_cm3": 37.689,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 140.8
+   },
+   "key_cap_left": {
+    "bounds_mm": [
+     18.0,
+     18.0,
+     5.1
+    ],
+    "volume_cm3": 0.434,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 122.2
+   },
+   "key_cap_right": {
+    "bounds_mm": [
+     18.0,
+     18.0,
+     5.1
+    ],
+    "volume_cm3": 0.434,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 122.2
+   },
+   "snap_coupon_shell": {
+    "bounds_mm": [
+     13.0,
+     29.0,
+     2.83
+    ],
+    "volume_cm3": 0.488,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 26.0
+   },
+   "snap_coupon_back": {
+    "bounds_mm": [
+     9.0,
+     29.0,
+     9.2
+    ],
+    "volume_cm3": 0.591,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 17.2
+   },
+   "knob_coupon_face": {
+    "bounds_mm": [
+     46.0,
+     46.0,
+     5.6
+    ],
+    "volume_cm3": 2.905,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 0.0
+   },
+   "knob_coupon_back": {
+    "bounds_mm": [
+     20.0,
+     30.0,
+     8.2
+    ],
+    "volume_cm3": 1.889,
+    "watertight": true,
+    "down_facing_over_45deg_mm2": 0.0
+   }
+  },
+  "manufacturing": {
+   "material": "PLA only",
+   "no_added_hardware": true,
+   "edge_max_overhang_deg": 45,
+   "spring_bridge_span_mm": 12,
+   "closure_catch_bridge_mm": 4,
+   "USB_throat_bridge_mm": 14,
+   "note": "Down-facing area over 45 deg on the shell is horizontal roofs of slots, windows and the counterbores, printed as short bridges (<=15 mm). No slicer support is needed by design; confirm in the slicer."
+  },
+  "status": "PASS: closure release/engagement, retention, capture, shell lift, print meshes and PLA strain"
+ },
+ "overall_status": "ENCLOSURE PASS (final landscape): 4 printed parts, 86.3 cm3 / 107 g PLA; UNVERIFIED physical fit, motherboard mating surfaces, knob height (KNOB_MODE=round), mic inlet, print time on hardware"
+}

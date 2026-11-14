@@ -1,0 +1,1046 @@
+name: firmware
+board: 14port
+# Meebo firmware. The brain contract is ../PROTOCOL.md. The transport (WiFi
+# WebSocket + serial framing) and the audio queues live in ./meebo, a PlatformIO
+# library pulled in by path; the module behaviour is below.
+modules_path: ./modules   # rotary_encoder: the bundled one plus setRingPixels()
+libraries:
+  - links2004/WebSockets@2.6.1
+  - bblanchon/ArduinoJson@7.2.1
+  - symlink://../meebo
+modules:
+  # Landscape box. From the left: keyL, keyR, the screen, the mic.
+  - {id: button, instance: keyL, port: 1}
+  - {id: button, instance: keyR, port: 2}
+  - {id: st7735_tft, instance: tft, ports: [3, 4]}
+  - {id: microphone, instance: mic, ports: [5, 6]}
+  - {id: neopixel, instance: grid, port: 7}
+  # port 8: USB-C power, no firmware
+  - {id: speaker, instance: spk, ports: [9, 10]}
+  - {id: aht20, instance: th, port: 11}
+  - {id: rotary_encoder, instance: knob, ports: [13, 14]}
+code:
+  globals: |
+    #include <ArduinoJson.h>
+    #include <Preferences.h>
+    #include <esp_heap_caps.h>
+    #include "meebo_psram.h"
+    #include "meebo_audio.h"
+    #include "meebo_link.h"
+
+    static const char* FW_VERSION = "0.3.6-link";
+
+    // ---- tuning ---------------------------------------------------------------
+    // Screen rotation. 3 = landscape 160x80, what the module's begin() sets. The
+    // box is used in landscape. Everything below lays out from tft.width() /
+    // tft.height(), so 1 (landscape, upside down) also works if the case flips it.
+    static const uint8_t SCREEN_ROTATION = 3;
+    static const uint32_t FRAME_MS = 40;                 // screen, grid and key lights, 25 fps max
+    static const int STRIP_H = 20;                       // soft-key label strip at the bottom (size-2 text)
+    // Knob. The encoder counts up when turned left (the module's ring map runs
+    // counter-clockwise), so values use -delta: turning right adds.
+    static const int KNOB_DIR = -1;
+    // The knob only counts clicks, so the box learns three things once (triple-press
+    // the knob in idle) and keeps them in NVS "meebo_ui":
+    //   ring_top  which ring LED is at the top of the box (the keys move a light there,
+    //             with the knob's line pointing up),
+    //   knob_det  clicks per full turn (counted while you turn the knob once round;
+    //             the library says 15, its own description 18),
+    //   line_clk  where the line points, in clicks clockwise from the top, saved
+    //             RING_SAVE_MS after the knob stops, so the next power-on starts there.
+    // Turning the knob while the box is off still needs a new alignment.
+    static const int KNOB_DETENTS_DEFAULT = 15;
+    static const uint32_t RING_SAVE_MS = 2000;
+
+    static const size_t PLAYBACK_BUFFER_MS = 1500;       // protocol: at least 1 s
+    static const size_t MIC_BUFFER_MS = 500;
+    static const uint32_t MIC_TAIL_MS = 300;             // no uplink this long after the speaker
+    static const uint32_t KEY_MIC_GATE_MS = 200;         // no uplink while a key is held and this long after
+    static const size_t SERIAL_TX_BUFFER = 8192;         // a meebo_audio line is ~2.2 kB
+
+    static const uint32_t TH_PERIOD_MS = 30000;
+    static const uint32_t LEVEL_PERIOD_MS = 1000;
+    static const uint32_t HEARTBEAT_PERIOD_MS = 30000;
+
+    static const uint32_t LOCAL_TOAST_MS = 1500;
+
+    // Soft keys. The buttons' own cap (51 = 20%) scales everything on top of this.
+    static const float KEY_LEVEL = 0.45f;                // steady light, share of the cap
+    static const float KEY_BREATHE_MIN = 0.06f;          // RESUME breathes between this and KEY_LEVEL
+    static const uint32_t KEY_BREATHE_MS = 3000;
+    static const uint32_t KEY_FLASH_MS = 120;            // full cap for this long after a press
+    static const uint32_t KEY_LOCKOUT_MS = 150;          // the buttons have no software debounce
+    static const uint32_t GRID_FLASH_MS = 150;
+    static const uint32_t GRID_ADD_FLASH_MS = 400;       // a person added: their LED, longer
+
+    // Setup (device-owned until the knob press sends setup_start).
+    static const int PEOPLE_MIN = 1, PEOPLE_MAX = 20, PEOPLE_DEFAULT = 2;
+    static const int LENGTH_STEP = 5;                    // minutes per knob detent
+    static const int LENGTH_MIN = 5, LENGTH_MAX = 120, LENGTH_DEFAULT = 30;
+    static const uint32_t SETUP_TIMEOUT_MS = 60000;      // no input for this long: back to idle
+
+    // ---- state ----------------------------------------------------------------
+    enum class Mode { Idle, Setup, Meeting, Paused, Rating };
+    enum class GridMode { Off, Solid, Pulse, Bar };
+
+    struct Rgb { uint8_t r, g, b; };
+
+    static constexpr uint16_t rgb565(Rgb c) {
+      return ((c.r & 0xF8) << 8) | ((c.g & 0xFC) << 3) | (c.b >> 3);
+    }
+
+    static constexpr Rgb MUTED_RGB = {168, 0, 248};
+    static constexpr uint16_t MUTED_PURPLE = rgb565(MUTED_RGB);   // 0xA81F
+    static constexpr Rgb KEY_GREEN = {34, 197, 94};
+    static constexpr Rgb KEY_RED = {239, 68, 68};
+    static constexpr Rgb KEY_WHITE = {255, 255, 255};
+    static constexpr Rgb KEY_AMBER = {245, 158, 11};
+    static constexpr Rgb KEY_GREY = {156, 163, 175};
+    static constexpr Rgb SETUP_BLUE = {56, 189, 248};
+    static constexpr Rgb SCREEN_ACCENT = {229, 72, 77};   // Meebo red, as the dashboard's --accent
+
+    static meebo::MicUplink micUp;
+    static meebo::Playback playback;
+    static meebo::Link brainLink;
+
+    static Mode mode = Mode::Idle;
+    static bool muted = false;
+    static bool thOk = false;
+    static int rating = 3;
+    static String ratingPrompt = "RATE IT";
+
+    static int people = PEOPLE_DEFAULT;
+    static int lengthMin = LENGTH_DEFAULT;
+    static float ringTop = 0;            // physical ring position (0-12, CCW from the module's 12) of the box's top LED
+    static int knobDetents = KNOB_DETENTS_DEFAULT;
+    static int32_t posTop = 0;           // encoder count at which the line points up
+    static int alignStep = 0;            // idle sub-state: 0 off, 1 light to the top, 2 one full turn
+    static int32_t alignTurnFrom = 0;
+    static int32_t lastKnobPosForAlign = 0;   // redraw the live click count
+
+    // Clicks the line is away from the top (the encoder and the ring both count CCW).
+    static int lineClicks(int32_t pos) {
+      return (int)(((pos - posTop) % knobDetents + knobDetents) % knobDetents);
+    }
+    static float linePhys(int32_t pos) {
+      return fmodf(ringTop + lineClicks(pos) * 12.0f / knobDetents, 12.0f);
+    }
+    static int setupStep = 0;            // setup has two screens: 0 = people, 1 = minutes
+    static bool lengthTouched = false;   // the knob was turned: a later setup message keeps its hands off
+    static String setupTitle;            // the calendar event the brain says this is, or empty
+    static uint32_t setupTouchedAt = 0;
+
+    // Meeting clock, kept on the box so "time left" ticks even when the brain or
+    // WiFi drops. Started by setup_start, corrected by the brain's remaining_s,
+    // frozen while paused (the box owns pause).
+    static bool quitPending = false;     // QUIT pressed; cleared when the brain leaves the meeting
+    static bool timerOn = false;
+    static uint32_t timerDeadline = 0;   // millis() at the scheduled end
+    static int32_t timerPausedLeft = 0;  // ms left when the pause began
+
+    static int32_t timerLeftMs(uint32_t now) {
+      return mode == Mode::Paused ? timerPausedLeft : (int32_t)(timerDeadline - now);
+    }
+
+    static String timerText(uint32_t now) {
+      int32_t ms = timerLeftMs(now);
+      int32_t s = ms >= 0 ? (ms + 999) / 1000 : -ms / 1000;
+      char buf[16];
+      snprintf(buf, sizeof(buf), ms >= 0 ? "%ld:%02ld left" : "+%ld:%02ld over", (long)(s / 60), (long)(s % 60));
+      return String(buf);
+    }
+
+    static bool uiSet = false;
+    static String uiTitle, uiLine;
+    static uint16_t uiColor = 0xFFFF;
+    static int uiScore = -1;             // the brain's live on-topic score (0-100), -1 = none
+
+    static String toastText;
+    static Rgb toastRgb = {255, 255, 255};
+    static uint32_t toastUntil = 0;
+
+    static GridMode gridMode = GridMode::Off;
+    static Rgb gridRgb = {0, 0, 0};
+    static float gridValue = 0;
+    static Rgb gridFlashRgb = {0, 0, 0};
+    static uint32_t gridFlashUntil = 0;
+    static int gridFlashDot = -1;        // >= 0: flash only this bar LED, else the whole grid
+
+    static uint32_t keyFlashUntil[2] = {0, 0};
+    static uint32_t keyActiveAt = 0;
+
+    static uint32_t toneUntil = 0;
+    static bool screenDirty = true;
+
+    // ---- helpers --------------------------------------------------------------
+    static Rgb parseColor(const char* hex, Rgb fallback) {
+      if (!hex || hex[0] != '#' || strlen(hex) != 7) return fallback;
+      uint32_t v = strtoul(hex + 1, nullptr, 16);
+      return {(uint8_t)(v >> 16), (uint8_t)(v >> 8), (uint8_t)v};
+    }
+
+    // The built-in font is ASCII. Map the usual typographic characters, and
+    // anything else outside ASCII to '?'.
+    static String asciiText(const char* s) {
+      String out;
+      while (s && *s) {
+        uint8_t c = *s;
+        if (c < 0x80) { out += (char)c; s++; continue; }
+        if (!strncmp(s, "…", 3)) { out += "..."; s += 3; continue; }
+        if (!strncmp(s, "·", 2)) { out += '-'; s += 2; continue; }
+        if (!strncmp(s, "°", 2)) { s += 2; continue; }   // 25.4°C -> 25.4C
+        if (!strncmp(s, "–", 3) || !strncmp(s, "—", 3) || !strncmp(s, "−", 3)) { out += '-'; s += 3; continue; }
+        if (!strncmp(s, "‘", 3) || !strncmp(s, "’", 3)) { out += '\''; s += 3; continue; }
+        if (!strncmp(s, "“", 3) || !strncmp(s, "”", 3)) { out += '"'; s += 3; continue; }
+        out += '?';
+        s++;
+        while ((*s & 0xC0) == 0x80) s++;   // skip the rest of this UTF-8 sequence
+      }
+      return out;
+    }
+
+    static void sendEvent(const char* key, const char* valueJson) {
+      char buf[512];  // heartbeat includes the playback counters
+      snprintf(buf, sizeof(buf), "{\"type\":\"event\",\"key\":\"%s\",\"value\":%s}", key, valueJson);
+      brainLink.sendJson(buf);
+    }
+
+    static void sendIntEvent(const char* key, int value) {
+      char v[12];
+      snprintf(v, sizeof(v), "%d", value);
+      sendEvent(key, v);
+    }
+
+    static void showToast(const String& text, Rgb color, uint32_t ms) {
+      toastText = text;
+      toastRgb = color;
+      toastUntil = millis() + ms;
+      screenDirty = true;
+    }
+
+    static void flashGrid(Rgb c, int dot = -1, bool bold = false) {
+      gridFlashRgb = c;
+      gridFlashDot = dot;
+      gridFlashUntil = millis() + (bold ? GRID_ADD_FLASH_MS : GRID_FLASH_MS);
+    }
+
+    // Total length of an RTTTL tune in ms, so PCM waits for the chime to finish.
+    static uint32_t rtttlDurationMs(const char* p) {
+      int d = 4, bpm = 63;
+      p = strchr(p, ':');
+      if (!p) return 0;
+      p++;
+      for (; *p && *p != ':'; p++) {
+        if (p[0] == 'd' && p[1] == '=') d = atoi(p + 2);
+        if (p[0] == 'b' && p[1] == '=') bpm = atoi(p + 2);
+      }
+      if (!*p || d <= 0 || bpm <= 0) return 0;
+      float whole = 60000.0f / bpm * 4.0f;
+      uint32_t total = 0;
+      for (p++; *p;) {
+        while (*p == ' ' || *p == ',') p++;
+        if (!*p) break;
+        int len = 0;
+        while (isdigit((unsigned char)*p)) len = len * 10 + (*p++ - '0');
+        uint32_t ms = (uint32_t)(whole / (len ? len : d));
+        while (*p && *p != ',') { if (*p == '.') ms += ms / 2; p++; }
+        total += ms;
+      }
+      return total;
+    }
+
+    static bool listening() { return mode == Mode::Meeting || mode == Mode::Paused; }
+
+    // Paused holds the speaker queue (kept, not flushed) and stops the uplink.
+    static void setMode(Mode m) {
+      if (m == Mode::Rating && mode != Mode::Rating) rating = 3;
+      if (mode == Mode::Paused && m != Mode::Paused) {
+        playback.setHeld(false);
+        if (m != Mode::Meeting) playback.flush();   // the meeting is over: drop what was held
+      }
+      if (m == Mode::Paused) playback.setHeld(true);
+      if (m != Mode::Idle) alignStep = 0;
+      if (m == Mode::Paused && mode == Mode::Meeting) timerPausedLeft = (int32_t)(timerDeadline - millis());
+      if (m == Mode::Meeting && mode == Mode::Paused) timerDeadline = millis() + timerPausedLeft;
+      if (m == Mode::Idle || m == Mode::Rating || m == Mode::Setup) { timerOn = false; quitPending = false; }
+      if (m == Mode::Setup && mode != Mode::Setup) {
+        people = PEOPLE_DEFAULT;
+        lengthMin = LENGTH_DEFAULT;
+        lengthTouched = false;
+        setupStep = 0;
+        setupTitle = "";
+        setupTouchedAt = millis();
+      }
+      mode = m;
+      brainLink.setPaused(m == Mode::Paused);
+      screenDirty = true;
+    }
+
+    // ---- soft keys --------------------------------------------------------------
+    // What each key does right now. label == nullptr: the key is dark, no chip.
+    struct SoftKey { const char* label; Rgb color; bool breathe; };
+
+    static SoftKey softKey(bool left) {
+      if (alignStep == 1) return left ? SoftKey{"<", KEY_WHITE, false} : SoftKey{">", KEY_WHITE, false};
+      if (alignStep == 2) return {nullptr, {0, 0, 0}, false};
+      switch (mode) {
+        case Mode::Idle:
+          return left ? SoftKey{"START", KEY_GREEN, false} : SoftKey{nullptr, {0, 0, 0}, false};
+        case Mode::Setup:
+          if (setupStep == 0) return left ? SoftKey{"QUIT", KEY_RED, false} : SoftKey{"NEXT", KEY_GREEN, false};
+          return left ? SoftKey{"BACK", KEY_GREY, false} : SoftKey{"START", KEY_GREEN, false};
+        case Mode::Meeting:
+        case Mode::Paused:
+          // Paused, nothing streams, so the left key can end the meeting instead of muting.
+          if (left && mode == Mode::Paused) return SoftKey{"QUIT", KEY_RED, false};
+          if (left) return muted ? SoftKey{"UNMUTE", MUTED_RGB, false} : SoftKey{"MUTE", KEY_WHITE, false};
+          return mode == Mode::Meeting ? SoftKey{"PAUSE", KEY_AMBER, false} : SoftKey{"RESUME", KEY_GREEN, true};
+        case Mode::Rating:
+          // Not everyone knows the knob presses: the left key submits the score too.
+          return left ? SoftKey{"SUBMIT", KEY_GREEN, false} : SoftKey{"SKIP", KEY_GREY, false};
+      }
+      return {nullptr, {0, 0, 0}, false};
+    }
+
+    static void renderKeyLight(ButtonModule& key, int idx, uint32_t now) {
+      static uint32_t last[2] = {0xFFFFFFFF, 0xFFFFFFFF};
+      SoftKey k = softKey(idx == 0);
+      float level = 0;
+      if (k.label) {
+        if ((int32_t)(now - keyFlashUntil[idx]) < 0) level = 1.0f;
+        else if (k.breathe)
+          level = KEY_BREATHE_MIN + (KEY_LEVEL - KEY_BREATHE_MIN) *
+                  (0.5f - 0.5f * cosf(2.0f * PI * (now % KEY_BREATHE_MS) / KEY_BREATHE_MS));
+        else level = KEY_LEVEL;
+      }
+      uint8_t r = k.color.r * level, g = k.color.g * level, b = k.color.b * level;
+      uint32_t packed = ((uint32_t)r << 16) | ((uint32_t)g << 8) | b;
+      if (packed == last[idx]) return;   // each write is a NeoPixel show()
+      last[idx] = packed;
+      if (packed) key.setColor(r, g, b);
+      else key.off();
+    }
+
+    static void toggleMute() {
+      muted = !muted;
+      brainLink.setMuted(muted);
+      sendEvent("muted", muted ? "true" : "false");
+      screenDirty = true;
+    }
+
+    static void changePeople(int by, uint32_t now) {
+      int before = people;
+      people = constrain(people + by, PEOPLE_MIN, PEOPLE_MAX);
+      setupTouchedAt = now;
+      // Flash the LED that came or went (bar order, one per person). Past 9 people
+      // there is no LED for it, so the whole grid flashes.
+      int dot = (people > before ? people : before) - 1;
+      bool added = by > 0 && dot < 9;   // a new person's own LED: pure green, longer
+      flashGrid(added ? Rgb{0, 255, 0} : by > 0 ? KEY_GREEN : KEY_RED, dot < 9 ? dot : -1, added);
+      if (people != before) sendIntEvent("setup_people", people);
+      screenDirty = true;
+    }
+
+    // Minutes on the grid: one LED per started 10 minutes (0-9 min = 1 LED, 10-19 = 2, ...).
+    static int lengthDots(int minutes) { return minutes / 10 + 1; }
+
+    // Setup's forward step: people -> minutes, minutes -> the meeting starts.
+    static void setupNext(uint32_t now) {
+      setupTouchedAt = now;
+      if (setupStep == 0) {
+        setupStep = 1;
+        screenDirty = true;
+        return;
+      }
+      char v[40];
+      snprintf(v, sizeof(v), "{\"people\":%d,\"minutes\":%d}", people, lengthMin);
+      sendEvent("setup_start", v);
+      setMode(Mode::Meeting);   // the brain confirms with mode=meeting
+      timerOn = true;
+      timerDeadline = now + (uint32_t)lengthMin * 60000UL;
+      uiTitle = "MEETING";      // until the brain says ON TRACK / DRIFTING
+      uiColor = rgb565(KEY_GREEN);
+      uiSet = true;
+      showToast("STARTING", KEY_GREEN, LOCAL_TOAST_MS);
+    }
+
+    static void cancelSetup(const char* why) {
+      char v[24];
+      snprintf(v, sizeof(v), "\"%s\"", why);
+      sendEvent("setup_cancel", v);
+      setMode(Mode::Idle);
+    }
+
+    static void onKey(bool left, uint32_t now) {
+      if (!softKey(left).label) return;   // a dark key does nothing
+      if (alignStep == 1) {
+        // The ring's index runs counter-clockwise: "<" (counter-clockwise) is +1.
+        ringTop = fmodf(ringTop + (left ? 1.0f : -1.0f) + 12.0f, 12.0f);
+        keyFlashUntil[left ? 0 : 1] = now + KEY_FLASH_MS;
+        return;
+      }
+      switch (mode) {
+        case Mode::Idle:
+          setMode(Mode::Setup);
+          sendIntEvent("setup_people", people);
+          sendIntEvent("setup_length", lengthMin);
+          break;
+        case Mode::Setup:
+          if (setupStep == 0 && left) {
+            cancelSetup("key");   // QUIT
+            showToast("CANCELLED", KEY_GREY, LOCAL_TOAST_MS);
+          } else if (setupStep == 0) {
+            setupNext(now);   // NEXT
+          } else if (left) {
+            setupStep = 0;   // BACK to the headcount
+            setupTouchedAt = now;
+            screenDirty = true;
+          } else {
+            setupNext(now);   // START
+          }
+          break;
+        case Mode::Meeting:
+        case Mode::Paused:
+          if (left && mode == Mode::Paused) {
+            playback.flush();
+            spk.stop();
+            sendEvent("meeting_end", "1");   // idempotent: retries can never start a meeting
+            quitPending = true;            // resent on reconnect until the brain leaves the meeting
+            showToast("ENDING", KEY_RED, LOCAL_TOAST_MS);
+          } else if (left) {
+            toggleMute();   // the privacy key: local, works with no brain at all
+          } else if (mode == Mode::Meeting) {
+            setMode(Mode::Paused);
+            sendEvent("paused", "true");
+            showToast("PAUSED", KEY_AMBER, LOCAL_TOAST_MS);
+          } else {
+            setMode(Mode::Meeting);
+            sendEvent("paused", "false");
+            showToast("RESUMED", KEY_GREEN, LOCAL_TOAST_MS);
+          }
+          break;
+        case Mode::Rating:
+          if (left) {
+            sendIntEvent("rating", rating);   // SUBMIT, same as a knob press
+            showToast("Submitted", {34, 197, 94}, LOCAL_TOAST_MS);
+          } else {
+            sendEvent("rating_skip", "1");
+            setMode(Mode::Idle);
+            showToast("SKIPPED", KEY_GREY, LOCAL_TOAST_MS);
+          }
+          break;
+      }
+      keyFlashUntil[left ? 0 : 1] = now + KEY_FLASH_MS;   // flash in the key's new colour
+    }
+
+    // ---- audio glue -------------------------------------------------------------
+    static void onMic(const int16_t* samples, int count, void*) {
+      micUp.onSamples(samples, count);   // capture task, core 0: copy and return
+    }
+
+    static void speakerWrite(const int16_t* samples, int count) {
+      spk.writeSamples(samples, count);  // playback task: blocks on i2s_write
+    }
+
+    static bool queuePcmBase64(const String& b64) {
+      static uint8_t pcm[2400];          // a 3000-char chunk decodes to 2250 bytes
+      int n = meebo::base64Decode(b64.c_str(), b64.length(), pcm, sizeof(pcm));
+      return n > 0 && playback.push(pcm, n);
+    }
+
+    // ---- brain -> device ------------------------------------------------------
+    static void handleBrainJson(const char* json) {
+      JsonDocument doc;
+      if (deserializeJson(doc, json) != DeserializationError::Ok) return;
+      const char* type = doc["type"] | "";
+
+      if (!strcmp(type, "ui")) {
+        uiTitle = asciiText(doc["title"] | "");
+        uiLine = asciiText(doc["line"] | "");
+        uiScore = doc["score"].is<int>() ? constrain(doc["score"].as<int>(), 0, 100) : -1;
+        uiColor = rgb565(parseColor(doc["color"] | "", {255, 255, 255}));
+        uiSet = true;
+        if (doc["remaining_s"].is<int>() && (mode == Mode::Meeting || mode == Mode::Paused)) {
+          int32_t ms = doc["remaining_s"].as<int32_t>() * 1000;   // the brain's clock wins
+          timerOn = true;
+          if (mode == Mode::Paused) timerPausedLeft = ms;
+          else timerDeadline = millis() + ms;
+        }
+        screenDirty = true;   // shown in idle, meeting and rating; kept for later otherwise
+      } else if (!strcmp(type, "toast")) {
+        showToast(asciiText(doc["text"] | ""), parseColor(doc["color"] | "", {255, 255, 255}), doc["ms"] | 2000);
+      } else if (!strcmp(type, "grid")) {
+        const char* m = doc["mode"] | "off";
+        gridMode = !strcmp(m, "solid") ? GridMode::Solid
+                 : !strcmp(m, "pulse") ? GridMode::Pulse
+                 : !strcmp(m, "bar")   ? GridMode::Bar : GridMode::Off;
+        gridRgb = parseColor(doc["color"] | "", gridRgb);
+        gridValue = constrain((float)(doc["value"] | 0.0f), 0.0f, 1.0f);
+      } else if (!strcmp(type, "mode")) {
+        const char* m = doc["mode"] | "idle";
+        Mode want = !strcmp(m, "meeting") ? Mode::Meeting
+                  : !strcmp(m, "paused")  ? Mode::Paused
+                  : !strcmp(m, "rating")  ? Mode::Rating : Mode::Idle;
+        if (doc["people"].is<int>()) people = constrain(doc["people"].as<int>(), PEOPLE_MIN, PEOPLE_MAX);
+        // Setup belongs to the device: it ends with setup_start, setup_cancel or its timeout.
+        if (!(mode == Mode::Setup && want == Mode::Idle)) setMode(want);
+        screenDirty = true;
+      } else if (!strcmp(type, "setup")) {
+        // The calendar event that's on: its title, and the time left as the default length.
+        if (mode == Mode::Setup) {
+          setupTitle = asciiText(doc["title"] | "");
+          int m = doc["minutes"] | 0;
+          if (m > 0 && !lengthTouched) {
+            lengthMin = constrain((m + LENGTH_STEP / 2) / LENGTH_STEP * LENGTH_STEP, LENGTH_MIN, LENGTH_MAX);
+            sendIntEvent("setup_length", lengthMin);
+          }
+          screenDirty = true;
+        }
+      } else if (!strcmp(type, "rating")) {
+        String prompt = asciiText(doc["prompt"] | "RATE IT");
+        if (mode == Mode::Rating && prompt != ratingPrompt) rating = 3;   // next person starts fresh
+        ratingPrompt = prompt;
+        setMode(Mode::Rating);
+        screenDirty = true;
+      } else if (!strcmp(type, "tone")) {
+        const char* rtttl = doc["rtttl"] | "";
+        if (*rtttl && mode != Mode::Paused) {   // paused: the speaker is held
+          spk.playRTTTL(rtttl);
+          toneUntil = millis() + rtttlDurationMs(rtttl) + 50;
+          playback.holdUntil(toneUntil);
+        }
+      } else if (!strcmp(type, "volume")) {
+        spk.setVolume(constrain((float)(doc["value"] | 0.4f), 0.0f, 1.0f));
+      } else if (!strcmp(type, "stop_audio")) {
+        playback.flush();
+        spk.stop();
+        toneUntil = millis();
+        playback.holdUntil(0);
+      }
+    }
+
+    // ---- screen ---------------------------------------------------------------
+    static const uint16_t GREY = 0x8410;
+
+    static int charW(uint8_t size) { return 6 * size; }
+    static int mainH() { return tft.height() - STRIP_H; }   // above the label strip
+
+    // Draws text one character at a time from x, skipping what falls off either
+    // edge: the canvas would otherwise wrap a long line onto the next row.
+    static void drawClipped(const String& s, int x, int y, uint8_t size, uint16_t color) {
+      int w = tft.width();
+      tft.setTextSize(size);
+      tft.setTextColor(color);
+      for (unsigned i = 0; i < s.length(); i++, x += charW(size)) {
+        if (x <= -charW(size)) continue;
+        if (x + charW(size) > w) break;
+        tft.setCursor(x, y);
+        tft.print(s[i]);
+      }
+    }
+
+    static int centeredX(const String& s, uint8_t size) {
+      return (tft.width() - (int)s.length() * charW(size)) / 2;
+    }
+
+    // Centred on cx.
+    static void drawAround(const String& s, int cx, int y, uint8_t size, uint16_t color) {
+      drawClipped(s, cx - (int)s.length() * charW(size) / 2, y, size, color);
+    }
+
+    // Centred if it fits, else a marquee. Returns true while it scrolls.
+    static bool drawLine(const String& s, int y, uint8_t size, uint16_t color, uint32_t now) {
+      int textW = s.length() * charW(size);
+      if (textW <= tft.width() - 4) {
+        drawClipped(s, centeredX(s, size), y, size, color);
+        return false;
+      }
+      int span = textW + 24;
+      int offset = (now / 30) % span;
+      drawClipped(s, 2 - offset, y, size, color);
+      drawClipped(s, 2 - offset + span, y, size, color);
+      return true;
+    }
+
+    // Largest of sizes 3..2 that fits, else size 2 scrolling. Returns true while it scrolls.
+    static bool drawTitle(const String& s, int y, uint16_t color, uint32_t now) {
+      for (uint8_t size = 3; size >= 2; size--) {
+        if ((int)s.length() * charW(size) <= tft.width() - 4) {
+          drawClipped(s, centeredX(s, size), y + (3 - size) * 4, size, color);
+          return false;
+        }
+      }
+      return drawLine(s, y + 4, 2, color, now);
+    }
+
+    static void drawStatusDot() {
+      uint16_t c = brainLink.wsUp() ? 0x07E0 : (!strcmp(brainLink.status(), "serial") ? 0x041F : 0x4208);
+      tft.fillCircle(tft.width() - 4, 3, 2, c);
+    }
+
+    // The label strip: left chip = keyL, right chip = keyR, text in the colour the
+    // key is lit in. A dark key gets no chip.
+    static void drawChip(int x, int w, const SoftKey& k) {
+      if (!k.label) return;
+      int y = tft.height() - STRIP_H + 1;
+      uint16_t c = rgb565(k.color);
+      tft.drawRoundRect(x, y, w, STRIP_H - 2, 4, c);
+      drawAround(String(k.label), x + w / 2, y + (STRIP_H - 2 - 16) / 2, 2, c);
+    }
+
+    static void drawStrip() {
+      int w = tft.width(), half = (w - 6) / 2;
+      drawChip(2, half, softKey(true));
+      drawChip(w - 2 - half, half, softKey(false));
+    }
+
+    static bool drawSetup(uint32_t now) {
+      // 60 px above the strip: question 0-16, value 20-44, what the knob press does 44-60.
+      bool animating;
+      if (setupStep == 0) {
+        animating = drawLine("WHO'S HERE?", 0, 2, ATECH_FG, now);
+        drawLine(String(people) + (people == 1 ? " PERSON" : " PPL"), 20, 3, ATECH_FG, now);
+        drawLine("TURN TO SET", 44, 2, GREY, now);
+      } else {
+        animating = drawLine(setupTitle.length() ? setupTitle : String("HOW LONG?"), 0, 2, ATECH_FG, now);
+        drawLine(String(lengthMin) + " MIN", 20, 3, rgb565(SCREEN_ACCENT), now);
+        drawLine("TURN TO SET", 44, 2, GREY, now);
+      }
+      return animating;
+    }
+
+    // One frame. Returns true while something on it animates.
+    static bool drawScreen(uint32_t now) {
+      int w = tft.width(), h = mainH();
+      int titleY = 4;          // size 3 (24 px), or size 2 a little lower
+      int lineY = h - 18;      // size 2 (16 px)
+      bool animating = false;
+      tft.clear();
+
+      if (alignStep == 1) {
+        drawTitle("ALIGN 1/2", titleY, ATECH_FG, now);
+        drawLine("LINE UP, < >", lineY, 2, GREY, now);
+      } else if (alignStep == 2) {
+        drawTitle(String(abs((int)(knob.getPosition() - alignTurnFrom))) + " CLICKS", titleY, ATECH_FG, now);
+        drawLine("1 TURN, PRESS", lineY, 2, GREY, now);
+      } else if (mode == Mode::Paused) {
+        // Paused wins over muted; the frozen timer underneath, if one runs.
+        drawTitle("PAUSED", titleY, rgb565(KEY_AMBER), now);
+        if (timerOn) animating |= drawLine(timerText(now), lineY, 2, ATECH_FG, now);
+      } else if (listening() && muted) {
+        drawTitle("MUTED", titleY, MUTED_PURPLE, now);
+        // The timer keeps showing while muted; "mic off" without one.
+        animating |= drawLine(timerOn ? timerText(now) : String("mic off"), lineY, 2, timerOn ? ATECH_FG : GREY, now);
+      } else if (mode == Mode::Setup) {
+        animating |= drawSetup(now);
+      } else if (mode == Mode::Rating) {
+        animating |= drawLine(ratingPrompt, 0, 2, ATECH_FG, now);
+        String n = String(rating);
+        int size = 4;
+        int y = 18;
+        drawClipped(n, (w - charW(size) - 2 * charW(2)) / 2, y, size, 0xFFE0);
+        drawClipped("/5", (w - charW(size) - 2 * charW(2)) / 2 + charW(size), y + 8 * size - 16, 2, GREY);
+        int dot = 6, gap = (w - 5 * dot) / 6;
+        for (int i = 0; i < 5; i++) {
+          int x = gap + i * (dot + gap);
+          if (i < rating) tft.fillRect(x, h - 8, dot, 4, 0xFFE0);
+          else tft.drawRect(x, h - 8, dot, 4, GREY);
+        }
+      } else if (!uiSet) {
+        drawTitle("MEEBO", titleY, rgb565(SCREEN_ACCENT), now);
+        animating |= drawLine(brainLink.status(), lineY, 2, GREY, now);
+      } else {
+        animating |= drawTitle(uiTitle, titleY, uiColor, now);
+        bool clock = timerOn && mode == Mode::Meeting;
+        String line = clock ? timerText(now) : uiLine;
+        if (clock && uiScore >= 0) {
+          // "87%  12:04": the on-topic score beside the clock, which drops "left"/"over" to fit
+          line.replace(" left", "");
+          line.replace(" over", "");
+          line = String(uiScore) + "%  " + line;
+        }
+        animating |= drawLine(line, lineY, 2, ATECH_FG, now);
+      }
+      // Muted outside a meeting (nothing streams there, but say so for the next one),
+      // or under the PAUSED screen.
+      if (muted && (!listening() || mode == Mode::Paused)) drawClipped("M", 2, 2, 2, MUTED_PURPLE);
+
+      if ((int32_t)(now - toastUntil) < 0 && toastText.length()) {
+        uint8_t size = 2;   // long toasts are clipped; keep them to 12 characters
+        int boxH = 8 * size + 12;
+        int y = (h - boxH) / 2;
+        Rgb c = toastRgb;
+        uint16_t ink = (c.r * 3 + c.g * 6 + c.b) > 1280 ? 0x0000 : 0xFFFF;
+        tft.fillRoundRect(4, y, w - 8, boxH, 6, rgb565(c));
+        drawClipped(toastText, max(2, centeredX(toastText, size)), y + 6, size, ink);
+      }
+
+      drawStrip();
+      drawStatusDot();
+      tft.display();
+      return animating;
+    }
+
+    // ---- light grid and knob ring -------------------------------------------
+    static void renderGrid(uint32_t now) {
+      static uint32_t last[9];
+      static bool first = true;
+      uint32_t px[9];
+      Rgb c = gridRgb;
+      float k = 1.0f;
+      GridMode m = gridMode;
+      float value = gridValue;
+      if (listening() && muted) {
+        c = {90, 0, 140};   // dim purple; the module's 20% cap applies on top
+        m = GridMode::Solid;
+      } else if ((int32_t)(now - gridFlashUntil) < 0 && gridFlashDot < 0) {
+        c = gridFlashRgb;   // setup +1 / -1 past 9 people
+        m = GridMode::Solid;
+      } else if (mode == Mode::Setup) {
+        c = SETUP_BLUE;     // one LED per person, or per started 10 minutes, up to 9
+        m = GridMode::Bar;
+        value = min(setupStep == 0 ? people : lengthDots(lengthMin), 9) / 9.0f;
+      } else if (mode == Mode::Paused) {
+        c = KEY_AMBER;
+        m = GridMode::Solid;
+        k = 0.3f;
+      } else if (m == GridMode::Pulse) {
+        k = 0.15f + 0.85f * (0.5f - 0.5f * cosf(2.0f * PI * (now % 1000) / 1000.0f));
+      }
+      int lit = m == GridMode::Off ? 0 : m == GridMode::Bar ? (int)lroundf(value * 9) : 9;
+      for (int i = 0; i < 9; i++) px[i] = 0;
+      // Bar: bottom row first (row 2 is the bottom), left to right.
+      for (int n = 0; n < lit; n++) {
+        int row = 2 - n / 3, col = n % 3;
+        px[row * 3 + col] = ((uint32_t)(c.r * k) << 16) | ((uint32_t)(c.g * k) << 8) | (uint32_t)(c.b * k);
+      }
+      if ((int32_t)(now - gridFlashUntil) < 0 && gridFlashDot >= 0 && !(listening() && muted)) {
+        Rgb f = gridFlashRgb;   // setup +1 / -1: just that person's LED
+        px[(2 - gridFlashDot / 3) * 3 + gridFlashDot % 3] = ((uint32_t)f.r << 16) | ((uint32_t)f.g << 8) | (uint32_t)f.b;
+      }
+      if (!first && !memcmp(px, last, sizeof(px))) return;
+      first = false;
+      memcpy(last, px, sizeof(px));
+      for (int i = 0; i < 9; i++) grid.setPixel(i, px[i] >> 16, (px[i] >> 8) & 0xFF, px[i] & 0xFF);
+      grid.show();
+    }
+
+    static void renderRing() {
+      // Aligning: one white light at the top. People step: a gauge. Setup step 2
+      // and rating: the lit LED sits under the line on the knob. Else (paused too) dark.
+      // knob.update() (module loop) does the drawing.
+      static const Rgb colors[5] = {{255, 40, 0}, {255, 120, 0}, {255, 220, 0}, {150, 255, 0}, {0, 255, 60}};
+      if (alignStep) {
+        knob.setRingColor(255, 255, 255);
+        knob.setRingPosition(ringTop);
+        return;
+      }
+      if (mode == Mode::Setup && setupStep == 0) {
+        // People gauge: fills clockwise from the top, PEOPLE_MAX = the whole ring. The
+        // whole fill is one colour: green up to 13 people, to yellow at 17, red at 20.
+        float t = (float)people;
+        Rgb c = t <= 13 ? Rgb{0, 255, 60}
+              : t <= 17 ? Rgb{(uint8_t)(255 * (t - 13) / 4), (uint8_t)(255 - 35 * (t - 13) / 4), (uint8_t)(60 - 60 * (t - 13) / 4)}
+                        : Rgb{255, (uint8_t)(220 - 200 * (t - 17) / 3), 0};
+        uint32_t px[12] = {0};
+        float fill = people * 12.0f / PEOPLE_MAX;
+        int top = (int)lroundf(ringTop) % 12;
+        for (int k = 0; k < 12; k++) {
+          float level = constrain(fill - k, 0.0f, 1.0f);
+          int p = ((top - k) % 12 + 12) % 12;   // clockwise = decreasing physical position
+          px[p] = ((uint32_t)(c.r * level) << 16) | ((uint32_t)(c.g * level) << 8) | (uint32_t)(c.b * level);
+        }
+        knob.setRingPixels(px);
+        return;
+      }
+      if (mode == Mode::Rating || mode == Mode::Setup) {
+        Rgb c = mode == Mode::Rating ? colors[rating - 1] : SETUP_BLUE;
+        knob.setRingColor(c.r, c.g, c.b);
+        knob.setRingPosition(linePhys(knob.getPosition()));
+      } else {
+        knob.setRingColor(0, 0, 0);
+        knob.setRingPosition(0);
+      }
+    }
+  setup: |
+    // A meebo_audio line is ~2.2 kB; the default 256-byte USB buffer would cut it.
+    Serial.setTxBufferSize(SERIAL_TX_BUFFER);
+
+    tft.setRotation(SCREEN_ROTATION);
+    knob.setAcceleration(false);
+    knob.setGestureTiming(350, 700);
+    knob.setRingBrightness(60);
+    {
+      Preferences prefs;
+      prefs.begin("meebo_ui", true);
+      knobDetents = constrain(prefs.getInt("knob_det", KNOB_DETENTS_DEFAULT), 8, 48);
+      ringTop = constrain(prefs.getFloat("ring_top", 0), 0.0f, 12.0f);
+      posTop = -constrain(prefs.getInt("line_clk", 0), 0, knobDetents - 1);   // the encoder starts at 0
+      prefs.end();
+    }
+    keyL.off();
+    keyR.off();
+    thOk = th.isConnected();
+
+    // The SDK profile disables Arduino's PSRAM wrapper. Initialise the chip's
+    // embedded 2 MB QSPI RAM through the same ESP-IDF APIs used by that wrapper.
+    // Only test unused RAM, before registering it or allocating audio queues.
+    meeboInitPsram();
+    bool micOk = micUp.begin(MIC_BUFFER_MS * meebo::BYTES_PER_MS);
+    bool playOk = playback.begin(PLAYBACK_BUFFER_MS * meebo::BYTES_PER_MS, speakerWrite);
+    mic.onAudio(onMic, nullptr);
+    brainLink.begin(FW_VERSION, &playback);
+    renderRing();
+
+    Serial.printf("{\"type\":\"event\",\"payload\":{\"event_type\":\"state\",\"key\":\"meebo_boot\",\"value\":"
+                  "{\"device\":\"%s\",\"fw\":\"%s\",\"heap_internal\":%u,\"heap_internal_largest\":%u,"
+                  "\"psram_size\":%u,\"psram_free\":%u,\"playback_bytes\":%u,\"mic_bytes\":%u,"
+                  "\"buffers_ok\":%s,\"wifi_configured\":%s,\"th\":%s,\"screen\":\"%dx%d\"}}}\n",
+                  brainLink.deviceId(), FW_VERSION,
+                  (unsigned)heap_caps_get_free_size(MALLOC_CAP_INTERNAL),
+                  (unsigned)heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL),
+                  (unsigned)heap_caps_get_total_size(MALLOC_CAP_SPIRAM), (unsigned)heap_caps_get_free_size(MALLOC_CAP_SPIRAM),
+                  (unsigned)playback.capacity(), (unsigned)micUp.capacity(),
+                  (micOk && playOk) ? "true" : "false",
+                  brainLink.wifiConfigured() ? "true" : "false",
+                  thOk ? "true" : "false", (int)tft.width(), (int)tft.height());
+    brainLink.sendHello(true);
+  loop: |
+    uint32_t now = millis();
+    brainLink.poll();
+
+    // ---- brain -> device over serial (relayed by bridge_serial.py) ----
+    if (atech_action == "meebo") {
+      brainLink.noteSerialPeer();
+      handleBrainJson(atech_value.c_str());
+      atechDone();
+    } else if (atech_action == "meebo_pcm") {
+      brainLink.noteSerialPeer();
+      if (!queuePcmBase64(atech_value)) atechFail("buffer full or bad base64");
+      atechDone();
+    } else if (atech_action == "meebo_wifi") {
+      const char* error = nullptr;
+      if (!brainLink.storeWifi(atech_value.c_str(), &error)) atechFail(error);
+      atechDone();
+      screenDirty = true;
+    } else if (atech_action == "meebo_hello") {
+      // Serial-only: lets a bridge started after boot learn the device id.
+      brainLink.noteSerialPeer();
+      brainLink.sendHello(true);
+      atechDone();
+    }
+
+    // ---- brain -> device over the WebSocket ----
+    static char msg[meebo::Link::MAX_TEXT + 1];
+    for (int i = 0; i < 4 && brainLink.nextMessage(msg, sizeof(msg)); i++) handleBrainJson(msg);
+
+    // ---- transport changes ----
+    static const char* lastStatus = "";
+    static bool wasWs = false;
+    if (strcmp(lastStatus, brainLink.status())) {
+      lastStatus = brainLink.status();
+      Serial.printf("{\"type\":\"event\",\"payload\":{\"event_type\":\"state\",\"key\":\"meebo_link\",\"value\":\"%s\"}}\n", lastStatus);
+      screenDirty = true;
+    }
+    if (wasWs && !brainLink.wsUp()) brainLink.sendHello(true);   // back on serial
+    // A QUIT pressed while the link was down never reached the brain: ask again once it's back.
+    static uint32_t quitRetryAt = 0;
+    if (quitPending && brainLink.wsUp() && now - quitRetryAt >= 500) {
+      quitRetryAt = now;
+      sendEvent("meeting_end", "1");
+    }
+    wasWs = brainLink.wsUp();
+
+    // ---- soft keys: the one wasPressed() call per key ----
+    // Mute is enforced here, never on the brain.
+    bool pressL = keyL.wasPressed(), pressR = keyR.wasPressed();
+    if (pressL || pressR || keyL.isPressed() || keyR.isPressed() || knob.isPressed()) keyActiveAt = now;
+    static uint32_t acceptedAt[2] = {0, 0};
+    if (pressL && now - acceptedAt[0] >= KEY_LOCKOUT_MS) { acceptedAt[0] = now; onKey(true, now); }
+    if (pressR && now - acceptedAt[1] >= KEY_LOCKOUT_MS) { acceptedAt[1] = now; onKey(false, now); }
+    if (mode == Mode::Setup && now - setupTouchedAt > SETUP_TIMEOUT_MS) cancelSetup("timeout");
+
+    // ---- knob: the one getGesture() call ----
+    static int32_t lastKnobPos = knob.getPosition();
+    int32_t knobPos = knob.getPosition();
+    int delta = KNOB_DIR * (int)(knobPos - lastKnobPos);   // > 0: turned right
+    lastKnobPos = knobPos;
+    if (delta && mode == Mode::Rating) {
+      rating = constrain(rating + delta, 1, 5);
+      screenDirty = true;
+    } else if (delta && mode == Mode::Setup && setupStep == 0) {
+      changePeople(delta, now);
+    } else if (delta && mode == Mode::Setup) {
+      int before = lengthMin;
+      lengthMin = constrain(lengthMin + delta * LENGTH_STEP, LENGTH_MIN, LENGTH_MAX);
+      lengthTouched = true;
+      setupTouchedAt = now;
+      if (lengthMin != before) sendIntEvent("setup_length", lengthMin);
+      // Crossing a 10-minute mark flashes the LED that came or went, as for people;
+      // with all 9 lit (80+ minutes) the whole grid flashes instead.
+      if (lengthDots(lengthMin) != lengthDots(before)) {
+        int dot = max(lengthDots(lengthMin), lengthDots(before)) - 1;
+        flashGrid(lengthMin > before ? KEY_GREEN : KEY_RED, dot < 9 ? dot : -1);
+      }
+      screenDirty = true;
+    } else if (delta && mode == Mode::Paused) {
+      int before = people;
+      people = constrain(people + delta, PEOPLE_MIN, PEOPLE_MAX);
+      if (people != before) sendIntEvent("setup_people", people);   // headcount fix
+      screenDirty = true;
+    }
+
+    AtechGesture g = knob.getGesture();
+    if (alignStep == 2 && knobPos != lastKnobPosForAlign) { lastKnobPosForAlign = knobPos; screenDirty = true; }
+    if (alignStep == 1 && g != GESTURE_NONE) {
+      alignStep = 2;               // the line points up and the light is under it
+      alignTurnFrom = knobPos;
+      screenDirty = true;
+    } else if (alignStep == 2 && g != GESTURE_NONE) {
+      int n = abs((int)(knobPos - alignTurnFrom));
+      if (n < 8 || n > 48) {
+        showToast("TURN ONCE", KEY_AMBER, LOCAL_TOAST_MS);   // back to the top and try again
+      } else {
+        knobDetents = n;
+        posTop = knobPos;          // one full turn later the line points up again
+        Preferences prefs;
+        prefs.begin("meebo_ui", false);
+        prefs.putFloat("ring_top", ringTop);
+        prefs.putInt("knob_det", knobDetents);
+        prefs.putInt("line_clk", 0);
+        prefs.end();
+        alignStep = 0;
+        showToast(String("SAVED ") + n, KEY_GREEN, LOCAL_TOAST_MS);
+      }
+    } else if (mode == Mode::Idle && g == GESTURE_TRIPLE_TAP) {
+      alignStep = 1;
+      screenDirty = true;
+    } else if (g == GESTURE_LONG_PRESS) {
+      if (mode == Mode::Setup) {
+        cancelSetup("knob");
+        showToast("CANCELLED", KEY_GREY, LOCAL_TOAST_MS);
+      } else {
+        if (listening()) {
+          playback.flush();
+          spk.stop();
+          setMode(Mode::Paused);
+          quitPending = true;
+          sendEvent("meeting_end", "1");
+        } else sendEvent("knob_long", "1");
+        showToast(listening() ? "ENDING" : mode == Mode::Idle ? "STARTING" : "OK", {255, 255, 255}, LOCAL_TOAST_MS);
+      }
+    } else if (g != GESTURE_NONE) {
+      if (mode == Mode::Rating) {
+        sendIntEvent("rating", rating);
+        showToast("Submitted", {34, 197, 94}, LOCAL_TOAST_MS);
+      } else if (mode == Mode::Setup) {
+        setupNext(now);   // NEXT on the people screen, START on the minutes screen
+      } else if (mode == Mode::Meeting && g == GESTURE_TAP) {
+        sendEvent("knob_tap", "1");
+        showToast("ACTION ITEM", {34, 197, 94}, LOCAL_TOAST_MS);
+      } else if (mode == Mode::Meeting && g == GESTURE_DOUBLE_TAP) {
+        sendEvent("knob_double", "1");
+        showToast("PARKED", {167, 139, 250}, LOCAL_TOAST_MS);
+      } else if (mode == Mode::Paused) {
+        showToast("HOLD TO END", {100, 116, 139}, LOCAL_TOAST_MS);
+      } else if (mode == Mode::Idle) {
+        showToast("HOLD = START", {100, 116, 139}, LOCAL_TOAST_MS);
+      }
+    }
+    // Remember where the line points once the knob rests, for the next power-on.
+    {
+      static int savedLine = lineClicks(0);   // what NVS holds; the encoder was 0 at boot
+      static uint32_t movedAt = 0;
+      static int32_t lastPos = 0;
+      if (knobPos != lastPos) { lastPos = knobPos; movedAt = now; }
+      int line = lineClicks(knobPos);
+      if (line != savedLine && !alignStep && now - movedAt > RING_SAVE_MS) {
+        Preferences prefs;
+        prefs.begin("meebo_ui", false);
+        prefs.putInt("line_clk", line);
+        prefs.end();
+        savedLine = line;
+      }
+    }
+    static int ringKey = -1;
+    int rk = alignStep * 100000000 + (int)lroundf(ringTop) * 5000000 + setupStep * 2500000 + people * 100000
+           + (int)mode * 10000 + rating * 1000 + lineClicks(knobPos);
+    if (ringKey != rk) { ringKey = rk; renderRing(); }
+
+    // ---- mic uplink: meeting only, never muted, paused, playing, MIC_TAIL_MS
+    // after the speaker or KEY_MIC_GATE_MS after a key ----
+    static uint32_t speakerQuietAt = 0;
+    if (playback.active() || spk.isPlaying() || (int32_t)(now - toneUntil) < 0) speakerQuietAt = now;
+    bool micOpen = mode == Mode::Meeting && !muted && now - speakerQuietAt >= MIC_TAIL_MS &&
+                   now - keyActiveAt >= KEY_MIC_GATE_MS;
+    micUp.setOpen(micOpen);
+    if (!micOpen) {
+      micUp.discard();
+    } else {
+      static int16_t frame[meebo::Link::WS_FRAME_SAMPLES];
+      for (int i = 0; i < 4 && micUp.readFrame(frame, brainLink.frameSamples()); i++) {
+        brainLink.sendAudio(frame, brainLink.frameSamples());
+      }
+    }
+
+    // ---- playback events ----
+    if (playback.takeStarted()) sendEvent("playback", "\"start\"");
+    if (playback.takeEnded()) sendEvent("playback", "\"end\"");
+    char finishedClip[40];
+    if (playback.takeClipDone(finishedClip, sizeof(finishedClip))) {
+      char done[44];
+      snprintf(done, sizeof(done), "\"%s\"", finishedClip);
+      sendEvent("clip_done", done);
+    }
+
+    // ---- periodic sensors ----
+    static EveryTimer levelTimer, thTimer, beatTimer;
+    char v[320];
+    if (levelTimer.ready(LEVEL_PERIOD_MS)) {
+      int rms, peak;
+      micUp.takeLevel(rms, peak);
+      snprintf(v, sizeof(v), "{\"rms\":%d,\"peak\":%d}", rms, peak);
+      sendEvent("level", v);
+    }
+    if (thTimer.ready(TH_PERIOD_MS) && thOk && th.readHumidity() > 0) {
+      snprintf(v, sizeof(v), "%.1f", th.readTemperature());
+      sendEvent("temp_c", v);
+      snprintf(v, sizeof(v), "%.1f", th.readHumidity());
+      sendEvent("rh", v);
+      // The ESP32's own die temperature: the brain uses it to take the board's heat
+      // out of temp_c (PROTOCOL.md, chip_c).
+      snprintf(v, sizeof(v), "%.1f", temperatureRead());
+      sendEvent("chip_c", v);
+    }
+    if (beatTimer.ready(HEARTBEAT_PERIOD_MS)) {
+      snprintf(v, sizeof(v), "{\"uptime_s\":%lu,\"rssi\":%d,\"heap\":%u,\"link\":{\"up\":%d,\"beat\":%lu,\"step\":%u,\"stack_free\":%lu,\"recoveries\":%lu},\"audio\":{\"queued\":%u,\"received\":%lu,\"written\":%lu,\"dropped\":%lu,\"underruns\":%lu}}",
+               (unsigned long)(now / 1000), brainLink.rssi(), (unsigned)ESP.getFreeHeap(),
+               brainLink.wsUpFlag(), (unsigned long)brainLink.taskBeat, (unsigned)brainLink.taskStep, (unsigned long)brainLink.taskStackFree, (unsigned long)brainLink.recoveries,
+               (unsigned)playback.queued(), (unsigned long)playback.receivedBytes(),
+               (unsigned long)playback.writtenBytes(), (unsigned long)playback.dropped(),
+               (unsigned long)playback.underruns());
+      sendEvent("heartbeat", v);
+    }
+
+    // ---- outputs ----
+    // The meeting clock redraws once a second on its own, brain or no brain.
+    static int32_t lastTimerSec = INT32_MIN;
+    if (timerOn && mode == Mode::Meeting) {
+      int32_t sec = timerLeftMs(now) / 1000;
+      if (sec != lastTimerSec) { lastTimerSec = sec; screenDirty = true; }
+    }
+    static uint32_t lastFrame = 0;
+    static bool animating = false;
+    static bool toastShown = false;
+    bool toastNow = (int32_t)(now - toastUntil) < 0;
+    if (toastNow != toastShown) { toastShown = toastNow; screenDirty = true; }
+    if (now - lastFrame >= FRAME_MS) {
+      lastFrame = now;
+      if (screenDirty || animating) {
+        screenDirty = false;
+        animating = drawScreen(now);
+      }
+      renderGrid(now);   // pushes to the LEDs only when a pixel changes
+      renderKeyLight(keyL, 0, now);
+      renderKeyLight(keyR, 1, now);
+    }

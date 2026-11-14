@@ -1,0 +1,47 @@
+{
+  "land_26_30": {
+    "sample_count": 77,
+    "roof_z_range_mm": [
+      15.500900017044993,
+      15.500900017044993
+    ],
+    "spring_contact_z_mm": 15.5009,
+    "spring_working_deflection_mm": 0.15
+  },
+  "land_34_90": {
+    "sample_count": 77,
+    "roof_z_range_mm": [
+      15.500900017044993,
+      15.500900017044993
+    ],
+    "spring_contact_z_mm": 15.5009,
+    "spring_working_deflection_mm": 0.15
+  },
+  "aht20_candidate_package": {
+    "material": "white",
+    "world_bounds_mm": [
+      [
+        28.250915465725775,
+        108.55919170557962,
+        12.599718124805902
+      ],
+      [
+        31.251556512747822,
+        111.55983275260166,
+        13.599535054396746
+      ]
+    ],
+    "identity": "Inferred from 3 x 3 x 1 mm package geometry, not a labelled part number; factory lid airflow unverified."
+  },
+  "button": {
+    "stl_cap_diameter_mm": 9.8,
+    "glb_cap_max_diameter_mm": 11,
+    "top_z_mm": 18.5,
+    "factory_rim_z_mm": 18,
+    "geometric_headroom_mm": 0.5,
+    "printed_stroke_mm": 0.5,
+    "free_gap_mm": 0.2,
+    "maximum_switch_displacement_mm": 0.3,
+    "switch_rated_travel": "Not specified by static CAD; physical actuation and force test required."
+  }
+}

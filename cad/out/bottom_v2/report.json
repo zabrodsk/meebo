@@ -1,0 +1,114 @@
+{
+ "drop_mm": 0.5,
+ "posts": [
+  {
+   "x": 10,
+   "y": 100,
+   "top_z": 7.96,
+   "height_above_skin": 5.96
+  },
+  {
+   "x": 10,
+   "y": 20,
+   "top_z": 7.96,
+   "height_above_skin": 5.96
+  },
+  {
+   "x": 30,
+   "y": 60,
+   "top_z": 8.0,
+   "height_above_skin": 6.0
+  },
+  {
+   "x": 50,
+   "y": 100,
+   "top_z": 7.96,
+   "height_above_skin": 5.96
+  },
+  {
+   "x": 55,
+   "y": 20,
+   "top_z": 7.892,
+   "height_above_skin": 5.892
+  },
+  {
+   "x": 72,
+   "y": 20,
+   "top_z": 8.073,
+   "height_above_skin": 6.073
+  }
+ ],
+ "lip": {
+  "top_z": 5.0,
+  "gap_to_wall_mm": 0.25,
+  "thickness_mm": 1.2,
+  "bump_grip_mm": 0.1
+ },
+ "replacement_stops": [
+  {
+   "module": "light",
+   "bbox": [
+    22.0,
+    38.0,
+    16.0,
+    120.15,
+    121.35,
+    1.2
+   ]
+  },
+  {
+   "module": "usb_c",
+   "bbox": [
+    20.5,
+    22.5,
+    2.0,
+    -1.6,
+    -0.4,
+    1.2
+   ]
+  },
+  {
+   "module": "usb_c",
+   "bbox": [
+    37.5,
+    39.5,
+    2.0,
+    -1.6,
+    -0.4,
+    1.2
+   ]
+  }
+ ],
+ "shell_overlap_mm3": 1.493,
+ "hardware_overlap_mm3": {
+  "motherboard": 0,
+  "knob": 0,
+  "speaker": 0.0,
+  "button_a": 0,
+  "button_b": 0,
+  "screen": 0,
+  "microphone": 0,
+  "light": 0,
+  "usb_c": 0,
+  "temp_humidity": 0
+ },
+ "lowered_overlap_mm3": {
+  "motherboard": 0,
+  "knob": 0,
+  "speaker": 0.0,
+  "button_a": 0,
+  "button_b": 0,
+  "screen": 0,
+  "microphone": 0,
+  "light": 0,
+  "usb_c": 0,
+  "temp_humidity": 0
+ },
+ "tallest_feature_z": 15.99,
+ "volume_cm3": 27.35,
+ "shims": [
+  "shim_0p5mm.stl",
+  "shim_1p0mm.stl",
+  "shim_1p5mm.stl"
+ ]
+}

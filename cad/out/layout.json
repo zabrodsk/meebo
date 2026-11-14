@@ -1,0 +1,728 @@
+{
+ "version": "final",
+ "orientation": "landscape; portrait top points left; landscape (X,Y) = (120 - y, x)",
+ "land_matrix": [
+  [
+   6.123233995736766e-17,
+   -1.0,
+   0.0,
+   120.0
+  ],
+  [
+   1.0,
+   6.123233995736766e-17,
+   0.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   1.0,
+   0.0
+  ],
+  [
+   0.0,
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "case_mm": [
+  114.0,
+  156.0,
+  22.099999999999998
+ ],
+ "case_landscape_mm": [
+  156.0,
+  114.0,
+  22.099999999999998
+ ],
+ "face_in_z_mm": 19.9,
+ "case_center_mm": [
+  45.0,
+  60.0
+ ],
+ "walls_mm": {
+  "face": 2.2,
+  "side": 2.0,
+  "back_skin": 2.0
+ },
+ "printed_parts": [
+  "front_shell",
+  "back_plate",
+  "key_cap_left",
+  "key_cap_right"
+ ],
+ "coupons": [
+  "snap_coupon_shell",
+  "snap_coupon_back",
+  "knob_coupon_face",
+  "knob_coupon_back"
+ ],
+ "snaps": [
+  {
+   "side": -1,
+   "y": -5.5,
+   "beam_direction_y": 1,
+   "length_mm": 20,
+   "effective_length_mm": 16,
+   "thickness_mm": 1.2,
+   "width_mm": 7.2,
+   "release_mm": 1.1,
+   "engagement_mm": 0.8,
+   "axial_play_mm": 0.2
+  },
+  {
+   "side": -1,
+   "y": 125.0,
+   "beam_direction_y": -1,
+   "length_mm": 20,
+   "effective_length_mm": 16,
+   "thickness_mm": 1.2,
+   "width_mm": 7.2,
+   "release_mm": 1.1,
+   "engagement_mm": 0.8,
+   "axial_play_mm": 0.2
+  },
+  {
+   "side": 1,
+   "y": -5.5,
+   "beam_direction_y": 1,
+   "length_mm": 20,
+   "effective_length_mm": 16,
+   "thickness_mm": 1.2,
+   "width_mm": 7.2,
+   "release_mm": 1.1,
+   "engagement_mm": 0.8,
+   "axial_play_mm": 0.2
+  },
+  {
+   "side": 1,
+   "y": 125.0,
+   "beam_direction_y": -1,
+   "length_mm": 20,
+   "effective_length_mm": 16,
+   "thickness_mm": 1.2,
+   "width_mm": 7.2,
+   "release_mm": 1.1,
+   "engagement_mm": 0.8,
+   "axial_play_mm": 0.2
+  }
+ ],
+ "retention": [
+  {
+   "module": "motherboard",
+   "x": 26,
+   "y": 30,
+   "roof_z_mm": 15.5009,
+   "gap_mm": 0.0,
+   "span_mm": 12.0,
+   "thickness_mm": 0.8,
+   "working_deflection_mm": 0.15,
+   "along_x": false,
+   "width_mm": 1.2,
+   "support_y_mm": [
+    24,
+    36
+   ]
+  },
+  {
+   "module": "motherboard",
+   "x": 34,
+   "y": 90,
+   "roof_z_mm": 15.5009,
+   "gap_mm": 0.0,
+   "span_mm": 12.0,
+   "thickness_mm": 0.8,
+   "working_deflection_mm": 0.15,
+   "along_x": false,
+   "width_mm": 1.2,
+   "support_y_mm": [
+    84,
+    96
+   ]
+  },
+  {
+   "module": "screen",
+   "x": 10.0,
+   "y": 77.0,
+   "roof_z_mm": 18.1,
+   "gap_mm": 0.4,
+   "span_mm": 12.0,
+   "thickness_mm": 0.8,
+   "working_deflection_mm": 0.15,
+   "along_x": true,
+   "width_mm": 1.2,
+   "support_y_mm": [
+    71.0,
+    83.0
+   ]
+  },
+  {
+   "module": "light",
+   "x": 30.0,
+   "y": 100.4,
+   "roof_z_mm": 18.0,
+   "gap_mm": 0.4,
+   "span_mm": 12.0,
+   "thickness_mm": 0.8,
+   "working_deflection_mm": 0.15,
+   "along_x": true,
+   "width_mm": 1.2,
+   "support_y_mm": [
+    94.4,
+    106.4
+   ]
+  },
+  {
+   "module": "temp_humidity",
+   "x": 41.6,
+   "y": 70.0,
+   "roof_z_mm": 18.0,
+   "gap_mm": 0.4,
+   "span_mm": 12.0,
+   "thickness_mm": 0.8,
+   "working_deflection_mm": 0.15,
+   "along_x": false,
+   "width_mm": 1.2,
+   "support_y_mm": [
+    64.0,
+    76.0
+   ]
+  }
+ ],
+ "rigid_capture": {
+  "microphone": "face 0.6 mm above the lid + -X stop",
+  "usb_c": "face 1.24 mm above + -Y stop",
+  "button_a": "key-cap stop feet 0.5 mm + -X stop",
+  "button_b": "key-cap stop feet 0.5 mm + -X stop",
+  "speaker": "41.2 opening walls, 0.6 mm (unplugs +X into the wall)",
+  "knob": "parts/knob.py"
+ },
+ "module_stops": [
+  {
+   "module": "screen",
+   "box": [
+    -1.3499997675000004,
+    58.00000071952999,
+    17.099321623326063,
+    1.2,
+    4,
+    2.800678376673936
+   ]
+  },
+  {
+   "module": "microphone",
+   "box": [
+    -1.35,
+    18.0,
+    18.300000190734863,
+    1.2,
+    4,
+    1.5999998092651353
+   ]
+  },
+  {
+   "module": "button_a",
+   "box": [
+    -1.35,
+    108.0,
+    17.5,
+    1.2,
+    4,
+    2.3999999999999986
+   ]
+  },
+  {
+   "module": "button_b",
+   "box": [
+    -1.35,
+    88.0,
+    17.5,
+    1.2,
+    4,
+    2.3999999999999986
+   ]
+  },
+  {
+   "module": "usb_c",
+   "box": [
+    20.5,
+    -1.60000045,
+    16.5,
+    2,
+    1.2,
+    3.3999999999999986
+   ]
+  },
+  {
+   "module": "light",
+   "box": [
+    26.0,
+    120.15,
+    16.5,
+    8.0,
+    1.2,
+    3.4099999999999984
+   ]
+  },
+  {
+   "module": "temp_humidity",
+   "box": [
+    60.4,
+    67.75,
+    16.5,
+    1.2,
+    4.0,
+    3.4099999999999984
+   ]
+  }
+ ],
+ "port_map": {
+  "button_a": [
+   1
+  ],
+  "button_b": [
+   2
+  ],
+  "screen": [
+   3,
+   4
+  ],
+  "microphone": [
+   5,
+   6
+  ],
+  "light": [
+   7
+  ],
+  "usb_c": [
+   8
+  ],
+  "speaker": [
+   9,
+   10
+  ],
+  "temp_humidity": [
+   11
+  ],
+  "knob": [
+   13,
+   14
+  ]
+ },
+ "ports": {
+  "1": [
+   0,
+   100
+  ],
+  "2": [
+   0,
+   80
+  ],
+  "3": [
+   0,
+   60
+  ],
+  "4": [
+   0,
+   40
+  ],
+  "5": [
+   0,
+   20
+  ],
+  "6": [
+   0,
+   0
+  ],
+  "7": [
+   20,
+   100
+  ],
+  "8": [
+   20,
+   0
+  ],
+  "9": [
+   40,
+   100
+  ],
+  "10": [
+   40,
+   80
+  ],
+  "11": [
+   40,
+   60
+  ],
+  "12": [
+   40,
+   40
+  ],
+  "13": [
+   40,
+   20
+  ],
+  "14": [
+   40,
+   0
+  ]
+ },
+ "unplug": {
+  "button_a": [
+   -1,
+   0
+  ],
+  "button_b": [
+   -1,
+   0
+  ],
+  "screen": [
+   -1,
+   0
+  ],
+  "microphone": [
+   -1,
+   0
+  ],
+  "light": [
+   0,
+   1
+  ],
+  "usb_c": [
+   0,
+   -1
+  ],
+  "speaker": [
+   1,
+   0
+  ],
+  "temp_humidity": [
+   1,
+   0
+  ],
+  "knob": [
+   1,
+   0
+  ]
+ },
+ "hardware_bounds": {
+  "button_a": [
+   [
+    0.25,
+    100.25,
+    8.460000038146973
+   ],
+   [
+    19.75,
+    119.75,
+    18.5
+   ]
+  ],
+  "button_b": [
+   [
+    0.25,
+    80.25,
+    8.460000038146973
+   ],
+   [
+    19.75,
+    99.75,
+    18.5
+   ]
+  ],
+  "screen": [
+   [
+    0.2500002324999997,
+    40.2499998125,
+    8.459999933000002
+   ],
+   [
+    19.750458919682885,
+    79.75000162655999,
+    18.099321623326063
+   ]
+  ],
+  "microphone": [
+   [
+    0.25,
+    0.25,
+    8.460000038146973
+   ],
+   [
+    19.75,
+    39.75,
+    19.300000190734863
+   ]
+  ],
+  "light": [
+   [
+    20.25,
+    100.25,
+    8.460000038146973
+   ],
+   [
+    39.75,
+    119.75,
+    18.0
+   ]
+  ],
+  "usb_c": [
+   [
+    20.249541800317118,
+    -4.499999999296733e-07,
+    8.459999933000002
+   ],
+   [
+    39.7500004875,
+    19.750000457029998,
+    18.65506540762325
+   ]
+  ],
+  "speaker": [
+   [
+    40.0,
+    80.0,
+    8.460000228881835
+   ],
+   [
+    80.0,
+    120.0,
+    28.659999084472656
+   ]
+  ],
+  "temp_humidity": [
+   [
+    40.25,
+    60.25,
+    8.460000038146973
+   ],
+   [
+    59.75,
+    79.75,
+    18.0
+   ]
+  ],
+  "knob": [
+   [
+    39.21894454956055,
+    -0.2728085517883301,
+    8.128500699996948
+   ],
+   [
+    79.75,
+    39.75,
+    37.99123191833496
+   ]
+  ],
+  "motherboard": [
+   [
+    0.01269999984651804,
+    0.01267242431640625,
+    8.5
+   ],
+   [
+    59.987300872802734,
+    119.98730000015348,
+    14.988983154296875
+   ]
+  ]
+ },
+ "speaker": {
+  "center_mm": [
+   60.0,
+   100.0
+  ],
+  "opening_mm": 41.2,
+  "opening_r_mm": 2.1,
+  "skirt_z_mm": 18.6,
+  "native_stl_height_correction_mm": -26.8
+ },
+ "screen": {
+  "center_mm": [
+   9.999025,
+   59.25017
+  ],
+  "window_mm": [
+   13.8,
+   25.5
+  ],
+  "window_in_mm": [
+   15.8,
+   27.5
+  ],
+  "window_face_mm": [
+   17.8,
+   29.5
+  ],
+  "active_area_mm": [
+   12.80019,
+   24.49854
+  ],
+  "panel_z_mm": 14.62984,
+  "rim_z_mm": 18.09932,
+  "face_in_z_mm": 19.9
+ },
+ "microphone": {
+  "grille_center_mm": [
+   9.8182,
+   20.0
+  ],
+  "slots": [
+   [
+    9.8182,
+    13.0
+   ],
+   [
+    9.8182,
+    15.8
+   ],
+   [
+    9.8182,
+    18.6
+   ],
+   [
+    9.8182,
+    21.4
+   ],
+   [
+    9.8182,
+    24.2
+   ],
+   [
+    9.8182,
+    27.0
+   ]
+  ]
+ },
+ "reset_mm": [
+  30.0,
+  50.25,
+  1.2
+ ],
+ "back": {
+  "skin_mm": 2.0,
+  "closed": true,
+  "ribs": [
+   [
+    39.2,
+    -6,
+    1.6,
+    130
+   ],
+   [
+    -6,
+    59.2,
+    64,
+    1.6
+   ],
+   [
+    66,
+    59.2,
+    26,
+    1.6
+   ]
+  ],
+  "rib_height_mm": 2.5
+ },
+ "knob_mode": "round",
+ "stand": {
+  "mode": "lying flat on the desk, face up, no feet",
+  "desk_matrix": [
+   [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ]
+ },
+ "edge": {
+  "radius_mm": 2.0,
+  "maximum_overhang_deg": 45
+ },
+ "print_budget": {
+  "per_part_cm3": {
+   "front_shell": 47.694,
+   "back_plate": 37.689,
+   "key_cap_left": 0.434,
+   "key_cap_right": 0.434,
+   "snap_coupon_shell": 0.488,
+   "snap_coupon_back": 0.591,
+   "knob_coupon_face": 2.905,
+   "knob_coupon_back": 1.889
+  },
+  "set_cm3": 86.251,
+  "set_mass_g_PLA": 107.0,
+  "time_limit_h": 4.0
+ },
+ "plate": {
+  "file": "meebo_all_parts_plate.stl",
+  "extent_mm": [
+   233.0,
+   179.0
+  ],
+  "fits_250x210": true,
+  "parts": {
+   "front_shell": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     114.0,
+     156.0
+    ]
+   ],
+   "back_plate": [
+    [
+     119.0,
+     0.0
+    ],
+    [
+     233.0,
+     156.0
+    ]
+   ],
+   "key_cap_left": [
+    [
+     0.0,
+     161.0
+    ],
+    [
+     17.99798583984375,
+     178.9959716796875
+    ]
+   ],
+   "key_cap_right": [
+    [
+     22.99798583984375,
+     161.0
+    ],
+    [
+     40.9959716796875,
+     178.9959716796875
+    ]
+   ]
+  }
+ }
+}

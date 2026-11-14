@@ -1,0 +1,128 @@
+[
+ {
+  "label": "on",
+  "text": "Okay so where are we with the box, is the firmware flashed with the new screen code?",
+  "start": 2.0,
+  "end": 6.6
+ },
+ {
+  "label": "on",
+  "text": "Yes, it's flashed, but the WiFi keeps dropping when the speaker plays a nudge.",
+  "start": 6.95,
+  "end": 11.17
+ },
+ {
+  "label": "on",
+  "text": "That might be the power draw, the USB-C module is on port eight, right?",
+  "start": 11.62,
+  "end": 15.66
+ },
+ {
+  "label": "on",
+  "text": "Right. I think we should test it on the venue WiFi before the demo tomorrow.",
+  "start": 15.91,
+  "end": 20.56
+ },
+ {
+  "label": "on",
+  "text": "Agreed. And the brain on the VM is up, the dashboard loads fine for me.",
+  "start": 21.56,
+  "end": 26.53
+ },
+ {
+  "label": "aside",
+  "text": "Ha, did you see Arsenal won again last night? Anyway.",
+  "start": 27.13,
+  "end": 31.07
+ },
+ {
+  "label": "on",
+  "text": "Good. Who presents the demo? I'd say you do the pitch and I run the box.",
+  "start": 31.67,
+  "end": 35.95
+ },
+ {
+  "label": "on",
+  "text": "Fine by me. We still need to pick which challenges we enter, maybe the hardware one.",
+  "start": 36.3,
+  "end": 41.41
+ },
+ {
+  "label": "off",
+  "text": "By the way, did you watch the match last night? Arsenal were unreal.",
+  "start": 41.66,
+  "end": 46.25
+ },
+ {
+  "label": "off",
+  "text": "Oh man, that second goal in the ninetieth minute, I was screaming.",
+  "start": 46.5,
+  "end": 50.31
+ },
+ {
+  "label": "off",
+  "text": "Saka is just on another level this season, honestly.",
+  "start": 50.56,
+  "end": 53.63
+ },
+ {
+  "label": "off",
+  "text": "Totally. Hey, are you still playing Brawl Stars? I finally unlocked the new brawler.",
+  "start": 54.23,
+  "end": 59.24
+ },
+ {
+  "label": "off",
+  "text": "Yeah I pushed to thirty thousand trophies last week, the new season is so good.",
+  "start": 60.04,
+  "end": 64.73
+ },
+ {
+  "label": "off",
+  "text": "We should play a few rounds tonight after dinner, me, you and Tomas.",
+  "start": 65.18,
+  "end": 68.99
+ },
+ {
+  "label": "off",
+  "text": "And did you hear Tomas is dating someone from the other team? Everyone's talking about it.",
+  "start": 69.24,
+  "end": 74.12
+ },
+ {
+  "label": "off",
+  "text": "No way, since when? That's wild, tell me everything.",
+  "start": 74.47,
+  "end": 77.72
+ },
+ {
+  "label": "on",
+  "text": "Okay, okay, back to it. The 3D printed enclosure, is the second print done?",
+  "start": 78.52,
+  "end": 83.72
+ },
+ {
+  "label": "on",
+  "text": "It finishes in an hour, but the knob hole is still a bit too tight.",
+  "start": 84.52,
+  "end": 88.23
+ },
+ {
+  "label": "on",
+  "text": "Let's sand it then, no time to reprint before the demo.",
+  "start": 88.68,
+  "end": 91.98
+ },
+ {
+  "label": "on",
+  "text": "And the brain needs the drift check faster, it took a minute to react last time.",
+  "start": 92.43,
+  "end": 97.03
+ },
+ {
+  "label": "on",
+  "text": "Right, let's fix that and then rehearse the demo twice tonight.",
+  "start": 97.38,
+  "end": 100.91
+ }
+]

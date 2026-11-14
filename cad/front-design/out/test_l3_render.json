@@ -1,0 +1,83 @@
+{
+ "shell": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/landscape_front_shell.stl",
+ "back": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/landscape_back_plate.stl",
+ "hardware": {
+  "button_a": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_button_a.stl",
+  "button_b": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_button_b.stl",
+  "knob": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_knob.stl",
+  "light": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_light.stl",
+  "microphone": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_microphone.stl",
+  "motherboard": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_motherboard.stl",
+  "screen": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_screen.stl",
+  "speaker": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_speaker.stl",
+  "temp_humidity": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_temp_humidity.stl",
+  "usb_c": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/placed_usb_c.stl"
+ },
+ "caps": {
+  "cap_left": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/cap_left.stl",
+  "cap_right": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/layouts/L3/out/cap_right.stl"
+ },
+ "glows": {
+  "cap_left": [
+   "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/out/glow_cap_left.stl",
+   "#E2733B",
+   120
+  ],
+  "cap_right": [
+   "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/out/glow_cap_right.stl",
+   "#FFFFFF",
+   45
+  ]
+ },
+ "center": [
+  60.0,
+  45.0
+ ],
+ "face_out": 22.099999999999998,
+ "swap": 0.8,
+ "swap_back": 1.2,
+ "colours": {
+  "a": "#ECE8E1",
+  "b": "#24292C"
+ },
+ "landscape": false,
+ "samples": 24,
+ "resolution_pct": 50,
+ "jobs": [
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/test_l3_front.png",
+   "view": "front",
+   "palette": "two_tone"
+  },
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/test_l3_front_single_colour.png",
+   "view": "front",
+   "palette": "mono"
+  },
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/test_l3_three_quarter.png",
+   "view": "three_quarter",
+   "palette": "two_tone"
+  },
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/test_l3_three_quarter_graphite.png",
+   "view": "three_quarter",
+   "palette": "graphite"
+  },
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/test_l3_desk.png",
+   "view": "desk",
+   "palette": "two_tone"
+  },
+  {
+   "out": "/Users/dusanzabrodsky/Developer/JUNCTION/honesty-box/cad/front-design/renders/test_l3_keys_lit.png",
+   "view": "detail",
+   "palette": "two_tone",
+   "target": [
+    35.4,
+    17.0
+   ],
+   "lit": true
+  }
+ ]
+}

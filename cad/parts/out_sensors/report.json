@@ -1,0 +1,336 @@
+{
+ "added_volume_cm3": -0.5045597837778915,
+ "shell_volume_cm3": 52.15082479956638,
+ "check": {
+  "interference_mm3": {
+   "button_a": 0,
+   "button_b": 0,
+   "screen": 0,
+   "microphone": 0,
+   "light": 0,
+   "usb_c": 0,
+   "speaker": 0,
+   "temp_humidity": 0,
+   "knob": 0
+  },
+  "clearance_mm": {
+   "light_bbox": 0.4,
+   "temp_humidity_hull": 0.4,
+   "usb_plug_sweep": 38.0722,
+   "motherboard_stl_sampled": 0.413,
+   "esp32_frame_glb_sampled": 0.401
+  },
+  "light": {
+   "window_face_mm": [
+    20.606,
+    99.019,
+    38.6,
+    120.992
+   ],
+   "window_face_mm2": 395.4,
+   "well_bottom_mm": [
+    21.294,
+    101.031,
+    38.6,
+    120.108
+   ],
+   "well_bottom_mm2": 330.2,
+   "footprint": [
+    20.6,
+    99.0,
+    38.6,
+    121.0
+   ],
+   "flare_deg_off_vertical": {
+    "-X": 17.7,
+    "-Y": 43.0,
+    "+X": 0.0,
+    "+Y": 22.2
+   },
+   "web_to_speaker_opening_mm": 0.8,
+   "web_slab_filled_fraction": 1.0,
+   "key_bezel_land_mm": 1.806,
+   "key_counterbore_web_mm": 1.923,
+   "led_area_mm": [
+    21.5,
+    101.5,
+    38.5,
+    118.5
+   ],
+   "led_area_mm2": 289.0,
+   "led_die_area_mm2": 144.0,
+   "obstruction_over_led_area_mm3": 0,
+   "stop": [
+    26.0,
+    120.15,
+    16.5,
+    8.0,
+    1.2,
+    3.4099999999999984
+   ],
+   "capture_plus1y_mm3": 7.2
+  },
+  "temp_humidity": {
+   "baffles": {
+    "-X": {
+     "x": [
+      38.85,
+      39.85
+     ],
+     "y": [
+      58.85,
+      79.4
+     ],
+     "bottom_z": [
+      15.217,
+      15.9009
+     ]
+    },
+    "-Y": {
+     "x": [
+      38.85,
+      61.6
+     ],
+     "y": [
+      58.85,
+      59.85
+     ],
+     "bottom_z": {
+      "over_housing": 15.9009,
+      "x>=40.45": 13.3
+     }
+    },
+    "+X": {
+     "x": [
+      60.4,
+      61.6
+     ],
+     "y": [
+      58.85,
+      79.4
+     ],
+     "bottom_z": 2.0
+    },
+    "+Y": "speaker skirt Y78.2-79.4, Z18.6-19.9, over the 18.0 lid"
+   },
+   "vents": {
+    "count": 6,
+    "open_area_mm2": 162.8,
+    "slot_mm": [
+     14.0,
+     2.0
+    ],
+    "inside_footprint": true
+   },
+   "side_vents": "none: the case side wall is ~38 mm beyond the +X wall",
+   "stop": [
+    60.4,
+    67.75,
+    16.5,
+    1.2,
+    4.0,
+    3.4099999999999984
+   ],
+   "capture_plus1x_mm3": 57.4121,
+   "air_path_rays": {
+    "esp32_centre": {
+     "from_sensor_first_hits_mm": {
+      "temp_humidity": 10.44,
+      "esp32_frame": 11.28,
+      "motherboard": 13.33
+     },
+     "from_sensor_blocked": true,
+     "from_sensor_blocked_by_shell": false,
+     "from_lid_inlet_rays": 25,
+     "from_lid_inlet_blocked_by_shell": 25
+    },
+    "reset_cell": {
+     "from_sensor_first_hits_mm": {
+      "shell": 9.9,
+      "temp_humidity": 8.4
+     },
+     "from_sensor_blocked": true,
+     "from_sensor_blocked_by_shell": true,
+     "from_lid_inlet_rays": 25,
+     "from_lid_inlet_blocked_by_shell": 25
+    }
+   }
+  },
+  "retention": [
+   {
+    "module": "light",
+    "x": 30.0,
+    "y": 100.4,
+    "roof_z_mm": 18.0,
+    "gap_mm": 0.4,
+    "along_x": true,
+    "width_mm": 1.2,
+    "stack_top_z": 19.65,
+    "fits_under_face": true,
+    "posts_on_solid_face_mm3": [
+     0.1,
+     0.1
+    ],
+    "module_gap_mm": 0.4,
+    "other_modules_mm3": {}
+   },
+   {
+    "module": "temp_humidity",
+    "x": 41.6,
+    "y": 70.0,
+    "roof_z_mm": 18.0,
+    "gap_mm": 0.4,
+    "along_x": false,
+    "width_mm": 1.2,
+    "stack_top_z": 19.65,
+    "fits_under_face": true,
+    "posts_on_solid_face_mm3": [
+     0.1,
+     0.1
+    ],
+    "module_gap_mm": 0.4,
+    "other_modules_mm3": {}
+   }
+  ],
+  "stops": [
+   {
+    "module": "light",
+    "box": [
+     26.0,
+     120.15,
+     16.5,
+     8.0,
+     1.2,
+     3.4099999999999984
+    ]
+   },
+   {
+    "module": "temp_humidity",
+    "box": [
+     60.4,
+     67.75,
+     16.5,
+     1.2,
+     4.0,
+     3.4099999999999984
+    ]
+   }
+  ],
+  "back_keep": [
+   38.6,
+   58.6,
+   61.8,
+   79.6
+  ],
+  "method": "CadQuery Boolean volumes and BRep distances against module bboxes (convex hull for T&H); motherboard STL and ESP32 frame GLB by sampled mesh distance; window and vents measured on mesh sections at FACE_OUT-0.02 and FACE_IN+0.02; rays by trimesh."
+ },
+ "light_cone": {
+  "led_plane_z_mm": 13.6,
+  "module_top_z_mm": 18.0,
+  "centre_led_xy": [
+   30.0,
+   110.0
+  ],
+  "led_plane": {
+   "centre_led": {
+    "min_half_angle_deg": 33.9,
+    "limiting_direction_landscape": "up",
+    "up_deg": 33.9,
+    "left_deg": 52.3,
+    "down_deg": 66.8,
+    "right_deg": 52.3
+   },
+   "all_9_leds": {
+    "min_half_angle_deg": 13.2,
+    "limiting_direction_landscape": "up",
+    "up_deg": 13.2,
+    "left_deg": 27.9,
+    "down_deg": 18.8,
+    "right_deg": 21.3
+   },
+   "vs_L3_deg": {
+    "centre_led": [
+     33.9,
+     33.9
+    ],
+    "all_9_leds": [
+     7.6,
+     13.2
+    ]
+   }
+  },
+  "module_top": {
+   "centre_led": {
+    "min_half_angle_deg": 43.7,
+    "limiting_direction_landscape": "up",
+    "up_deg": 43.7,
+    "left_deg": 69.6,
+    "down_deg": 66.4,
+    "right_deg": 69.6
+   },
+   "all_9_leds": {
+    "min_half_angle_deg": 18.5,
+    "limiting_direction_landscape": "up",
+    "up_deg": 18.5,
+    "left_deg": 47.7,
+    "down_deg": 35.3,
+    "right_deg": 47.7
+   },
+   "vs_L3_deg": {
+    "centre_led": [
+     43.7,
+     43.7
+    ],
+    "all_9_leds": [
+     17.9,
+     18.5
+    ]
+   }
+  },
+  "directions": "landscape up = +X board (speaker side), down = -X, left = +Y, right = -Y"
+ },
+ "retention": [
+  {
+   "module": "light",
+   "x": 30.0,
+   "y": 100.4,
+   "roof_z_mm": 18.0,
+   "gap_mm": 0.4,
+   "along_x": true,
+   "width_mm": 1.2
+  },
+  {
+   "module": "temp_humidity",
+   "x": 41.6,
+   "y": 70.0,
+   "roof_z_mm": 18.0,
+   "gap_mm": 0.4,
+   "along_x": false,
+   "width_mm": 1.2
+  }
+ ],
+ "stops": [
+  {
+   "module": "light",
+   "box": [
+    26.0,
+    120.15,
+    16.5,
+    8.0,
+    1.2,
+    3.4099999999999984
+   ]
+  },
+  {
+   "module": "temp_humidity",
+   "box": [
+    60.4,
+    67.75,
+    16.5,
+    1.2,
+    4.0,
+    3.4099999999999984
+   ]
+  }
+ ]
+}

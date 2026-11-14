@@ -1,0 +1,208 @@
+{
+ "method": "CadQuery Boolean volume (mm3) and exact BRep distance (mm). Button envelopes: convex hull of the reference mesh; the stop and push contact use the hull split at the frame top Z18.0 (frame hull + push-cap prism). Full-hull numbers are reported for reference.",
+ "face_left": {
+  "outer_face_features_bbox": [
+   1.2,
+   101.2,
+   18.8,
+   118.8
+  ],
+  "footprint": [
+   1.2,
+   101.2,
+   18.8,
+   118.8
+  ],
+  "outer_face_inside_footprint": true,
+  "counterbore_bbox_inner_face": [
+   0.75,
+   100.75,
+   19.25,
+   119.25
+  ],
+  "solid_over_counterbore_under_bezel_mm": 1.0,
+  "face_beyond_counterbore_mm": 2.2
+ },
+ "face_right": {
+  "outer_face_features_bbox": [
+   1.2,
+   81.2,
+   18.8,
+   98.8
+  ],
+  "footprint": [
+   1.2,
+   81.2,
+   18.8,
+   98.8
+  ],
+  "outer_face_inside_footprint": true,
+  "counterbore_bbox_inner_face": [
+   0.75,
+   80.75,
+   19.25,
+   99.25
+  ],
+  "solid_over_counterbore_under_bezel_mm": 1.0,
+  "face_beyond_counterbore_mm": 2.2
+ },
+ "key_cap_left": {
+  "volume_cm3": 0.4372,
+  "solids": 1,
+  "rest": {
+   "shell_mm3": 0,
+   "own_button_full_hull_mm3": 0,
+   "other_button_full_hull_mm3": 0,
+   "other_cap_mm3": 0,
+   "screen_hull_mm3": 0,
+   "gap_to_push_cap_mm": 0.2,
+   "gap_to_frame_mm": 0.5,
+   "gap_to_full_hull_mm": 0.167,
+   "gap_to_other_cap_mm": 2.0,
+   "gap_to_screen_hull_mm": 21.2811,
+   "shell_contact_mm": 0.0,
+   "preload_free": true
+  },
+  "first_contact": {
+   "shell_mm3": 0,
+   "push_cap_mm3": 0,
+   "frame_mm3": 0,
+   "gap_to_push_cap_mm": 0.0,
+   "gap_to_frame_mm": 0.3
+  },
+  "pressed": {
+   "shell_mm3": 0,
+   "frame_mm3": 0,
+   "gap_to_frame_mm": 0.0,
+   "push_cap_overlap_mm3": 4.167555,
+   "push_cap_overlap_depth_mm": 0.3,
+   "full_hull_mm3_reference": 22.000621,
+   "other_cap_mm3": 0,
+   "stop_ring_lands_on_z": 18.0
+  },
+  "captive_plus1z_shell_mm3": 77.754418,
+  "halo_gap_mm": 0.5,
+  "flange_radial_clearance_mm": 0.25,
+  "skin_min_mm": 0.8,
+  "skin_apex_mm": 1.15,
+  "light_path": {
+   "axis_bore_hits_cap_mm3": 0,
+   "push_cap_top_open_fraction": 0.733,
+   "path": "push-cap top -> pocket between and beside the bars -> dome cavity -> 0.8 skin"
+  }
+ },
+ "key_cap_right": {
+  "volume_cm3": 0.4372,
+  "solids": 1,
+  "rest": {
+   "shell_mm3": 0,
+   "own_button_full_hull_mm3": 0,
+   "other_button_full_hull_mm3": 0,
+   "other_cap_mm3": 0,
+   "screen_hull_mm3": 0,
+   "gap_to_push_cap_mm": 0.2,
+   "gap_to_frame_mm": 0.5,
+   "gap_to_full_hull_mm": 0.167,
+   "gap_to_other_cap_mm": 2.0,
+   "gap_to_screen_hull_mm": 1.6949,
+   "shell_contact_mm": 0.0,
+   "preload_free": true
+  },
+  "first_contact": {
+   "shell_mm3": 0,
+   "push_cap_mm3": 0,
+   "frame_mm3": 0,
+   "gap_to_push_cap_mm": 0.0,
+   "gap_to_frame_mm": 0.3
+  },
+  "pressed": {
+   "shell_mm3": 0,
+   "frame_mm3": 0,
+   "gap_to_frame_mm": 0.0,
+   "push_cap_overlap_mm3": 4.167555,
+   "push_cap_overlap_depth_mm": 0.3,
+   "full_hull_mm3_reference": 22.000621,
+   "other_cap_mm3": 0,
+   "stop_ring_lands_on_z": 18.0
+  },
+  "captive_plus1z_shell_mm3": 77.754418,
+  "halo_gap_mm": 0.5,
+  "flange_radial_clearance_mm": 0.25,
+  "skin_min_mm": 0.8,
+  "skin_apex_mm": 1.15,
+  "light_path": {
+   "axis_bore_hits_cap_mm3": 0,
+   "push_cap_top_open_fraction": 0.733,
+   "path": "push-cap top -> pocket between and beside the bars -> dome cavity -> 0.8 skin"
+  }
+ },
+ "stack_z": {
+  "push_cap_top": 18.5,
+  "frame_top": 18.0,
+  "bar_bottom": 18.7,
+  "stop_ring": 18.5,
+  "face_in": 19.9,
+  "counterbore_roof": 20.299999999999997,
+  "bezel_floor": 21.299999999999997,
+  "face_out": 22.099999999999998,
+  "cap_edge": 23.099999999999998,
+  "cap_top": 23.599999999999998,
+  "cavity_roof": 22.45
+ },
+ "print": {
+  "key_cap_left": {
+   "z_min": 0.0,
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.4338,
+   "steep_overhang_area_mm2": 0.0,
+   "min_downward_normal_z_non_bridge": -0.6381,
+   "bridges": [
+    {
+     "z": 0.2,
+     "area_mm2": 15.308,
+     "span_mm": 13.353
+    },
+    {
+     "z": 0.2,
+     "area_mm2": 15.308,
+     "span_mm": 13.353
+    },
+    {
+     "z": 3.95,
+     "area_mm2": 91.571,
+     "span_mm": 10.8
+    }
+   ],
+   "bed_contact_mm2": 49.617
+  },
+  "key_cap_right": {
+   "z_min": 0.0,
+   "watertight": true,
+   "bodies": 1,
+   "volume_cm3": 0.4338,
+   "steep_overhang_area_mm2": 0.0,
+   "min_downward_normal_z_non_bridge": -0.6381,
+   "bridges": [
+    {
+     "z": 0.2,
+     "area_mm2": 15.308,
+     "span_mm": 13.353
+    },
+    {
+     "z": 0.2,
+     "area_mm2": 15.308,
+     "span_mm": 13.353
+    },
+    {
+     "z": 3.95,
+     "area_mm2": 91.571,
+     "span_mm": 10.8
+    }
+   ],
+   "bed_contact_mm2": 49.617
+  }
+ },
+ "print_volume_total_cm3": 0.8676
+}
+PASS

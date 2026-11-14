@@ -1,0 +1,25 @@
+[project]
+name = "meebo-brain"
+version = "0.1.0"
+description = "Meebo brain: live transcription, talk time, agenda drift and spoken nudges for the meeting box"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "websockets>=13",
+    "httpx>=0.27",
+    "python-dotenv>=1.0",
+    "pyserial>=3.5",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+sim = ["sounddevice>=0.4.7"]
+calendar = ["msal>=1.28"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["meebo"]
