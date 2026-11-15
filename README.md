@@ -1,39 +1,95 @@
 # Meebo
 
-**A Gordon Ramsay for your meetings, just politer.** Meebo is a small box on the meeting-room wall. It listens to the meeting, checks that the talk stays on the agenda, and shouts at the room when it doesn't.
+**A referee for meetings.** Meebo is a small box on the meeting-room table. It listens to the meeting, keeps a live score the whole room plays to raise, and speaks up out loud when the talk leaves the agenda, while the meeting can still be fixed.
 
-![Meebo on the wall](cad/front-design/renders/final_three_quarter.png)
+![Meebo](docs/media/hero.png)
 
-Built at Junction 2026 on the Atech Big Kit (ESP32-S3).
+[![Watch the Meebo demo](docs/media/thumbnail.png)](docs/media/meebo-demo.mp4)
 
-## What it does
+▶ [Watch the demo video (2 min)](docs/media/meebo-demo.mp4)
 
-- **Knows the meeting.** It reads the goal, agenda and attendees from the calendar event. In the room, people turn the knob to confirm the headcount and the length, then press START.
-- **Listens live.** The mic streams 16 kHz audio over WiFi to the brain. ElevenLabs Scribe v3 Live transcribes it and labels each speaker. Speaker labels are matched to attendee names from what people say, so no voiceprints are stored.
-- **Checks the topic every 3 seconds.** The latest words are scored against the meeting goal and the current agenda item. The screen, the 3×3 light grid and the dashboard show on topic, drifting or off topic.
-- **Speaks up.** ElevenLabs TTS plays short, scripted nudges through the box speaker, in a shouty head-chef voice: "FOCUS, YOU DONUTS! FOCUS!", "SOMEONE SAY SOMETHING!", "TIME'S UP! FINISH THE BLOODY MEETING!". Nudges are capped per meeting so the box stays useful, not annoying.
-- **Watches the room.** It tracks talk time per person, who barely spoke, the tone (Gemini rates emotion from the audio), time left and the temperature rise.
-- **Wraps up quietly.** At the end you get action items, a 0–100 meeting score, and the verdict "Should've been an email" when it was. People rate the meeting with the knob on the way out. The dashboard ranks recurring meetings over time.
-- **Privacy first.** The left key is a hard Mute that is enforced on the device, and it works with no server connected. Audio streams only during the meeting and is never stored by default.
+Built at Junction 2026 by Team D&T (Dusan Zabrodsky and Tomas Brajer) on the Atech Big Kit (ESP32-S3).
+
+## The problem
+
+Eight people in a one-hour meeting cost a full working day. Companies spend about $25,000 per employee a year on meetings their own people call unnecessary (Rogelberg & Otter.ai, 2022). And when a meeting drifts, nobody wants to be the one who says: we're off track.
+
+AI notetakers write the minutes, but their summary arrives once the meeting is over and it's too late to fix it. **Notetakers write the minutes. Meebo changes the meeting.**
+
+## What Meebo does
+
+| | |
+|---|---|
+| **Before** | Reads the goal, agenda, invitees and time slot from the calendar event. In the room, the knob confirms the headcount and length, then you start. |
+| **During** | Steps in out loud when the room loses focus, and names the tangent and the agenda item that's due: *"Enough about lunch plans! Where the box and brain are. NOW!"* It calls time (*"TIME'S UP!"*), gets quiet people talking when one voice takes over 70% (*"SOMEONE SAY SOMETHING!"*), notices when it gets heated, and praises the room when it's back on topic. The knob parks a tangent or logs an action item. |
+| **After** | Explains the score: what pulled it down, and one thing to change next time. Flags meetings that should've been an email. |
+| **Over time** | Turns scores into a history: which recurring meetings lose the most hours, which organizers to coach, and whose calendar is full of bad meetings. |
+
+<p>
+  <img src="docs/media/prototype.jpg" alt="The real Meebo prototype at Junction" width="49%">
+  <img src="docs/media/front.png" alt="Meebo front render" width="49%">
+</p>
+
+## The live score
+
+The score is recalculated every second and shown on the box, so when it dips, the team sees it and steers back while there's still time. The organizer owns it, because running the meeting is their job. It's not a rating of the people in the room.
+
+| Part | Points | What it measures |
+|---|---|---|
+| On topic | 40 | Fit to the agenda (TypeSafe Jev) |
+| Balance | 20 | Did everyone in the room get a say |
+| Tone | 15 | How heated it got (Gemini, from the audio) |
+| On time | 15 | Finishing inside the planned slot |
+| Room | 10 | Temperature and humidity |
+
+Under 70 counts as a bad meeting. The final product adds a CO₂ sensor to the room part. The prototype doesn't have one yet.
+
+## The dashboard
+
+**One bad meeting is an incident. A month of them is a pattern.** The manager view shows the meeting score per week, the hours lost in bad meetings, the recurring meetings to fix first, the organizers to coach and the people stuck in low-scoring meetings. The live view shows talk time, on-topic score, mood and everything Meebo said.
+
+<p>
+  <img src="docs/media/dashboard_manager.png" alt="Manager dashboard: meetings overview" width="68%">
+  <img src="docs/media/dashboard_live.png" alt="Live meeting view: talk time, on topic, mood, what Meebo said" width="30%">
+</p>
+
+**Business model:** a box per meeting room, plus a subscription for the scores and history.
 
 ## How it's built
+
+No laptop on the table, just power and Wi-Fi.
+
+![Exploded view of Meebo](docs/media/exploded.png)
+
+| | |
+|---|---|
+| **Atech** ESP32-S3 + 9 modules | Streams the room's audio over Wi-Fi; screen, speaker, knob, RGB keys, light grid, temperature & humidity |
+| **ElevenLabs Scribe** v3 Live | Who said what, ~0.7 s after they stop |
+| **TypeSafe Jev** | On the agenda or not, in ~170 ms |
+| **ElevenLabs voice** | Speaks the nudge from the box |
+| **Google Gemini** | How heated the room got, revised transcript |
+| **Verda** | The cloud brain runs on a Verda VM |
+| **OpenAI Codex** | Designed the printed case and wrote much of our code |
 
 ```
 [Box: Atech ESP32-S3]  --WiFi WebSocket: 16 kHz PCM + JSON events-->  [Brain: FastAPI on a Verda VM]
   mic, speaker, screen,  <--screen / grid / mode JSON + PCM speech--     |- ElevenLabs Scribe v3 Live (transcript, speakers)
-  knob, 2 RGB keys,                                                      |- Jev (TypeSafe) topic score, OpenAI-compatible fallback
-  light grid, temp & RH                                                  |- Gemini (emotion, revised transcript every 10 min)
+  knob, 2 RGB keys,                                                      |- TypeSafe Jev topic score, OpenAI-compatible fallback
+  light grid, temp & RH                                                  |- Gemini (tone/mood, revised transcript)
                                                                          |- ElevenLabs TTS (pcm_16000 nudges, cached)
-                                                                         '- React dashboard + league table
+                                                                         '- React dashboard: live room + manager view
 ```
+
+**Privacy:** the left key is a hard Mute, enforced on the device, that works with no server connected. Audio streams only during a meeting and isn't stored by default. Speaker labels are matched to invitee names from what people say, so no voiceprints are stored.
 
 | Folder | What's in it |
 |---|---|
-| [`firmware/`](firmware/) | Atech project (`project.yaml`) and the `meebo` C++ library: audio uplink, PCM playback, soft keys, knob setup and rating, WiFi link with recovery |
-| [`brain/`](brain/) | Python/FastAPI server: meeting state machine, STT, topic scoring, nudges, calendar (Microsoft Graph), dashboard ([`brain/dashboard`](brain/dashboard)) |
+| [`firmware/`](firmware/) | Atech project (`project.yaml`) and the `meebo` C++ library: audio uplink, PCM playback, soft keys, knob setup and rating, Wi-Fi link with recovery |
+| [`brain/`](brain/) | Python/FastAPI server: meeting state machine, STT, topic scoring, live score, nudges, mood, voice questions, calendar (Microsoft Graph), dashboard ([`brain/dashboard`](brain/dashboard)) |
 | [`PROTOCOL.md`](PROTOCOL.md) | The wire protocol between the box and the brain |
 | [`cad/`](cad/) | Fully printed enclosure (CadQuery): STEP/STL in [`cad/out`](cad/out), no screws, foam or ties |
 | [`brand/`](brand/) | Logo and the "Meebo Box" font made from the screen's 5×7 pixel font |
+| [`docs/media/`](docs/media/) | Renders, photos, dashboard screenshots and the demo video |
 | [`PLAN.md`](PLAN.md) | The full design: hardware, port map, controls, meeting logic, privacy |
 
 ## Run it
@@ -50,4 +106,4 @@ Flash the box with the Atech CLI (`atech build . && atech upload .` in `firmware
 
 ## Team
 
-Built at Junction 2026.
+Team D&T at Junction 2026: Dusan Zabrodsky and Tomas Brajer.
