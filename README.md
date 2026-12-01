@@ -10,6 +10,8 @@
 
 Built at Junction 2026 by Team D&T (Dusan Zabrodsky and Tomas Brajer) on the Atech Big Kit (ESP32-S3).
 
+**Print one for your office.** The [office print kit](cad/office/) includes the screw-fastened enclosure, a short corner test, a hardware list and assembly instructions. [Download the STL pack](https://raw.githubusercontent.com/zabrodsk/meebo/main/cad/office/meebo-office-print.zip).
+
 ## The problem
 
 Eight people in a one-hour meeting cost a full working day. Companies spend about $25,000 per employee a year on meetings their own people call unnecessary (Rogelberg & Otter.ai, 2022). And when a meeting drifts, nobody wants to be the one who says: we're off track.
@@ -87,7 +89,7 @@ No laptop on the table, just power and Wi-Fi.
 | [`firmware/`](firmware/) | Atech project (`project.yaml`) and the `meebo` C++ library: audio uplink, PCM playback, soft keys, knob setup and rating, Wi-Fi link with recovery |
 | [`brain/`](brain/) | Python/FastAPI server: meeting state machine, STT, topic scoring, live score, nudges, mood, voice questions, calendar (Microsoft Graph), dashboard ([`brain/dashboard`](brain/dashboard)) |
 | [`PROTOCOL.md`](PROTOCOL.md) | The wire protocol between the box and the brain |
-| [`cad/`](cad/) | Fully printed enclosure (CadQuery): STEP/STL in [`cad/out`](cad/out), no screws, foam or ties |
+| [`cad/`](cad/) | [Office enclosure and print guide](cad/office/), plus the [Junction prototype files](cad/out) |
 | [`brand/`](brand/) | Logo and the "Meebo Box" font made from the screen's 5×7 pixel font |
 | [`docs/media/`](docs/media/) | Renders, photos, dashboard screenshots and the demo video |
 | [`PLAN.md`](PLAN.md) | The full design: hardware, port map, controls, meeting logic, privacy |

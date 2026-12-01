@@ -1,4 +1,8 @@
-# Meebo final (landscape)
+# Meebo enclosures
+
+For a new build, use the [office print kit](office/). It has a screw-fastened shell, a recessed bottom, two key caps and a corner test.
+
+## Junction landscape design
 
 Meebo is a meeting-room box built from Atech modules in a fully printed PLA case. It lies **flat on a desk**, face up, in landscape. There are no feet: the closed back rests on the table, so pressing the knob or the keys pushes into the desk. The only parts that aren't printed are the Atech modules and a USB-C cable. There are no screws, inserts, glue, magnets, foam or ties.
 
