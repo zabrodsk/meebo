@@ -15,7 +15,7 @@ CENTRES = [(x, y) for x in (-2.5, 92.5) for y in (-8.0, 128.0)]
 BOSS_RADIUS = 5.5
 JOINT_Z = 5.0
 BORE_DEPTH = 8.5
-LIP_CLEARANCE = 0.35
+LIP_CLEARANCE = 0.55
 LIP_TOP = 4.7
 
 
@@ -38,6 +38,14 @@ def make_shell():
     for x, y, dx, dy in [(24, 21, 4, 18), (32, 81, 4, 18),
                          (20.4, -1.7, 2.2, 1.4), (25.9, 120.14, 8.2, 1.22)]:
         shell = shell.cut(box(x, y, 14, dx, dy, FACE_IN - 14))
+
+    # The v2 supports let the board sit lower than the original port datum.
+    # Carry the extra clearance through the 2 mm wall and flare the outside.
+    usb_center_z = layout.USB_Z - .4
+    shell = shell.cut(box(22.4, -19, usb_center_z - 5, 15.2, 5, 10))
+    flare = (cq.Workplane("XZ", origin=(30, -18.01, usb_center_z)).rect(17.2, 12)
+             .workplane(offset=-1.01).rect(15.2, 10).loft())
+    shell = shell.cut(flare)
 
     # Each boss grows from the face and ties into the nearest long wall.
     outline = rrect(CX, CY, W - 1, H - 1, RADIUS - .5, JOINT_Z, FACE_IN - JOINT_Z)
@@ -67,8 +75,8 @@ def make_bottom():
     for x, y in CENTRES:
         pad = cyl(x, y, 0, BOSS_RADIUS, JOINT_Z)
         # 90-degree seat, 6.8 mm mouth, for a 6 mm DIN 7991 head.
-        clearance = cyl(x, y, -.1, 1.8, JOINT_Z + .2)
-        seat = cone(x, y, -.1, 3.5, 1.8, 1.7)
+        clearance = cyl(x, y, -.1, 1.9, JOINT_Z + .2)
+        seat = cone(x, y, -.1, 3.5, 1.9, 1.6)
         bottom = bottom.union(pad).cut(clearance).cut(seat)
     return bottom
 
